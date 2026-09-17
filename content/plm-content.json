@@ -3,7 +3,7 @@
   "siteId": null,
   "manifestVersion": "starburst-v1",
   "rendererVersion": "starburst-renderer-v1",
-  "baseContentHash": "9ad0f44afc09399c6f6a5da3b518d1ad83665d4dd706b62efcba1c414d4300ba",
+  "baseContentHash": "245112f6c831914467d52ac0595805c254ff4df0babae6132e5ac67ed591e7b2",
   "sourceCommit": "21cd8e8bc3dfebbfad2cbe38373a738b9cad4a55",
   "values": {
     "shared.name": "Project Starburst",
@@ -91,7 +91,7 @@
     "about.meet-our-team.connie-koepke-pantry-manager": "Connie Koepke- Pantry Manager",
     "about.meet-our-team.allan-bauman-assistant-pantry-manager": "Allan Bauman- Assistant Pantry Manager",
     "about.meet-our-team.board-of-directors": "Board of Directors",
-    "about.meet-our-team.alice-bandstra-president-russ-nehmer": "Alice Bandstra – President\nRuss Nehmer – Vice President\nDee Van Horn – Secretary\nDave Scott – Treasurer\nFelicia Bielecki\nLaura Veersma\nJoie Cole\nSteve Cole",
+    "about.meet-our-team.alice-bandstra-president-russ-nehmer": "Alice Bandstra – President\nRuss Nehmer – Vice President\nDee Van Horn – Treasurer\nDave Scott\nFelicia Bielecki\nLaura Veersma\nJoie Cole – Secretary\nSteve Cole",
     "about.how-you-can-help.how-you-can-help": "How You Can Help",
     "about.how-you-can-help.donate-every-dollar-goes": "💙 Donate – Every dollar goes directly to food and essential services.\n🤝 Volunteer – Give your time and make a direct impact.\n📣 Spread the Word – Follow us on social media and support our cause.",
     "about.how-you-can-help.donate": "Donate",
