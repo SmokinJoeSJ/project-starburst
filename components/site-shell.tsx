@@ -17,11 +17,11 @@ import {
 
 export const navigation = [
   ['Get Help', '/get-help'],
-  ['Donate', '/donate'],
-  ['Volunteer', '/volunteer'],
-  ['About', '/about-us'],
-  ['Contact', '/contact'],
+  ['About Us', '/about-us'],
   ['Souper Supper', '/soupersupper'],
+  ['Volunteer', '/volunteer'],
+  ['Contact Us', '/contact'],
+  ['Donate', '/donate'],
 ] as const;
 
 function NavigationLinks({
