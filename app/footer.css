@@ -1,0 +1,162 @@
+/* Shared Starburst footer, retaining original partner artwork and approved details. */
+.modern-footer {
+  background: #102a2d;
+  color: #edf3ef;
+  padding: 56px 32px 28px;
+  border-top: 3px solid var(--sb-gold);
+}
+.modern-footer .footer-shell {
+  max-width: 1120px;
+  margin-inline: auto;
+}
+.modern-footer .footer-top {
+  margin: 0 0 40px;
+  padding-bottom: 32px;
+  border-bottom: 1px solid #ffffff26;
+  gap: 32px;
+}
+.modern-footer .footer-top > a {
+  flex-shrink: 0;
+}
+.modern-footer .footer-top .logo {
+  width: 190px;
+  height: 68px;
+}
+.modern-footer .footer-top nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px 24px;
+  font:
+    600 15px/1.5 Arial,
+    sans-serif;
+}
+.modern-footer .footer-top nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.modern-footer .footer-grid {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  gap: 32px 72px;
+  font:
+    16px/1.75 Arial,
+    sans-serif;
+}
+.modern-footer .footer-mission {
+  order: 1;
+  max-width: 450px;
+  color: #ceded9;
+}
+.modern-footer .footer-address {
+  order: 2;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-content: start;
+  gap: 24px;
+  margin: 0;
+  font:
+    15px/1.7 Arial,
+    sans-serif;
+}
+.modern-footer .footer-address p {
+  margin: 0;
+  min-width: 0;
+}
+.modern-footer .footer-address a {
+  padding-block: 0;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  overflow-wrap: anywhere;
+}
+.modern-footer .footer-label {
+  display: block;
+  margin-bottom: 6px;
+  color: #b3cbc4;
+  font:
+    700 12px/1.5 Arial,
+    sans-serif;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+.modern-footer .partners {
+  order: 3;
+  grid-column: 1/-1;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: center;
+  margin: 0;
+}
+.modern-footer .partners img {
+  width: 180px;
+  height: 88px;
+  object-fit: contain;
+  padding: 16px;
+  border-radius: 12px;
+  background: white;
+}
+.modern-footer .footer-legal {
+  order: 4;
+  grid-column: 1/-1;
+  margin: 0;
+  padding-top: 24px;
+  border-top: 1px solid #ffffff26;
+  font-size: 13px;
+  color: #b3cbc4;
+}
+.modern-footer a:focus-visible {
+  outline-color: var(--sb-gold);
+}
+@media (hover: hover) {
+  .modern-footer a:hover {
+    color: var(--sb-gold);
+  }
+}
+@media (max-width: 900px) {
+  .modern-footer .footer-top {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .modern-footer .footer-top nav {
+    justify-content: flex-start;
+  }
+  .modern-footer .footer-grid {
+    gap: 32px;
+  }
+}
+@media (max-width: 600px) {
+  .modern-footer {
+    padding: 40px 24px 24px;
+  }
+  .modern-footer .footer-top {
+    padding-bottom: 24px;
+    margin-bottom: 28px;
+  }
+  .modern-footer .footer-top nav {
+    display: grid;
+    width: 100%;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px 20px;
+  }
+  .modern-footer .footer-grid {
+    grid-template-columns: 1fr;
+  }
+  .modern-footer .footer-address {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .modern-footer .footer-mission {
+    font-size: 15px;
+  }
+  .modern-footer .partners {
+    gap: 12px;
+  }
+  .modern-footer .partners img {
+    width: min(180px, calc((100vw - 60px) /2));
+    height: 82px;
+    padding: 12px;
+  }
+}

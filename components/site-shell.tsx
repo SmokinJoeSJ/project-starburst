@@ -144,36 +144,43 @@ export function FacebookBand() {
 }
 export function Footer() {
   return (
-    <footer className="site-footer">
-      <div className="footer-top">
-        <Link href="/" aria-label="Project Starburst home">
-          <img
-            className="logo"
-            src="/assets/logo.svg"
-            alt="Project Starburst"
-            width="155"
-            height="56"
-          />
-        </Link>
-        <nav aria-label="Footer navigation">
-          <NavigationLinks />
-        </nav>
-      </div>
-      <div className="footer-grid">
-        <div>
-          <p>
-            Project Starburst&apos;s mission is to provide food and basic needs
-            in a dignified manner for our neighbors in Mecosta and Osceola
-            Counties. We are primarily a food and hygiene need pantry but offer
-            other services as well.
-          </p>
-          <address>
+    <footer className="site-footer modern-footer">
+      <div className="footer-shell">
+        <div className="footer-top">
+          <Link href="/" aria-label="Project Starburst home">
+            <img
+              className="logo"
+              src="/assets/logo.svg"
+              alt="Project Starburst"
+              width="155"
+              height="56"
+            />
+          </Link>
+          <nav aria-label="Footer navigation">
+            {navigation.map(([name, href]) => (
+              <Link key={href} href={href}>
+                {name}
+              </Link>
+            ))}
+          </nav>
+        </div>
+        <div className="footer-grid">
+          <div className="footer-mission">
             <p>
-              Hours: <ContentText fieldId="shared.hours.days" />,{' '}
+              Project Starburst&apos;s mission is to provide food and basic
+              needs in a dignified manner for our neighbors in Mecosta and
+              Osceola Counties. We are primarily a food and hygiene need pantry
+              but offer other services as well.
+            </p>
+          </div>
+          <address className="footer-address">
+            <p>
+              <span className="footer-label">Hours:</span>{' '}
+              <ContentText fieldId="shared.hours.days" />,{' '}
               <ContentText fieldId="shared.hours.time" />.
             </p>
             <p>
-              Phone:{' '}
+              <span className="footer-label">Phone:</span>{' '}
               <a href={organization.phone.href}>
                 <ContentText fieldId="shared.phone.display" />
               </a>
@@ -184,37 +191,38 @@ export function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                Address: {organization.address.street},{' '}
-                {organization.address.mailingBox}, {organization.address.city},{' '}
-                {organization.address.state} {organization.address.zip}
+                <span className="footer-label">Address:</span>{' '}
+                {organization.address.street}, {organization.address.mailingBox}
+                , {organization.address.city}, {organization.address.state}{' '}
+                {organization.address.zip}
                 <span className="sr-only"> (map opens in a new tab)</span>
               </a>
             </p>
             <p>
-              Email:{' '}
+              <span className="footer-label">Email:</span>{' '}
               <a href={organization.emailHref}>
                 <ContentText fieldId="shared.email" />
               </a>
             </p>
           </address>
-        </div>
-        <p>
-          Copyright ©2025 Project Starburst. All rights reserved. We are a 501c3
-          non-profit agency.
-        </p>
-        <div className="partners">
-          <img
-            src="/assets/united-way.jpg"
-            alt="United Way"
-            width="124"
-            height="55"
-          />
-          <img
-            src="/assets/fremont-area.jpg"
-            alt="Fremont Area Community Foundation"
-            width="124"
-            height="55"
-          />
+          <p className="footer-legal">
+            Copyright ©2025 Project Starburst. All rights reserved. We are a
+            501c3 non-profit agency.
+          </p>
+          <div className="partners">
+            <img
+              src="/assets/united-way.jpg"
+              alt="United Way"
+              width="124"
+              height="55"
+            />
+            <img
+              src="/assets/fremont-area.jpg"
+              alt="Fremont Area Community Foundation"
+              width="124"
+              height="55"
+            />
+          </div>
         </div>
       </div>
     </footer>
