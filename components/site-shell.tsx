@@ -117,27 +117,36 @@ export function Header({
 }
 export function FacebookBand() {
   return (
-    <section className="facebook-band">
+    <section
+      className="facebook-band sb-facebook-band"
+      aria-labelledby="facebook-heading"
+    >
       <div className="facebook-card">
+        <img
+          src="/assets/facebook.svg"
+          alt=""
+          width="48"
+          height="48"
+          loading="lazy"
+        />
         <div>
-          <h2>
+          <h2 id="facebook-heading">
             <ContentText fieldId="shared.facebook.heading" />
           </h2>
           <p>
             <ContentText fieldId="shared.facebook.description" />
           </p>
-          <CtaLink
-            href={organization.facebook}
-            variant="secondary"
-            icon="external"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <ContentText fieldId="shared.facebook.action" />
-            <span className="sr-only"> (opens in a new tab)</span>
-          </CtaLink>
         </div>
-        <img src="/assets/facebook.svg" alt="" width="125" height="125" />
+        <CtaLink
+          href={organization.facebook}
+          variant="secondary"
+          icon="external"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <ContentText fieldId="shared.facebook.action" />
+          <span className="sr-only"> (opens in a new tab)</span>
+        </CtaLink>
       </div>
     </section>
   );

@@ -246,20 +246,6 @@ export default function Page({
           <ContentText fieldId="donate.have-a-question-about-giving.we-d-be-glad-to-help-you" />
         </p>
       </ActionClosing>
-      <div className="action-follow action-container">
-        <CtaLink
-          href={organization.facebook}
-          variant="text"
-          icon="external"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <ContentText fieldId="donate.content.follow-project-starburst-on-facebook" />
-          <span className="sr-only">
-            <ContentText fieldId="donate.content.opens-in-a-new-tab" />
-          </span>
-        </CtaLink>
-      </div>
     </main>
   );
 }

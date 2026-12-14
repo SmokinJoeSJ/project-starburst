@@ -268,23 +268,6 @@ export default function Page() {
           </CtaLink>
         </div>
       </section>
-      <div className="action-follow action-container">
-        <CtaLink
-          href={organization.facebook}
-          variant="text"
-          icon="external"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <ContentText fieldId="volunteer.content.follow-project-starburst-on-facebook" />
-          <span className="sr-only">
-            <ContentText fieldId="volunteer.content.opens-in-a-new-tab" />
-          </span>
-        </CtaLink>
-        <p>
-          <ContentText fieldId="volunteer.content.updates-on-hours-events-and-announcements" />
-        </p>
-      </div>
     </main>
   );
 }

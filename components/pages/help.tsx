@@ -174,23 +174,6 @@ export default function Page() {
           <ContentText fieldId="help.not-sure-where-to-start.call-during-pantry-hours-or-send" />
         </p>
       </ActionClosing>
-      <div className="action-follow action-container">
-        <CtaLink
-          href={organization.facebook}
-          variant="text"
-          icon="external"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <ContentText fieldId="help.content.follow-project-starburst-on-facebook" />
-          <span className="sr-only">
-            <ContentText fieldId="help.content.opens-in-a-new-tab" />
-          </span>
-        </CtaLink>
-        <p>
-          <ContentText fieldId="help.content.updates-on-hours-events-and-announcements" />
-        </p>
-      </div>
     </main>
   );
 }

@@ -110,23 +110,6 @@ export default function Page({
         </div>
         <ContactForm recipient={recipient} preview={preview} />
       </section>
-      <TextSection
-        title={<ContentText fieldId="contact.follow-us.follow-us" />}
-        className="contact-social"
-      >
-        <p>
-          <ContentText fieldId="contact.follow-us.stay-updated-and-connected-with-us" />
-        </p>
-        <a
-          className="social-link"
-          href={organization.facebook}
-          target="_blank"
-          rel="noreferrer"
-          aria-label="Project Starburst on Facebook"
-        >
-          <img src="/assets/facebook.svg" alt="" width="42" height="42" />
-        </a>
-      </TextSection>
     </main>
   );
 }

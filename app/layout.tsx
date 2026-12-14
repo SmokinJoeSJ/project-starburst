@@ -7,6 +7,7 @@ import './actions.css';
 import './about.css';
 import './contact.css';
 import './footer.css';
+import './facebook.css';
 import './editor-preview.css';
 export const metadata: Metadata = {
   title: {

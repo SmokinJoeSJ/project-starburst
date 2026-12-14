@@ -2,7 +2,6 @@ import { ContentText } from '@/components/content/fields';
 import { CtaLink } from '@/components/cta';
 import { organization, reportedImpact } from '@/lib/organization';
 import { PageHero, TextSection } from '@/components/page-parts';
-import { FacebookBand } from '@/components/site-shell';
 export default function Page() {
   return (
     <main id="main" className="about-page">
@@ -228,7 +227,6 @@ export default function Page() {
           </span>
         </CtaLink>
       </TextSection>
-      <FacebookBand />
     </main>
   );
 }

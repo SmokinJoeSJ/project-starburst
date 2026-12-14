@@ -1,7 +1,6 @@
 import { ContentText, ContentImage } from '@/components/content/fields';
 import { CtaLink } from '@/components/cta';
 import { reportedImpact } from '@/lib/organization';
-import { FacebookBand } from '@/components/site-shell';
 import { Testimonials } from '@/components/testimonials';
 export default function Home() {
   return (
@@ -129,7 +128,6 @@ export default function Home() {
           </CtaLink>
         </div>
       </section>
-      <FacebookBand />
     </main>
   );
 }
