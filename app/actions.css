@@ -1200,3 +1200,33 @@ html {
     transform: scale(0.96);
   }
 }
+
+/* Center desktop navigation against the viewport without moving the brand. */
+@media (min-width: 1200px) {
+  .site-header .desktop-nav {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: max-content;
+    margin: 0;
+  }
+}
+/* Use the existing compact controls before centered links would crowd the logo. */
+@media (min-width: 1001px) and (max-width: 1199px) {
+  .site-header .desktop-nav {
+    display: none;
+  }
+  .site-header .mobile-menu {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+  }
+  .site-header .header-quick-help {
+    display: inline-flex;
+    padding: 10px 14px;
+    min-height: 44px;
+  }
+}
