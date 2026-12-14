@@ -698,12 +698,14 @@ textarea:focus-visible {
 }
 .story-track {
   display: flex;
-  gap: 15px;
+  gap: 16px;
   overflow-x: auto;
   scroll-snap-type: x mandatory;
+  scroll-padding-inline: 20px;
   padding: 0 20px 15px;
-  scrollbar-width: thin;
-  scrollbar-color: #c9c9c9 transparent;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+  position: relative;
 }
 .story-track blockquote {
   flex: 0 0 295px;
@@ -1485,4 +1487,38 @@ textarea:focus-visible {
   .season-feature--bowls > div {
     order: 1;
   }
+}
+
+.story-track::-webkit-scrollbar {
+  display: none;
+}
+.story-track blockquote {
+  flex-basis: min(340px, calc(100vw - 64px));
+}
+.story-track cite {
+  display: block;
+}
+.story-track footer {
+  margin-top: 32px;
+}
+.story-track footer cite {
+  margin-top: 0;
+}
+.story-source {
+  display: inline-block;
+  font-size: 14px;
+  margin-top: 12px;
+  text-decoration: underline;
+}
+.story-count {
+  min-width: 88px;
+  text-align: center;
+  font:
+    14px Arial,
+    sans-serif;
+  align-self: center;
+}
+.story-controls button {
+  width: 46px;
+  height: 46px;
 }
