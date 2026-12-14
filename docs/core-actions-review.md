@@ -123,3 +123,6 @@ Lint,TypeScript,29tests,both builds/static export pass.101 Chromium checks acros
 
 Header alignment preview delivery: implementation 22ab0b0b53531081820b8f8cb036d56ab685101d deployed READY as dpl_GFrktZgTvALMGd7DBNpisnynZUis (project-starburst-4xaq8peof-platinum-luxe-media.vercel.app). Assigned only projectstarburst.plm.site; separate anonymous request returned HTTP 200 and verified centered desktop header CSS. Live Wix and production branches unchanged.
 
+
+December 14 Stripe backend preparation: added disabled Vercel checkout/webhook functions, server-only configuration guards, one-time/monthly USD Checkout creation, account binding and request idempotency, signed raw-body event validation, duplicate-safe append-only receipt storage, and an unapplied isolated-database migration. No UI activation, credentials, provider account, database or PLM registration changes. Stripe app requires reauthentication. See docs/payments/stripe-readiness.md for remaining sandbox, frontend, portal, abuse protection and launch acceptance. Lint, TypeScript, 36 tests and both existing builds pass; hosted function packaging and disabled response verification follows. No real payment processed.
+

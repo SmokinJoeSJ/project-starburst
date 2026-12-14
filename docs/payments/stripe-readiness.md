@@ -1,0 +1,30 @@
+# Starburst donation backend preparation — December 14, 2026
+
+Status: implemented and disabled. No Stripe account, bank account, webhook destination, database, PLM registration or production setting was changed. The connected Stripe app returned `UNAUTHORIZED` / reauthentication required. We have not established whether Starburst already owns a Stripe account. Do not use PLM's merchant account for Starburst donations.
+
+## Prepared implementation
+
+- `POST /api/stripe/checkout`: hosted Checkout for one-time gifts or monthly subscriptions, USD $1–$10,000. The server validates integer cents, frequency, UUID request ID, exact request origin and receiving Stripe account. Fixed return addresses prevent open redirects. A stable idempotency key protects repeated submissions; the frontend must retain its request ID for retries and issue a new UUID for a changed gift.
+- `POST /api/stripe/webhook`: verifies the raw request body with Stripe's SDK and timestamp tolerance before storing anything. Handles completed/delayed checkout, renewal payments/failures, subscription updates/cancellations, refunds and disputes. Invalid signatures/environment mismatches are rejected. Database failures return non-2xx so Stripe can retry.
+- `docs/payments/donation-event-ledger.sql`: unapplied migration for an append-only receipt ledger. Unique event IDs make retries harmless. RLS denies browser/ordinary authenticated access. No donor names, emails, card details or full payloads are copied. The database is not a donation balance or subscription-state projection; Stripe remains authoritative. A completed checkout with `unpaid` is recorded as unpaid, never as a successful gift. Out-of-order receipts do not overwrite state.
+- New Vercel Node functions sit beside the existing static site; the Cloudflare build is preserved but does not serve these APIs. Server-only configuration is never imported by page/client code. Existing DonationForm and PLM editor side-effect blocking remain unchanged.
+
+## Next session: connect and verify in a separate Stripe sandbox
+
+1. Reconnect Stripe and select **Project Starburst's own account**. Confirm the organization representative, nonprofit details, receipt branding, bank destination and who receives account alerts. Keep Wix payments running independently. No Wix donor/payment history is migrated by this work.
+2. Select an owner-approved isolated database for Starburst receipts; review/apply the supplied SQL there. Do not assume the PLM production database is approved. Store its server credential and Stripe key as sensitive deployment variables; never paste them into chat or commit them.
+3. Create a restricted sandbox key with only permissions needed for account retrieval and Checkout creation (including the related product/price/customer/subscription/payment resources required by Stripe). Confirm least privilege with real sandbox requests. Set the exact `acct_...` ID and sandbox `rk_test_...` key. No public/publishable key is needed for hosted Checkout.
+4. Create a snapshot-event webhook for `https://projectstarburst.plm.site/api/stripe/webhook` with the event types listed in `server/donations.mjs`. Set its endpoint-specific signing secret. Configure database URL/service credential. Keep `STARBURST_PAYMENTS_ENABLED=false` until the database and webhook are ready; temporarily enable only within the isolated test configuration.
+5. Verify Vercel packages both Node functions and routes POST requests correctly beside static HTML/RSC. Configure edge rate limiting for checkout to prevent session/card-testing abuse before enabling a donor-facing button. The code's origin check is CSRF protection, not bot protection or a distributed rate limiter.
+6. Wire the reviewed donor form to checkout with a one-time/monthly choice, visible recurring amount/interval, submission lock, retained request ID, error/retry state and accessible status. Returning from Checkout must **not** announce successful payment based on query parameters. Existing disabled form intentionally remains until sandbox acceptance.
+7. Run actual sandbox one-time/monthly payments, duplicate clicks, cancellation, delayed success/failure, renewal/failure, cancellation, refunds/disputes, altered signatures, replayed/out-of-order delivery and database outage/recovery. Verify duplicate receipt counts and Stripe Dashboard records. Local SDK fixtures do not certify hosted Stripe processing.
+8. Configure Stripe receipts, failed-payment notifications and the hosted customer portal's email-login link so monthly donors can update cards/cancel securely. Confirm donor-facing terms and receipt/tax language with Starburst; this code makes no tax-deductibility claim. No custom email system or authenticated donor portal is implemented here.
+9. Before live activation: separate owner-approved launch, live credentials/endpoint, readiness review and production frontend wiring. Live key selection requires Production + main + the existing explicit launch flag, and only the www production origin. Preview rejects live keys. Confirm webhook delivery alerts and database retention/backups before launch.
+
+## PLM connection is a separate task
+
+The existing `content/editor-binding.json` remains unbound, with no canonical Site UUID. Follow `docs/editor/plm-handoff.md` to discover the existing PLM Starburst Site, register the exact preview origin and approved content baseline, and test save/review/publish permissions. Do not create a duplicate Site or replace Wix's live URL with a preview. PLM should distinguish **Live (Wix)** from **Redesign preview**. This backend preparation does not change PLM's displayed live site or attach payment records to PLM.
+
+## Documentation used
+
+Stripe-hosted Checkout and Billing integration guidance; [webhook signature and delivery guidance](https://docs.stripe.com/events/manage-webhook-endpoints); installed `stripe-best-practices` skill (payments, billing and security references). Stripe SDK pinned to the current npm release 23.3.0, using its default API version. No API response, key, donor data or account configuration was fabricated.
