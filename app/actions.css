@@ -378,12 +378,6 @@
   outline-offset: 5px;
   border-radius: 12px;
 }
-@media (prefers-reduced-motion: no-preference) {
-  .action-hero-copy,
-  .action-hero-photo {
-    animation: action-arrive 550ms var(--sb-ease) both;
-  }
-}
 @keyframes action-arrive {
   from {
     opacity: 0.5;
@@ -1141,7 +1135,9 @@
   background: linear-gradient(115deg, #fffffff5, #f8f5eaf2);
   border-bottom-color: var(--sb-line);
 }
-.site-header--light[data-scrolled='true'] { background: transparent; }
+.site-header--light[data-scrolled='true'] {
+  background: transparent;
+}
 .site-header[data-scrolled='true']::before {
   opacity: 1;
 }
@@ -1171,5 +1167,36 @@ html {
 @media (prefers-reduced-motion: reduce) {
   .site-header::before {
     transition: none;
+  }
+}
+
+/* Fast feedback on actual actions; hover-only enhancement for fine pointers. */
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  .season-flyer img,
+  .sponsor-card {
+    transition:
+      transform 180ms var(--sb-ease),
+      box-shadow 180ms ease;
+  }
+  .season-flyer:hover img {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 26px #102b2117;
+  }
+  .sponsor-card:hover {
+    transform: translateY(-2px);
+  }
+  .desktop-nav a:not(.cta) {
+    transition: color 140ms ease;
+  }
+  .desktop-nav a:not(.cta):hover {
+    color: #e5b022;
+  }
+  .story-controls button {
+    transition:
+      background-color 140ms ease,
+      transform 140ms ease;
+  }
+  .story-controls button:active {
+    transform: scale(0.96);
   }
 }
