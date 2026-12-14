@@ -4,6 +4,7 @@ import type { Metadata } from 'next';
 import { SiteChrome } from '@/components/content/site-chrome';
 import './globals.css';
 import './actions.css';
+import './about.css';
 import './editor-preview.css';
 export const metadata: Metadata = {
   title: {

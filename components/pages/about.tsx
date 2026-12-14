@@ -5,7 +5,7 @@ import { PageHero, TextSection } from '@/components/page-parts';
 import { FacebookBand } from '@/components/site-shell';
 export default function Page() {
   return (
-    <main id="main">
+    <main id="main" className="about-page">
       <PageHero
         className="about-hero"
         title={
@@ -41,6 +41,7 @@ export default function Page() {
       </div>
       <TextSection
         title={<ContentText fieldId="about.what-we-do.what-we-do" />}
+        className="about-program"
       >
         <h3 className="large-subheading">
           <ContentText fieldId="about.what-we-do.monthly-grocery-program" />
@@ -67,6 +68,7 @@ export default function Page() {
         title={
           <ContentText fieldId="about.individual-case-management.individual-case-management" />
         }
+        className="about-support"
       >
         <div className="left-copy">
           <p>
@@ -106,29 +108,36 @@ export default function Page() {
         title={
           <ContentText fieldId="about.making-a-difference-in-our-community.making-a-difference-in-our-community" />
         }
-        className="wide-heading"
+        className="wide-heading about-impact"
       >
         <div className="left-copy">
           <p>
             <ContentText fieldId="about.making-a-difference-in-our-community.for-over-50-years-project-starburst" />
           </p>
-          <p>
-            🆕 {reportedImpact.clients}
-            <ContentText fieldId="about.making-a-difference-in-our-community.clients" />
-            <br />
-            <ContentText fieldId="about.making-a-difference-in-our-community.copy" />
-            {reportedImpact.individuals}
-            <ContentText fieldId="about.making-a-difference-in-our-community.individuals-served" />
-            <br />
-            🍽️ {reportedImpact.families}
-            <ContentText fieldId="about.making-a-difference-in-our-community.families-fed" />
-            <br />🥫 {reportedImpact.meals}
-            <ContentText fieldId="about.making-a-difference-in-our-community.total-meals-provided" />
-          </p>
+          <div className="about-stat-grid">
+            <p>
+              🆕 <strong>{reportedImpact.clients}</strong>
+              <ContentText fieldId="about.making-a-difference-in-our-community.clients" />
+            </p>
+            <p>
+              <ContentText fieldId="about.making-a-difference-in-our-community.copy" />
+              <strong>{reportedImpact.individuals}</strong>
+              <ContentText fieldId="about.making-a-difference-in-our-community.individuals-served" />
+            </p>
+            <p>
+              🍽️ <strong>{reportedImpact.families}</strong>
+              <ContentText fieldId="about.making-a-difference-in-our-community.families-fed" />
+            </p>
+            <p>
+              🥫 <strong>{reportedImpact.meals}</strong>
+              <ContentText fieldId="about.making-a-difference-in-our-community.total-meals-provided" />
+            </p>
+          </div>
         </div>
       </TextSection>
       <TextSection
         title={<ContentText fieldId="about.our-values.our-values" />}
+        className="about-values"
       >
         <div className="left-copy">
           <p>
@@ -146,33 +155,38 @@ export default function Page() {
         title={<ContentText fieldId="about.meet-our-team.meet-our-team" />}
         className="team-section"
       >
-        <p>
-          <ContentText fieldId="about.meet-our-team.our-staff" />
-        </p>
-        <p>
-          <ContentText fieldId="about.meet-our-team.connie-koepke-pantry-manager" />
-          <br />
-          <a href={organization.emailHref}>
-            <ContentText fieldId="shared.email" />
-          </a>
-        </p>
-        <p className="spaced">
-          <ContentText fieldId="about.meet-our-team.allan-bauman-assistant-pantry-manager" />
-        </p>
-        <p className="spaced">
-          <ContentText fieldId="about.meet-our-team.board-of-directors" />
-        </p>
-        <p>
-          <ContentText
-            fieldId="about.meet-our-team.alice-bandstra-president-russ-nehmer"
-            breakClass=""
-          />
-        </p>
+        <div className="about-team-card">
+          <h3>
+            <ContentText fieldId="about.meet-our-team.our-staff" />
+          </h3>
+          <p>
+            <ContentText fieldId="about.meet-our-team.connie-koepke-pantry-manager" />
+            <br />
+            <a href={organization.emailHref}>
+              <ContentText fieldId="shared.email" />
+            </a>
+          </p>
+          <p className="spaced">
+            <ContentText fieldId="about.meet-our-team.allan-bauman-assistant-pantry-manager" />
+          </p>
+        </div>
+        <div className="about-team-card">
+          <h3>
+            <ContentText fieldId="about.meet-our-team.board-of-directors" />
+          </h3>
+          <p>
+            <ContentText
+              fieldId="about.meet-our-team.alice-bandstra-president-russ-nehmer"
+              breakClass=""
+            />
+          </p>
+        </div>
       </TextSection>
       <TextSection
         title={
           <ContentText fieldId="about.how-you-can-help.how-you-can-help" />
         }
+        className="about-help"
       >
         <p>
           <ContentText
@@ -193,7 +207,7 @@ export default function Page() {
         title={
           <ContentText fieldId="about.non-discrimination-statement.non-discrimination-statement" />
         }
-        className="wide-copy"
+        className="wide-copy about-policy"
       >
         <p>
           <ContentText
