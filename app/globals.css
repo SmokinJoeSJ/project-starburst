@@ -1421,3 +1421,68 @@ textarea:focus-visible {
     gap: 18px;
   }
 }
+/* Owner-supplied Souper Supper flyers; reuse the existing action typography/CTAs. */
+.season-feature {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 80px 32px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 64px;
+}
+.season-feature h2 {
+  font-size: clamp(30px, 3.5vw, 48px);
+  line-height: 1.12;
+  margin-bottom: 24px;
+}
+.season-feature h3 {
+  margin-top: 28px;
+  margin-bottom: 12px;
+}
+.season-feature p,
+.season-feature li,
+.season-details {
+  line-height: 1.7;
+}
+.season-feature p {
+  margin-bottom: 20px;
+}
+.season-feature ul {
+  list-style: disc;
+  padding-left: 22px;
+}
+.season-flyer {
+  display: block;
+  min-width: 0;
+}
+.season-flyer img {
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+}
+.season-flyer span {
+  display: block;
+  margin-top: 12px;
+  text-decoration: underline;
+  font-size: 14px;
+}
+.season-details > div {
+  margin: 20px 0;
+}
+.season-details dt {
+  font-weight: 700;
+}
+.season-feature--bowls {
+  border-top: 1px solid #dddddd;
+}
+@media (max-width: 760px) {
+  .season-feature {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    padding: 48px 24px;
+  }
+  .season-feature--bowls > div {
+    order: 1;
+  }
+}

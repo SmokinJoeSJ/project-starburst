@@ -1,4 +1,5 @@
-import { ContentText, ContentImage } from '@/components/content/fields';
+import { ContentText } from '@/components/content/fields';
+import Link from 'next/link';
 import {
   organization,
   acceptedGoods,
@@ -72,17 +73,33 @@ export default function Page({
           <p>
             <ContentText fieldId="shared.local-giving-statement" />
           </p>
-          <ContentImage
-            src="/assets/ffdbc4_8ae35597893b416c8dd1e74db2f2b23e~mv2.png"
-            alt="From one neighbor to another — support your local food pantry"
-            width="168"
-            height="108"
-            loading="lazy"
-            imageField="donate.action-donation-layout-action-container.image"
-            altField="donate.action-donation-layout-action-container.image.alt"
-          />
         </div>
         <DonationForm link={link} preview={preview} />
+      </section>
+
+      <section
+        className="action-other-giving action-container"
+        aria-labelledby="monthly-giving-title"
+      >
+        <p className="action-eyebrow">Give a little. Make it lasting.</p>
+        <h2 id="monthly-giving-title">Become a monthly donor.</h2>
+        <p>
+          A regular monthly gift helps keep food and everyday essentials
+          available for our neighbors throughout the year. Choose an amount that
+          works for you and make ongoing support part of your routine.
+        </p>
+        <p>
+          Call Project Starburst to talk about monthly giving. Online recurring
+          donations are not available yet.
+        </p>
+        <CtaLink href={organization.phone.href}>
+          Ask about monthly giving
+        </CtaLink>
+        <p>
+          <Link href="/soupersupper#bowl-kits">
+            Looking for a gift that gives back? Explore our $20 bowl kits.
+          </Link>
+        </p>
       </section>
 
       <section
