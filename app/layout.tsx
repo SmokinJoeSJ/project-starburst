@@ -5,6 +5,7 @@ import { SiteChrome } from '@/components/content/site-chrome';
 import './globals.css';
 import './actions.css';
 import './about.css';
+import './contact.css';
 import './editor-preview.css';
 export const metadata: Metadata = {
   title: {

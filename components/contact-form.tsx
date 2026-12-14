@@ -51,50 +51,63 @@ export function ContactForm({
     <section className="contact-form-wrap">
       <form className="site-form" onSubmit={submit}>
         <h2>Contact us</h2>
-        <label htmlFor="firstName">First name</label>
-        <Input
-          id="firstName"
-          name="firstName"
-          autoComplete="given-name"
-          placeholder="First name"
-          maxLength={100}
-        />
-        <label htmlFor="lastName">Last name</label>
-        <Input
-          id="lastName"
-          name="lastName"
-          autoComplete="family-name"
-          placeholder="Last name"
-          maxLength={100}
-        />
-        <label htmlFor="email">Email*</label>
-        <Input
-          type="email"
-          id="email"
-          name="email"
-          autoComplete="email"
-          placeholder="Email"
-          required
-          maxLength={254}
-        />
-        <label htmlFor="phone">Phone</label>
-        <Input
-          type="tel"
-          id="phone"
-          name="phone"
-          autoComplete="tel"
-          placeholder="Phone"
-          maxLength={40}
-        />
-        <label htmlFor="message">Message*</label>
-        <Textarea
-          id="message"
-          name="message"
-          placeholder="Message"
-          required
-          rows={5}
-          maxLength={2000}
-        />
+        <div className="contact-form-fields">
+          {' '}
+          <div className="contact-field contact-field--firstName">
+            <label htmlFor="firstName">First name</label>
+            <Input
+              id="firstName"
+              name="firstName"
+              autoComplete="given-name"
+              placeholder="First name"
+              maxLength={100}
+            />
+          </div>
+          <div className="contact-field contact-field--lastName">
+            <label htmlFor="lastName">Last name</label>
+            <Input
+              id="lastName"
+              name="lastName"
+              autoComplete="family-name"
+              placeholder="Last name"
+              maxLength={100}
+            />
+          </div>
+          <div className="contact-field contact-field--email">
+            <label htmlFor="email">Email*</label>
+            <Input
+              type="email"
+              id="email"
+              name="email"
+              autoComplete="email"
+              placeholder="Email"
+              required
+              maxLength={254}
+            />
+          </div>
+          <div className="contact-field contact-field--phone">
+            <label htmlFor="phone">Phone</label>
+            <Input
+              type="tel"
+              id="phone"
+              name="phone"
+              autoComplete="tel"
+              placeholder="Phone"
+              maxLength={40}
+            />
+          </div>
+          <div className="contact-field contact-field--message">
+            <label htmlFor="message">Message*</label>
+            <Textarea
+              id="message"
+              name="message"
+              placeholder="Message"
+              required
+              rows={5}
+              maxLength={2000}
+            />
+          </div>
+        </div>
         <p className="form-note" id="email-help">
           {preview
             ? recipient
