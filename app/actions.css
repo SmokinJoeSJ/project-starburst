@@ -97,7 +97,7 @@
   }
 }
 .site-header--light {
-  position: relative;
+  position: sticky;
   height: 88px;
   color: var(--sb-ink);
   background: #fff;
@@ -1106,4 +1106,70 @@
     1rem/1.5 Arial,
     Helvetica,
     sans-serif;
+}
+
+/* Persistent header: opaque gradient fallback; blur is an enhancement. */
+.site-header {
+  position: fixed;
+  top: 0;
+  height: 88px;
+  isolation: isolate;
+}
+.site-header--light {
+  position: sticky;
+}
+.site-header > a {
+  flex-shrink: 0;
+}
+.site-header .logo {
+  width: 190px;
+  height: 68px;
+}
+.site-header::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(115deg, #081b28f5, #17383af2);
+  border-bottom: 1px solid #ffffff26;
+  box-shadow: 0 8px 24px #00141b1a;
+  transition: opacity 200ms ease;
+}
+.site-header--light::before {
+  background: linear-gradient(115deg, #fffffff5, #f8f5eaf2);
+  border-bottom-color: var(--sb-line);
+}
+.site-header--light[data-scrolled='true'] { background: transparent; }
+.site-header[data-scrolled='true']::before {
+  opacity: 1;
+}
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .site-header::before {
+    background: linear-gradient(115deg, #081b28e6, #17383ac7);
+    -webkit-backdrop-filter: blur(18px) saturate(135%);
+    backdrop-filter: blur(18px) saturate(135%);
+  }
+  .site-header--light::before {
+    background: linear-gradient(115deg, #ffffffe6, #f8f5eac7);
+  }
+}
+html {
+  scroll-padding-top: 108px;
+}
+
+@media (max-width: 700px) {
+  .site-header {
+    height: 80px;
+  }
+  .site-header .logo {
+    width: 160px;
+    height: 58px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-header::before {
+    transition: none;
+  }
 }

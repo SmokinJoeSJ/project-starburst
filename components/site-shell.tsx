@@ -1,7 +1,7 @@
 'use client';
 import { ContentText } from '@/components/content/fields';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import Link from 'next/link';
 import { Menu } from 'lucide-react';
@@ -61,9 +61,23 @@ export function Header({
   const actualPathname = usePathname();
   const pathname = pathnameOverride ?? actualPathname;
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    const update = () => setScrolled(window.scrollY > 24);
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('pageshow', update);
+    return () => {
+      window.removeEventListener('scroll', update);
+      window.removeEventListener('pageshow', update);
+    };
+  }, []);
   const light = ['/get-help', '/donate', '/volunteer'].includes(pathname);
   return (
-    <header className={'site-header' + (light ? ' site-header--light' : '')}>
+    <header
+      className={'site-header' + (light ? ' site-header--light' : '')}
+      data-scrolled={scrolled}
+    >
       <Link href="/" aria-label="Project Starburst home">
         <img
           className="logo"
