@@ -125,7 +125,8 @@
 .about-page .about-impact .left-copy {
   margin-top: 0;
 }
-.about-page .about-support .text-content {
+.about-page .about-support .text-content,
+.about-page .about-support .left-copy {
   text-align: center;
 }
 .about-page .about-support .bullets {
