@@ -281,3 +281,6 @@ Fundraiserpreviewc73ae14READYdpl_4H6i6NTskHK82ij4Q5dCwvToUcon(project-starburst-
 Owner wording applied exactly in About: Personal hygiene items, based on availability; then a real line break; Donated Bomba’s socks, t-shirts and underwear. Source8d45575,approvedcontenthashrecomputed.Lint,type-check,36tests,bothbuildtargets pass.GeneratedHTMLlinebreak/exactwording checked.Noothercopychanged.
 
 Delivery verified: preview deployment dpl_GhptaqdyLJwaghKfsaAKwqpEyeD6 is Ready, stable projectstarburst.plm.site alias updated, and hosted About HTML contains the exact two sentences separated by a br element.
+
+## Fillable 2027 volunteer application
+Added five empty interactive text fields for name, address, phone, email, and major, retaining original artwork and handwritten signature/date lines. Preserved original PDF and linked a versioned fillable PDF. Verified saved sample values through PyMuPDF and pypdf canonical fields and widget appearances, and visually reviewed filled render. Lint, type-check, 36 tests, and both builds passed.
