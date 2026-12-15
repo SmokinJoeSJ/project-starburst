@@ -1232,3 +1232,13 @@ html {
     min-height: 44px;
   }
 }
+.volunteer-fill-form { margin-top:32px; padding:clamp(20px,4vw,36px); border:1px solid var(--sb-surface-line,#e4e9df); border-radius:20px; background:var(--sb-surface,#fcfdfb); }
+.volunteer-fill-form h3 { margin:0 0 12px; }
+.volunteer-fill-form p { max-width:680px; line-height:1.6; }
+.volunteer-fill-fields { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px; margin:24px 0; }
+.volunteer-fill-fields label { display:flex; flex-direction:column; gap:8px; font-weight:600; }
+.volunteer-fill-fields input { width:100%; min-height:48px; padding:12px; font:inherit; font-size:16px; border:1px solid #a3ada0; border-radius:8px; background:white; color:#25332b; }
+.volunteer-fill-fields input:focus-visible { outline:3px solid #e8b117; outline-offset:2px; }
+.volunteer-fill-form button { min-height:48px; cursor:pointer; }
+.volunteer-fill-form button:disabled { opacity:.65; cursor:wait; }
+@media(max-width:640px) { .volunteer-fill-fields { grid-template-columns:1fr; } }

@@ -284,3 +284,6 @@ Delivery verified: preview deployment dpl_GhptaqdyLJwaghKfsaAKwqpEyeD6 is Ready,
 
 ## Fillable 2027 volunteer application
 Added five empty interactive text fields for name, address, phone, email, and major, retaining original artwork and handwritten signature/date lines. Preserved original PDF and linked a versioned fillable PDF. Verified saved sample values through PyMuPDF and pypdf canonical fields and widget appearances, and visually reviewed filled render. Lint, type-check, 36 tests, and both builds passed.
+
+## Mobile volunteer application
+Added browser fields directly to Volunteer with client-only PDF generation using dynamically loaded pdf-lib. Completed PDF flattens typed answers onto original form for printing/signing, avoiding dependence on mobile PDF form support. Hero CTA leads to application section; blank fillable download remains. No personal information submitted or stored. Tested 390px and 1440px browser typing/generation, no horizontal overflow, stale generated link removal on edits; reopened generated PDF confirms visible sample answers and no interactive fields. Visually reviewed mobile form and generated PDF. Lint, type-check, 36 tests and both builds pass. Physical iOS device not available.

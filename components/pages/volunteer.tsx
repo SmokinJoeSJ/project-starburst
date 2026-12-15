@@ -1,3 +1,4 @@
+import { VolunteerApplicationForm } from '@/components/volunteer-application-form';
 import { FeatureIcon } from '@/components/feature-icon';
 import { ContentText } from '@/components/content/fields';
 import { organization, volunteerOpportunities } from '@/lib/organization';
@@ -46,15 +47,10 @@ export default function Page() {
         altField="volunteer.hero.image.alt"
       >
         <CtaLink
-          href={organization.volunteerApplication.href}
-          icon="download"
-          target="_blank"
-          rel="noopener noreferrer"
+          href="#application"
         >
           <ContentText fieldId="volunteer.hero.apply-to-volunteer" />
-          <span className="sr-only">
-            <ContentText fieldId="volunteer.hero.pdf-opens-in-a-new" />
-          </span>
+
         </CtaLink>
         <CtaLink href="/contact" variant="secondary">
           <ContentText fieldId="volunteer.hero.contact-us" />
@@ -218,6 +214,7 @@ export default function Page() {
             </div>
           </div>
         </div>
+        <VolunteerApplicationForm />
         <div className="action-application-notes">
           <p>
             <strong>
