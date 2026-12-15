@@ -265,3 +265,13 @@ Validation: lint,type-check,36 unit checks,Cloudflare build,Vercel export pass. 
 Owner feedback preview1386ce3 READY as dpl_57jCSKpCFaFJEgp6pzQHLiLbChr8(project-starburst-eqjffdwea-platinum-luxe-media.vercel.app),assigned onlyprojectstarburst.plm.site. Hosted content/PDF verification pending below.
 
 Hosted verification: five changed routes returnedHTTP200 with current totals or PDF links as applicable. /documents/volunteer-application-2027.pdf returnedHTTP200 andSHA256matches the supplied PDF. Full legacy public-browser runner completed63route/viewport renders with no browser exceptions,overflow or missing images, then stopped at its historical27 text/position baseline comparisons (expected intentional owner/design changes); the whole legacy run is NOT recorded as passed. Targeted owner-content/browser acceptance passed all10 route/width cases. Existing baseline snapshots were not silently replaced. LiveWix/main/integration unchanged.
+
+## December 15 fundraiser centering and transparent banner
+
+Fundraiser heading/banner/description centered. Generated a transparent PNG sibling asset with the built-in imagegen background-extraction tool; original JPG retained. Header cards and layout stay unchanged. Both Home and Bowl Kits use public/assets/events/warm-bowls-warm-hearts-transparent.png (2172×724). PNG alpha verified, corner alpha0; visual review confirmed white lettering/navy brushstroke/red heart and no white outer rectangle. No raster-processing fallback was used.
+
+Final edit prompt: Remove ONLY the white/off-white background outside the navy brushstroke, make it alpha transparent; preserve the white Warm Bowls/Warm Hearts lettering, red heart, navy brushstroke and ragged tips; no redesign/recolor/new elements; crop surplus outer canvas without clipping tips. Original full prompt and tool-generated source are retained in session evidence.
+
+Implementation c73ae14. Lint,type-check,36tests,bothbuildtargets pass. Targeted Chromium10 route/width checks passed, including banner midpoint within1px and centered heading at1440/390,nooverflow,loaded image. Screenshot outputs/fundraiser-centered-transparent.png. Physical devices pending.
+
+Fundraiserpreviewc73ae14READYdpl_4H6i6NTskHK82ij4Q5dCwvToUcon(project-starburst-ohdlg9cqw-platinum-luxe-media.vercel.app),assignedonlyprojectstarburst.plm.site.LiveWix/main/integrationunchanged.
