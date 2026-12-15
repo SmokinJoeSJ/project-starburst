@@ -8,16 +8,17 @@
 }
 .about-page .page-hero-content {
   max-width: 1120px;
-  text-align: left;
+  text-align: center;
   margin-inline: auto;
 }
 .about-page .about-hero h1 {
   max-width: 780px;
   font-size: clamp(38px, 4.5vw, 64px);
   line-height: 1.1;
+  margin-inline: auto;
 }
 .about-page .about-hero .hero-description {
-  margin: 24px 0 0;
+  margin: 28px auto 0;
   max-width: 690px;
   font-size: clamp(18px, 1.6vw, 22px);
 }
@@ -27,7 +28,7 @@
 .about-page .quick-contact {
   max-width: 1120px;
   width: calc(100% - 64px);
-  margin: -40px auto 24px;
+  margin: 32px auto 16px;
   border: 1px solid var(--sb-line);
   border-radius: 20px;
   box-shadow: 0 12px 32px #152d2110;
@@ -38,25 +39,37 @@
   font-size: 15px;
 }
 .about-page > .text-section {
-  max-width: 1120px;
+  max-width: 1040px;
+  width: calc(100% - 64px);
   margin-inline: auto;
-  padding: 64px 0;
+  padding: 88px 0;
   text-align: left;
   display: grid;
-  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.6fr);
-  gap: 56px;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  gap: 40px;
   border-bottom: 1px solid var(--sb-line);
 }
 .about-page > .text-section > h2 {
   font-size: clamp(28px, 3vw, 38px);
-  max-width: none;
-  margin: 0;
-  padding-top: 18px;
-  border-top: 3px solid var(--sb-gold);
+  max-width: 780px;
+  margin: 0 auto;
+  padding-top: 24px;
+  text-align: center;
+  position: relative;
+}
+.about-page > .text-section > h2::before {
+  content: '';
+  position: absolute;
+  width: 64px;
+  height: 3px;
+  background: var(--sb-gold);
+  top: 0;
+  left: calc(50% - 32px);
 }
 .about-page .text-content {
-  margin: 0;
-  max-width: none;
+  margin: 0 auto;
+  max-width: 760px;
   width: 100%;
   font-size: 18px;
   line-height: 1.75;
@@ -81,13 +94,13 @@
   background: var(--sb-surface);
   border: 1px solid var(--sb-surface-line);
   border-radius: 18px;
-  padding: 24px;
+  padding: 32px;
 }
 .about-page .about-stat-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
-  margin-top: 28px;
+  gap: 24px;
+  margin-top: 36px;
 }
 .about-page .about-stat-grid > p {
   margin: 0;
@@ -107,12 +120,16 @@
 .about-page > .about-values,
 .about-page > .team-section {
   grid-template-columns: 1fr;
-  gap: 28px;
+  gap: 40px;
+}
+.about-page > .about-values > .text-content,
+.about-page > .team-section > .text-content {
+  max-width: 1040px;
 }
 .about-page .about-values .left-copy {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 20px;
+  gap: 28px;
   margin: 0;
 }
 .about-page .about-values .left-copy > p {
@@ -125,7 +142,7 @@
 .about-page .team-section .text-content {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 24px;
+  gap: 32px;
 }
 .about-page .about-team-card {
   background: var(--sb-surface);
@@ -146,18 +163,17 @@
 }
 .about-page .about-help .button-row {
   margin-top: 28px;
-  justify-content: flex-start;
+  justify-content: center;
+}
+.about-page .about-help .text-content,
+.about-page .about-policy .text-content {
+  text-align: center;
 }
 .about-page .about-policy .cta {
   margin-top: 24px;
 }
 .about-page .facebook-band {
   margin-top: 32px;
-}
-@media (max-width: 1200px) {
-  .about-page > .text-section {
-    margin-inline: 32px;
-  }
 }
 @media (max-width: 760px) {
   .about-page .about-hero {
@@ -172,10 +188,10 @@
     margin-bottom: 8px;
   }
   .about-page > .text-section {
-    margin-inline: 24px;
-    padding-block: 40px;
+    width: calc(100% - 48px);
+    padding-block: 56px;
     grid-template-columns: 1fr;
-    gap: 24px;
+    gap: 32px;
   }
   .about-page .about-values .left-copy,
   .about-page .team-section .text-content {
