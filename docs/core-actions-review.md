@@ -245,3 +245,9 @@ Opticalrefinementpreview8f7fb66READYdpl_3pzimLAt6YXYtjBH7LMLP67DCn9J(project-sta
 WhatWeDo groceryprogram icon/title row,description andHowItWorks copy centered without alteringcontent.Source390031f.Lint,type-check,36tests,bothbuildtargets pass.Chromium1440/1100/820/390checkedcenteredrow/processcopy,headingcenteringandnooverflow.Screenshot outputs/about-program-centered.png.Physicaldevicespending.
 
 Programalignmentpreview390031fREADYdpl_2Q2aWCQ9eq1ZYqDMxRPMRSVhr2Ho(project-starburst-71uuws446-platinum-luxe-media.vercel.app),assignedonlyprojectstarburst.plm.site.LiveWix/main/integrationunchanged.
+
+## December 15 anniversary header and favicon
+
+Header uses supplied combinedwordmark/55-yearbadge JPG,originalbytes retained;CSSviewportremovesunusedwhitecanvaswithoutredrawingart.Logocontainersremain190×68desktop/160×58mobile.FavicondedicatedSVG reusesoriginalyellowStarburstsymbolpathswithsquareviewBox;fullwordmarkremovedfromtabicon.Footermarkunchanged.Source26951b8.Lint,type-check,36tests,bothbuildtargets pass.Chromium1440/1920/1280/390verifiedheadersizing,nooverflow;desktopimageinspected.Physicaldevicespending.Screenshot outputs/desktop-hero-update.png.
+
+Anniversaryheaderpreview26951b8READYdpl_HM1Avdt53UmKpC8nm5jQigzExRZ8(project-starburst-p3tk23h2w-platinum-luxe-media.vercel.app),assignedonlyprojectstarburst.plm.site.LiveWix/main/integrationunchanged.
