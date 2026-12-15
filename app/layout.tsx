@@ -10,6 +10,7 @@ import './footer.css';
 import './facebook.css';
 import './home.css';
 import './icons.css';
+import './navigation.css';
 import './editor-preview.css';
 export const metadata: Metadata = {
   title: {
