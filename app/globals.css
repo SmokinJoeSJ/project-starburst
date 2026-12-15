@@ -22,6 +22,8 @@
   --sb-cream: #fff6dc;
   --sb-paper: #f7f8f3;
   --sb-line: #dce1d7;
+  --sb-surface: #fcfdfb;
+  --sb-surface-line: #e4e9df;
   --sb-ease: cubic-bezier(0.22, 1, 0.36, 1);
   --background: #fff;
   --foreground: #000;
@@ -265,6 +267,8 @@ textarea:focus-visible {
   display: flex;
   align-items: center;
   flex-direction: column;
+  background: var(--sb-surface);
+  border: 1px solid var(--sb-surface-line);
 }
 .impact-grid img {
   height: 170px;
@@ -578,7 +582,7 @@ textarea:focus-visible {
   max-width: 1050px;
 }
 .service-box {
-  background: #f0f0f0;
+  background: var(--sb-surface);
   border-radius: 10px;
   padding: 24px 30px;
   margin: 24px auto 0;
@@ -640,7 +644,7 @@ textarea:focus-visible {
   max-width: 944px;
 }
 .impact-grid > div {
-  background: #f0f0f0;
+  background: var(--sb-surface);
   border-radius: 22px;
   padding: 36px 22px;
   min-height: 345px;
@@ -673,9 +677,10 @@ textarea:focus-visible {
   align-items: center;
   min-height: 140px;
   border-radius: 20px;
-  background: #f0f0f0;
+  background: var(--sb-surface);
   padding: 20px 28px;
   box-shadow: 0 1px 8px #00000008;
+  border: 1px solid var(--sb-surface-line);
 }
 .help-list article img {
   width: 70px;
@@ -712,7 +717,7 @@ textarea:focus-visible {
 .story-track blockquote {
   flex: 0 0 295px;
   margin: 0;
-  background: #f0f0f0;
+  background: var(--sb-surface);
   border-radius: 20px;
   padding: 24px 20px;
   min-height: 358px;
@@ -721,6 +726,7 @@ textarea:focus-visible {
   justify-content: space-between;
   scroll-snap-align: start;
   line-height: 1.6;
+  border: 1px solid var(--sb-surface-line);
 }
 .story-track cite {
   font-style: normal;
@@ -774,7 +780,7 @@ textarea:focus-visible {
   gap: 30px;
   align-items: center;
   justify-content: space-between;
-  background: #f0f0f0;
+  background: var(--sb-surface);
   border-radius: 24px;
   padding: 24px 20px;
   box-shadow: 0 1px 12px #00000008;
@@ -809,7 +815,7 @@ textarea:focus-visible {
 .location-card {
   display: grid;
   grid-template-columns: 1fr 2fr;
-  background: #f0f0f0;
+  background: var(--sb-surface);
   border-radius: 8px;
   overflow: hidden;
   margin-top: 55px;
@@ -848,7 +854,7 @@ textarea:focus-visible {
   max-width: 576px;
   margin: auto;
   padding: 26px 24px;
-  background: #dfe7ec;
+  background: var(--sb-surface);
   border-radius: 16px;
   box-shadow: 0 1px 8px #00000010;
   text-align: left;
@@ -1119,7 +1125,7 @@ textarea:focus-visible {
 }
 .closed-event {
   font-family: Arial, sans-serif;
-  background: #f0f0f0;
+  background: var(--sb-surface);
   border-radius: 8px;
   padding: 15px;
   margin: 28px 0;

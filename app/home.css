@@ -89,8 +89,8 @@
 .home-season-grid article {
   display: grid;
   grid-template-columns: minmax(130px, 0.8fr) minmax(0, 1.2fr);
-  background: white;
-  border: 1px solid var(--sb-line);
+  background: var(--sb-surface);
+  border: 1px solid var(--sb-surface-line);
   border-radius: 16px;
   overflow: hidden;
 }
@@ -98,7 +98,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #fff;
+  background: var(--sb-surface);
   padding: 16px;
   border-right: 1px solid var(--sb-line);
 }

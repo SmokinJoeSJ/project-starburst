@@ -14,9 +14,9 @@
   gap: 24px;
   align-items: center;
   padding: 32px;
-  border: 1px solid var(--sb-line);
+  border: 1px solid var(--sb-surface-line);
   border-radius: 20px;
-  background: white;
+  background: var(--sb-surface);
 }
 .sb-facebook-band .facebook-card > img {
   width: 48px;

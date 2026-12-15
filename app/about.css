@@ -78,8 +78,8 @@
   margin-top: 0;
 }
 .about-page .about-program .left-copy {
-  background: white;
-  border: 1px solid var(--sb-line);
+  background: var(--sb-surface);
+  border: 1px solid var(--sb-surface-line);
   border-radius: 18px;
   padding: 24px;
 }
@@ -93,8 +93,8 @@
   margin: 0;
   padding: 22px;
   border-radius: 18px;
-  background: white;
-  border: 1px solid var(--sb-line);
+  background: var(--sb-surface);
+  border: 1px solid var(--sb-surface-line);
 }
 .about-page .about-stat-grid strong {
   display: block;
@@ -117,8 +117,8 @@
 }
 .about-page .about-values .left-copy > p {
   margin: 0;
-  background: #fff6dc;
-  border: 1px solid #e9dfbd;
+  background: var(--sb-surface);
+  border: 1px solid var(--sb-surface-line);
   border-radius: 18px;
   padding: 28px;
 }
@@ -128,8 +128,8 @@
   gap: 24px;
 }
 .about-page .about-team-card {
-  background: white;
-  border: 1px solid var(--sb-line);
+  background: var(--sb-surface);
+  border: 1px solid var(--sb-surface-line);
   padding: 32px;
   border-radius: 20px;
 }

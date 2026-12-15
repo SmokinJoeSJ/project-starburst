@@ -344,8 +344,9 @@
   gap: 48px;
   padding: 44px 48px;
   border-radius: 20px;
-  background: var(--sb-cream);
+  background: var(--sb-surface);
   margin-bottom: 60px;
+  border: 1px solid var(--sb-surface-line);
 }
 .action-closing h2 {
   font-size: clamp(1.9rem, 2.8vw, 2.6rem);
@@ -548,9 +549,9 @@
   width: 100%;
   max-width: none;
   padding: 34px;
-  border: 1px solid var(--sb-line);
+  border: 1px solid var(--sb-surface-line);
   border-radius: 20px;
-  background: white;
+  background: var(--sb-surface);
   box-shadow: 0 12px 36px #24312b0a;
 }
 .action-donation-form h2 {
@@ -610,8 +611,8 @@
   gap: 22px;
 }
 .action-goods-grid li {
-  background: white;
-  border: 1px solid var(--sb-line);
+  background: var(--sb-surface);
+  border: 1px solid var(--sb-surface-line);
   border-radius: 14px;
   padding: 28px 24px;
 }
@@ -763,9 +764,10 @@
   grid-template-columns: 105px 1fr;
   gap: 34px;
   padding: 44px;
-  border: 1px solid var(--sb-line);
+  border: 1px solid var(--sb-surface-line);
   border-radius: 20px;
   box-shadow: 0 8px 28px #24312b08;
+  background: var(--sb-surface);
 }
 .action-document-icon {
   display: flex;

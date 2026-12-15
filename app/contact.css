@@ -48,8 +48,8 @@
 .contact-page .location-card {
   margin-top: 24px;
   grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.4fr);
-  background: white;
-  border: 1px solid var(--sb-line);
+  background: var(--sb-surface);
+  border: 1px solid var(--sb-surface-line);
   border-radius: 22px;
   min-height: 350px;
   text-align: left;
@@ -95,8 +95,8 @@
 .contact-page .contact-methods .text-section {
   text-align: left;
   padding: 28px;
-  background: white;
-  border: 1px solid var(--sb-line);
+  background: var(--sb-surface);
+  border: 1px solid var(--sb-surface-line);
   border-radius: 18px;
 }
 .contact-page .contact-methods h2 {
@@ -116,9 +116,9 @@
 .contact-page .site-form {
   max-width: none;
   margin: 0;
-  border: 1px solid var(--sb-line);
+  border: 1px solid var(--sb-surface-line);
   box-shadow: 0 10px 30px #102b2108;
-  background: white;
+  background: var(--sb-surface);
   border-radius: 22px;
   padding: 32px;
 }
@@ -235,9 +235,9 @@
 .contact-page .contact-methods {
   padding: 8px 28px;
   gap: 0;
-  border: 1px solid var(--sb-line);
+  border: 1px solid var(--sb-surface-line);
   border-radius: 22px;
-  background: white;
+  background: var(--sb-surface);
 }
 .contact-page .contact-methods .text-section {
   padding: 24px 0;
