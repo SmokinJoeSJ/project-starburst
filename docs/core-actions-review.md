@@ -284,3 +284,6 @@ Delivery verified: preview deployment dpl_GhptaqdyLJwaghKfsaAKwqpEyeD6 is Ready,
 
 ## Fillable 2027 volunteer application
 Added five empty interactive text fields for name, address, phone, email, and major, retaining original artwork and handwritten signature/date lines. Preserved original PDF and linked a versioned fillable PDF. Verified saved sample values through PyMuPDF and pypdf canonical fields and widget appearances, and visually reviewed filled render. Lint, type-check, 36 tests, and both builds passed.
+
+## Selectable volunteer days and opportunities
+Added seven independent AcroForm checkboxes over existing circles: Monday, Wednesday, Friday, pantry groceries, truck unloading/stocking, food drives, and other opportunities. All start unchecked. Five existing text fields and original signature/date lines retained. New versioned PDF linked; previous originals preserved. Checked canonical field values, widget selected appearances, rendered checkmarks and pixel-identical blank appearance. Lint, type-check, 36 tests, both builds passed.
