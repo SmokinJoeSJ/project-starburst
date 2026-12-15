@@ -216,7 +216,7 @@ try {
   await page.goto(origin + '/volunteer');
   check(
     (await page
-      .locator('a[href="/documents/volunteer-application-2027-fillable-options.pdf"]')
+      .locator('a[href="/documents/volunteer-application-2027-centered.pdf"]')
       .count()) >= 2,
     'Original PDF actions present',
   );

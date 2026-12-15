@@ -287,3 +287,6 @@ Added five empty interactive text fields for name, address, phone, email, and ma
 
 ## Selectable volunteer days and opportunities
 Added seven independent AcroForm checkboxes over existing circles: Monday, Wednesday, Friday, pantry groceries, truck unloading/stocking, food drives, and other opportunities. All start unchecked. Five existing text fields and original signature/date lines retained. New versioned PDF linked; previous originals preserved. Checked canonical field values, widget selected appearances, rendered checkmarks and pixel-identical blank appearance. Lint, type-check, 36 tests, both builds passed.
+
+## Centered PDF option marks
+Replaced checkbox font glyph appearances with centered vector X paths, avoiding missing-glyph boxes and font-dependent alignment. Off/Yes states and independent selections preserved, twelve total fields. Reviewed selected render in MuPDF and PDFium; all seven X marks centered inside original circles. New versioned centered PDF linked. Lint, type-check, 36 tests and both builds passed.
