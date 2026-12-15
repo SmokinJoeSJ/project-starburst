@@ -143,3 +143,6 @@ Homepage private delivery:674fa48df2f000acfd4e79b021a98ad95adc9d9a deployedREADY
 
 
 December14 icons: shared FeatureIcon provides56pxdesktop/48pxphone cream badges with28px/24pxdarkoutline Lucide icons at1.75stroke. Home replaces6legacyillustrations; About adds8matching icons and removesdecorativeemoji while retainingfactcopy; Help3,Donate4,Volunteer6featureicons adopt samebadge. ExistingUIlineicons normalized to1.75stroke;logo/Facebook/partner/flyerartwork untouched. Homeimpactcards aligned and reducedemptyspace forsmallericons.85browserchecks5routes×4widths confirm consistentbadge/icon dimensions,stroke,color,aria-hidden,legacyillustrationsabsent,Aboutemojiabsent,nooverflow; screenshots inspected. Lint/types/36tests/bothbuilds pass. No payments/provider/production changes.
+
+Icon preview delivery:487d675f6be97b9ab6c6059391aa6d4da8d569f0 deployedREADY as dpl_38bZsSjT9BCZcMNpSCpg2rNpnKKb(project-starburst-7ivbqtnun-platinum-luxe-media.vercel.app).Assigned only projectstarburst.plm.site.Separate anonymousfive-pageHTTP200 checks verifiedexactfeatureiconcounts6/8/3/4/6 andnolegacyiconimages.LiveWix/main/integration/paymentconfigurationunchanged.
+
