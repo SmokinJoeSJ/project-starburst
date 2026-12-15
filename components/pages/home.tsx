@@ -1,6 +1,6 @@
 import { ContentText, ContentImage } from '@/components/content/fields';
 import { CtaLink } from '@/components/cta';
-import { organization, reportedImpact } from '@/lib/organization';
+import { reportedImpact } from '@/lib/organization';
 import { Testimonials } from '@/components/testimonials';
 import Link from 'next/link';
 import {
@@ -41,31 +41,6 @@ export default function Home() {
             </CtaLink>
           </div>
         </div>
-      </section>
-      <section className="home-visit" aria-label="Visit Project Starburst">
-        <div>
-          <h2>Visit the pantry</h2>
-          <a
-            href={organization.directions}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <ContentText fieldId="shared.address.street" />,{' '}
-            <ContentText fieldId="shared.address.city" />
-            <span className="sr-only"> (directions open in a new tab)</span>
-          </a>
-        </div>
-        <div>
-          <h2>Pantry hours</h2>
-          <p>
-            <ContentText fieldId="shared.hours.days" />
-            <br />
-            <ContentText fieldId="shared.hours.time" />
-          </p>
-        </div>
-        <CtaLink href="/get-help" variant="text">
-          Plan your visit
-        </CtaLink>
       </section>
       <section className="home-season" aria-labelledby="home-season-title">
         <div className="home-season-heading">
