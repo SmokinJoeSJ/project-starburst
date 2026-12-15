@@ -1,10 +1,11 @@
 import { ContentText, ContentImage } from '@/components/content/fields';
 import { CtaLink } from '@/components/cta';
-import { reportedImpact } from '@/lib/organization';
+import { organization, reportedImpact } from '@/lib/organization';
 import { Testimonials } from '@/components/testimonials';
+import Link from 'next/link';
 export default function Home() {
   return (
-    <main id="main">
+    <main id="main" className="home-page">
       <section className="hero home-hero">
         <ContentImage
           className="hero-image"
@@ -17,7 +18,7 @@ export default function Home() {
         <div className="hero-shade" />
         <div className="home-hero-content">
           <h1>
-            <ContentText fieldId="home.heading" breakClass="desktop-break" />
+            <ContentText fieldId="home.heading" />
           </h1>
           <p>
             <ContentText fieldId="home.hero-home-hero.project-starburst-provides-food-personal-h" />
@@ -26,10 +27,107 @@ export default function Home() {
             <CtaLink href="/get-help">
               <ContentText fieldId="home.hero-home-hero.get-help" />
             </CtaLink>
-            <CtaLink href="/about-us" variant="secondary">
-              <ContentText fieldId="home.hero-home-hero.about-project-starburst" />
+            <CtaLink href="/donate" variant="secondary">
+              <ContentText fieldId="home.section-join-section.donate" />
             </CtaLink>
           </div>
+        </div>
+      </section>
+      <section className="home-visit" aria-label="Visit Project Starburst">
+        <div>
+          <h2>Visit the pantry</h2>
+          <a
+            href={organization.directions}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <ContentText fieldId="shared.address.street" />,{' '}
+            <ContentText fieldId="shared.address.city" />
+            <span className="sr-only"> (directions open in a new tab)</span>
+          </a>
+        </div>
+        <div>
+          <h2>Pantry hours</h2>
+          <p>
+            <ContentText fieldId="shared.hours.days" />
+            <br />
+            <ContentText fieldId="shared.hours.time" />
+          </p>
+        </div>
+        <CtaLink href="/get-help" variant="text">
+          Plan your visit
+        </CtaLink>
+      </section>
+      <section className="home-season" aria-labelledby="home-season-title">
+        <div className="home-season-heading">
+          <p className="action-eyebrow">Warm Bowls. Warm Hearts.</p>
+          <h2 id="home-season-title">A little warmth goes a long way.</h2>
+          <p>
+            Support our neighbors through Project Starburst’s annual Souper
+            Supper.
+          </p>
+        </div>
+        <div className="home-season-grid">
+          <article>
+            <Link
+              href="/soupersupper"
+              className="home-season-art"
+              aria-label="View Souper Supper event details"
+            >
+              <img
+                src="/assets/events/souper-supper-2027-save-the-date.webp"
+                width="1024"
+                height="1536"
+                alt="9th Annual Souper Supper save-the-date flyer"
+                loading="lazy"
+              />
+            </Link>
+            <div className="home-season-copy">
+              <p className="action-eyebrow">Save the date</p>
+              <h3>9th Annual Souper Supper</h3>
+              <p>
+                <time dateTime="2027-03-24">March 24, 2027</time> · 11 AM–3 PM
+                <br />
+                Three Girls Bakery, Big Rapids
+              </p>
+              <p>
+                Join us for soup, bread, and community. Ticket details are
+                coming soon.
+              </p>
+              <CtaLink href="/soupersupper" variant="text">
+                Event details
+              </CtaLink>
+            </div>
+          </article>
+          <article>
+            <Link
+              href="/soupersupper#bowl-kits"
+              className="home-season-art"
+              aria-label="View bowl kit details"
+            >
+              <img
+                src="/assets/events/bowl-kit-flyer.webp"
+                width="1024"
+                height="1536"
+                alt="Warm Bowls, Warm Hearts $20 bowl kit flyer"
+                loading="lazy"
+              />
+            </Link>
+            <div className="home-season-copy">
+              <p className="action-eyebrow">Give a little warmth</p>
+              <h3>Bowl kits · $20</h3>
+              <p>
+                A logo bowl, attached spoon, handmade quilted bowl buddy, and
+                gift packaging.
+              </p>
+              <p>
+                Purchase in person at the pantry. Call to check availability.
+              </p>
+              <CtaLink href="/soupersupper#bowl-kits" variant="text">
+                Explore bowl kits
+              </CtaLink>
+            </div>
+          </article>
         </div>
       </section>
       <section className="impact section">
