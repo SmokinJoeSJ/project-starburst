@@ -40,22 +40,23 @@
   width: 100%;
   max-width: 1120px;
   padding: 0;
-  text-align: left;
+  text-align: center;
 }
 .home-page .home-hero-content h1 {
   max-width: 850px;
+  margin-inline: auto;
   font-size: clamp(38px, 4.4vw, 62px);
   line-height: 1.12;
 }
 .home-page .home-hero-content p {
   max-width: 610px;
-  margin: 24px 0;
+  margin: 24px auto;
   font:
     20px/1.6 Arial,
     sans-serif;
 }
 .home-page .home-hero-content .action-cta-row {
-  justify-content: flex-start;
+  justify-content: center;
 }
 
 .home-season {
