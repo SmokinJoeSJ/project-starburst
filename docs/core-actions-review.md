@@ -209,3 +209,9 @@ Surfacepreviewdelivery:25258d4 READY as dpl_7dka8Yvg7MWgXHoBYvEVRqHHdLLb(project
 About-only CSS1fa5823 replaces narrow side headings with centered headings above centered content columns(max1040px, readable copy760px). Desktop section padding88px and heading/content gap40px; mobile56px/32px. Contact strip no longer overlaps hero; centered hero copy, wider card gaps and centered closing actions. All approved content fields, links and assets retained. Lint,type-check,36tests,Cloudflare build and Vercel export pass; final width-only tweak rebuilt Vercel export. Chromium1440/1100/820/390 checks:all7sections and headings centered within1px,no horizontal overflow. Screenshot outputs/about-spacing-update.png. Physical-device checks pending.
 
 Aboutpreviewdelivery:1fa5823 READY as dpl_9b8jT7NsRyvTsaANxotdQU5bd2KN(project-starburst-7r2ha7toz-platinum-luxe-media.vercel.app),assigned onlyprojectstarburst.plm.site.AnonymousAbout200;loadedCSSreadbackconfirmedcenteredgrid,max-width1040px,padding88px0andheadingcentering.LiveWix/main/integrationunchanged.
+
+## December 15 About contact icons
+
+First About contact card now groups unchanged address,hours,phone,email under four decorative shared FeatureIcons(MapPin green,Clock gold,Phone blue,Mail coral),with visible labels. Two-column desktop/single-column mobile;64px tiles and34px glyphs use existing hover/reduced-motion behavior. Implementationf41ce58. Lint,type-check,36tests,Cloudflare build,Vercel export pass. Chromium1440/1100/820/390 verifiedfouricons,nooverflow andretainedsectioncentering. Screenshot outputs/about-contact-icons.png. Physicaldevicespending.
+
+Contacticonpreviewdelivery:f41ce58 READY as dpl_AHpGTDSK8Ljaa4EYtXThcLBfffGV(project-starburst-bsie7qarw-platinum-luxe-media.vercel.app),assigned onlyprojectstarburst.plm.site.AnonymousAbout200andfourcontactgroupsverified.LiveWix/main/integrationunchanged.
