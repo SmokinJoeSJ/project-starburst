@@ -7,6 +7,10 @@ import {
   HeartHandshake,
   House,
   HandCoins,
+  MapPin,
+  Clock,
+  Phone,
+  Mail,
 } from 'lucide-react';
 import { ContentText } from '@/components/content/fields';
 import { CtaLink } from '@/components/cta';
@@ -34,19 +38,43 @@ export default function Page() {
         </p>
       </PageHero>
       <div className="quick-contact">
-        <p>
-          <ContentText fieldId="shared.address.full" />
-        </p>
-        <a href={organization.phone.href}>
-          <ContentText fieldId="shared.phone.display" />
-        </a>
-        <p>
-          <ContentText fieldId="shared.hours.days" /> |{' '}
-          <ContentText fieldId="shared.hours.time" />
-        </p>
-        <a href={organization.emailHref}>
-          <ContentText fieldId="shared.email" />
-        </a>
+        <div className="about-contact-item">
+          <FeatureIcon icon={MapPin} />
+          <div>
+            <strong>Visit the pantry</strong>
+            <p>
+              <ContentText fieldId="shared.address.full" />
+            </p>
+          </div>
+        </div>
+        <div className="about-contact-item">
+          <FeatureIcon icon={Clock} />
+          <div>
+            <strong>Pantry hours</strong>
+            <p>
+              <ContentText fieldId="shared.hours.days" /> |{' '}
+              <ContentText fieldId="shared.hours.time" />
+            </p>
+          </div>
+        </div>
+        <div className="about-contact-item">
+          <FeatureIcon icon={Phone} />
+          <div>
+            <strong>Call us</strong>
+            <a href={organization.phone.href}>
+              <ContentText fieldId="shared.phone.display" />
+            </a>
+          </div>
+        </div>
+        <div className="about-contact-item">
+          <FeatureIcon icon={Mail} />
+          <div>
+            <strong>Email us</strong>
+            <a href={organization.emailHref}>
+              <ContentText fieldId="shared.email" />
+            </a>
+          </div>
+        </div>
       </div>
       <TextSection
         title={<ContentText fieldId="about.what-we-do.what-we-do" />}

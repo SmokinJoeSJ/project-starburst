@@ -9,6 +9,9 @@ import {
   Droplets,
   Baby,
   House,
+  MapPin,
+  Phone,
+  Mail,
   type LucideIcon,
 } from 'lucide-react';
 
@@ -23,6 +26,9 @@ const tones = new Map<LucideIcon, string>([
   [Droplets, 'blue'],
   [Baby, 'coral'],
   [House, 'green'],
+  [MapPin, 'green'],
+  [Phone, 'blue'],
+  [Mail, 'coral'],
 ]);
 
 // Decorative icons always accompany text; one shape, stroke and color system.
