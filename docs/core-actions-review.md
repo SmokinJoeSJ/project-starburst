@@ -188,3 +188,6 @@ December14 all-pageaudit:see docs/review-audit-2026-12-14.md for9-routefindings,
 
 Auditfixpreviewdelivery:6287b93901105ab6cca3bbdf5d28d2ef57209a17 deployedREADY as dpl_2uZG5iSmS1i4GhDSBSgpK5ERZfgA(project-starburst-pqilnxlmm-platinum-luxe-media.vercel.app).Assignedonlyprojectstarburst.plm.site.Separateanonymousnine-routeHTTP200verifiedfocusablemainlandmarksandupdateddescriptions.LiveWix/productionunchanged.
 
+
+December 15 admin preview link: at the owner's explicit request, updated the existing Starburst Site preview_url to https://projectstarburst.plm.site through the connected Supabase tool. Guarded single-record update and independent readback confirmed the new preview URL; public_url remains https://www.projectstarburst.org/. Anonymous preview GET returned HTTP200. No duplicate Site, migration state, editor registration, live URL or DNS change. No private IDs or credentials recorded here.
+
