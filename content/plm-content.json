@@ -3,7 +3,7 @@
   "siteId": null,
   "manifestVersion": "starburst-v1",
   "rendererVersion": "starburst-renderer-v1",
-  "baseContentHash": "9deca907f70e65aef3a5b831bfdd6d76d2dd95fbe393d64e867ecd260d515bbf",
+  "baseContentHash": "e13c158d2b22589cfd9b5bab36e4b74427952f04734ccfc4ec6e4f13cdd14852",
   "sourceCommit": "21cd8e8bc3dfebbfad2cbe38373a738b9cad4a55",
   "values": {
     "shared.name": "Project Starburst",
@@ -74,7 +74,7 @@
     "about.individual-case-management.mid-michigan-community-action-center": "Mid Michigan Community Action Center",
     "about.individual-case-management.michigan-works": "Michigan Works",
     "about.individual-case-management.michigan-department-of-health-human": "Michigan Department of Health & Human Services",
-    "about.individual-case-management.hygiene-items-assistance-donated": "Personal hygiene items, T-shirts, and underwear.\nDonated Bomba’s socks.",
+    "about.individual-case-management.hygiene-items-assistance-donated": "Personal hygiene items, based on availability\nDonated Bomba’s socks, t-shirts and underwear.",
     "about.making-a-difference-in-our-community.making-a-difference-in-our-community": "Making a Difference in Our Community",
     "about.making-a-difference-in-our-community.for-over-50-years-project-starburst": "For over 50 years, Project Starburst has expanded to meet the growing needs of those living in poverty. Thanks to our donors, volunteers, and partners, we have helped:",
     "about.making-a-difference-in-our-community.clients": " Clients",
