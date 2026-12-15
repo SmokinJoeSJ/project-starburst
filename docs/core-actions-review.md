@@ -191,3 +191,9 @@ Auditfixpreviewdelivery:6287b93901105ab6cca3bbdf5d28d2ef57209a17 deployedREADY a
 
 December 15 admin preview link: at the owner's explicit request, updated the existing Starburst Site preview_url to https://projectstarburst.plm.site through the connected Supabase tool. Guarded single-record update and independent readback confirmed the new preview URL; public_url remains https://www.projectstarburst.org/. Anonymous preview GET returned HTTP200. No duplicate Site, migration state, editor registration, live URL or DNS change. No private IDs or credentials recorded here.
 
+
+## December 15 desktop proportions
+
+Desktop homepage hero now uses clamp(640px,74svh,820px), previously560px. Desktop shared header height is80px instead of88px; logo190×68 and menu type sizing are retained. Mobile hero/header rules are unchanged. Controlled Chromium checked1440×900,1920×1080,1280×800 and390×844: hero666/799/640/500px, desktop header80px, no horizontal overflow. Screenshot outputs/desktop-hero-update.png. Lint, type-check,36 tests, Cloudflare build and Vercel export passed. Physical device checks pending. Implementation2de42fb; feature Preview delivery pending. Live Wix unchanged.
+
+Preview delivery verified:2de42fb is READY at dpl_UX8Z4RYJ4hkZhFqEv6eb7W9qnv7m (project-starburst-cloluob9t-platinum-luxe-media.vercel.app), assigned only to https://projectstarburst.plm.site. Anonymous homepage returned200 and delivered CSS contains74svh desktop hero sizing. LiveWix/main/integration/payment settings unchanged.
