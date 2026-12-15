@@ -133,7 +133,19 @@
   width: fit-content;
   max-width: 100%;
   margin: 12px auto 0;
-  text-align: left;
+  padding: 0;
+  list-style: none;
+  text-align: center;
+  display: grid;
+  gap: 6px;
+}
+.about-page .about-impact .left-copy > p,
+.about-page .about-stat-grid > p {
+  text-align: center;
+}
+.about-page .about-stat-grid .feature-icon {
+  display: flex;
+  margin-inline: auto;
 }
 .about-page .about-program .left-copy {
   background: var(--sb-surface);
