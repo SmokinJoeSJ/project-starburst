@@ -1,29 +1,50 @@
-/* Content icons: one 56px badge and a 28px, 1.75px outline throughout. */
+/* Larger feature artwork with a consistent shape and semantic color palette. */
 .feature-icon {
   display: inline-flex;
   flex: 0 0 auto;
   align-items: center;
   justify-content: center;
-  width: 56px;
-  height: 56px;
-  color: var(--sb-ink);
-  background: var(--sb-cream);
-  border: 1px solid #ead9a4;
-  border-radius: 16px;
+  width: 88px;
+  height: 88px;
+  color: #956000;
+  background: #fff0bd;
+  border: 1px solid #edce76;
+  border-radius: 24px;
   vertical-align: middle;
 }
 .feature-icon > svg.lucide {
-  width: 28px;
-  height: 28px;
+  width: 48px;
+  height: 48px;
   margin: 0;
   color: inherit;
-  stroke-width: 1.75;
+  stroke-width: 2;
+}
+.feature-icon--green {
+  color: #147044;
+  background: #dff2e5;
+  border-color: #a8d8b8;
+}
+.feature-icon--blue {
+  color: #215ca7;
+  background: #dfedff;
+  border-color: #b3cef0;
+}
+.feature-icon--coral {
+  color: #b8442b;
+  background: #ffe3d9;
+  border-color: #efbeac;
 }
 .lucide {
   stroke-width: 1.75;
 }
 .impact-grid .feature-icon {
+  width: 104px;
+  height: 104px;
   margin: 0 auto 20px;
+}
+.impact-grid .feature-icon > svg.lucide {
+  width: 56px;
+  height: 56px;
 }
 .home-page .impact {
   min-height: 0;
@@ -65,13 +86,28 @@
     padding: 44px 24px;
   }
   .feature-icon {
-    width: 48px;
-    height: 48px;
-    border-radius: 14px;
+    width: 72px;
+    height: 72px;
+    border-radius: 20px;
   }
   .feature-icon > svg.lucide {
-    width: 24px;
-    height: 24px;
+    width: 40px;
+    height: 40px;
+  }
+  .impact-grid .feature-icon {
+    width: 88px;
+    height: 88px;
+  }
+  .impact-grid .feature-icon > svg.lucide {
+    width: 48px;
+    height: 48px;
+  }
+  .help-list article {
+    align-items: flex-start;
+    gap: 18px;
+  }
+  .about-page .about-stat-grid > p {
+    padding: 18px 14px;
   }
   .about-page .large-subheading {
     align-items: flex-start;

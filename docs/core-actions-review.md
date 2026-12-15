@@ -152,3 +152,6 @@ December14 footer colors/copyright: footer uses sharedpaper/ink/muted colors,gol
 
 Footer copyright/colors preview delivery:e280f9999894cd6d270625094a2b24051dab2f4d deployedREADY as dpl_AzYyie4LpuP41cQCyKqmgPhJcYiN(project-starburst-eywbxxdik-platinum-luxe-media.vercel.app).Assigned only projectstarburst.plm.site.Separate anonymousHTTP200 verified2026copyrightmarkup,updatednonprofitlineandlightfooterCSS.LiveWix/main/integration unchanged.
 
+
+December14 larger/colorful icons: sharedfeaturebadges88pxdesktop/72pxphone,impact104px/88px;glyph48px/40px,impact56px/48px,consistent2pxstroke.Semanticpalettegreenfood/home,bluepeople/support,coralcare,goldlogistics/givingwithmatchingsoftbackgrounds/borders.SmallCTA/menuiconsandbrandartunmodified.85Chromiumchecks5routes×4widthsverifydimensions,palette,stroke,decorativesemantics,nooverflow,andpreservedfeaturecounts.Screenshotsinspected.Lint/types/36tests/bothbuildspass.Previewonly.
+
