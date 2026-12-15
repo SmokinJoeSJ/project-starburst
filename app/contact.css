@@ -9,14 +9,14 @@
 .contact-page .page-hero-content {
   max-width: 1120px;
   margin-inline: auto;
-  text-align: left;
+  text-align: center;
 }
 .contact-page .page-hero h1 {
   font-size: clamp(40px, 5vw, 64px);
 }
 .contact-page .hero-description {
   max-width: 670px;
-  margin: 24px 0 0;
+  margin: 24px auto 0;
   font:
     20px/1.65 Arial,
     sans-serif;
