@@ -215,3 +215,9 @@ Aboutpreviewdelivery:1fa5823 READY as dpl_9b8jT7NsRyvTsaANxotdQU5bd2KN(project-s
 First About contact card now groups unchanged address,hours,phone,email under four decorative shared FeatureIcons(MapPin green,Clock gold,Phone blue,Mail coral),with visible labels. Two-column desktop/single-column mobile;64px tiles and34px glyphs use existing hover/reduced-motion behavior. Implementationf41ce58. Lint,type-check,36tests,Cloudflare build,Vercel export pass. Chromium1440/1100/820/390 verifiedfouricons,nooverflow andretainedsectioncentering. Screenshot outputs/about-contact-icons.png. Physicaldevicespending.
 
 Contacticonpreviewdelivery:f41ce58 READY as dpl_AHpGTDSK8Ljaa4EYtXThcLBfffGV(project-starburst-bsie7qarw-platinum-luxe-media.vercel.app),assigned onlyprojectstarburst.plm.site.AnonymousAbout200andfourcontactgroupsverified.LiveWix/main/integrationunchanged.
+
+## December 15 Contact hero alignment
+
+Contact hero title and intro centered using existing container and auto inline margins; typography,image,content and all lower sections retained. Implementationc503245. Lint,type-check,36tests,bothbuildtargets pass. Chromium1440/1100/820/390 verifiedcenteredheroandheading,nohorizontaloverflow.Screenshot outputs/contact-centered-hero.png.Physicaldevicespending.
+
+Contactheropreviewdelivery:c503245 READY as dpl_FtrWi3a3MGGhHbFKoLgKqaeV4chh(project-starburst-eerksjik1-platinum-luxe-media.vercel.app),assignedonlyprojectstarburst.plm.site.AnonymousContact200;hostedheroalignmentCSSreadbackverified.LiveWix/main/integrationunchanged.
