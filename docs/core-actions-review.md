@@ -132,3 +132,6 @@ Stripe preparation preview verified: df958e56143af471b1c75e725f885a715551299b de
 
 December 14 calmer surfaces/mobile footer: replaced colored gradients with even header surfaces, neutral photo shades and plain white Facebook cards. Sticky positioning, centered menu and brand placement unchanged; blur reduced to8px. Footer mobile navigation uses3columns above360px (2below), contact details2columns, smaller brand/artwork panels and reduced spacing. All mission/contact/hours/legal copy and partner assets retained. Measured footer heights before/after:390px1040.75→701.39,320px1092.5→832.84,600px966.25→617.63;768/1440 unchanged.226 Chromium checks across9public routes×5widths confirm no overflow,loaded artwork,6links with44px touch targets,sharedhours/legalcopy,and flat header/Facebook backgrounds;phone/footer and desktop/header screenshots inspected. Lint,typecheck,36tests,bothbuilds pass. Physical devices not tested. Preview-only continuation; payments remain disabled.
 
+
+Calmer surfaces private delivery: a7b78b70c6854033d9eb450e74d7fbd298c9c04d deployed READY as dpl_FLAwmtUipFWPrt74mp2TC8L9xyZs (project-starburst-d2olxd1ii-platinum-luxe-media.vercel.app). Assigned only projectstarburst.plm.site; separate anonymous HTTP200 and removed custom gradient/compact mobile CSS verification passed. No Wix/main/integration or payment configuration change.
+
