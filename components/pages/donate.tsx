@@ -23,7 +23,7 @@ export default function Page({
   preview?: boolean;
 } = {}) {
   return (
-    <main id="main" className="action-page action-donate">
+    <main id="main" tabIndex={-1} className="action-page action-donate">
       <ActionHero
         eyebrow={<ContentText fieldId="donate.hero.donate" />}
         title={

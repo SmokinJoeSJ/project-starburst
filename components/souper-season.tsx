@@ -6,7 +6,7 @@ import { organization } from '@/lib/organization';
 // Owner-supplied 2027 flyer. Prior season components and sponsors remain in Git.
 export function SouperSeason() {
   return (
-    <main id="main" className="souper-page">
+    <main id="main" tabIndex={-1} className="souper-page">
       <PageHero
         title={
           <>

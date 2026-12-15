@@ -8,7 +8,7 @@ export default function Page({
   preview = true,
 }: { recipient?: string; preview?: boolean } = {}) {
   return (
-    <main id="main" className="contact-page">
+    <main id="main" tabIndex={-1} className="contact-page">
       <PageHero
         title={<ContentText fieldId="contact.contact-us.contact-us" />}
         image="/assets/11062b_841a038a35fe4e4da9c2871f63caed93~mv2.jpg"

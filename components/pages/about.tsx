@@ -14,7 +14,7 @@ import { organization, reportedImpact } from '@/lib/organization';
 import { PageHero, TextSection } from '@/components/page-parts';
 export default function Page() {
   return (
-    <main id="main" className="about-page">
+    <main id="main" tabIndex={-1} className="about-page">
       <PageHero
         className="about-hero"
         title={

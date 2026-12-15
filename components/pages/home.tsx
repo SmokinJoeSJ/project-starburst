@@ -14,7 +14,7 @@ import {
 import { FeatureIcon } from '@/components/feature-icon';
 export default function Home() {
   return (
-    <main id="main" className="home-page">
+    <main id="main" tabIndex={-1} className="home-page">
       <section className="hero home-hero">
         <ContentImage
           className="hero-image"

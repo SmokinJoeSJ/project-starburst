@@ -22,7 +22,7 @@ const roleIcons = {
 };
 export default function Page() {
   return (
-    <main id="main" className="action-page action-volunteer">
+    <main id="main" tabIndex={-1} className="action-page action-volunteer">
       <ActionHero
         eyebrow={<ContentText fieldId="volunteer.hero.volunteer" />}
         title={

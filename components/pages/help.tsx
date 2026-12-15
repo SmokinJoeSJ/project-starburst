@@ -10,7 +10,7 @@ import {
 import { ShoppingBasket, HandHeart, MessagesSquare } from 'lucide-react';
 export default function Page() {
   return (
-    <main id="main" className="action-page action-help">
+    <main id="main" tabIndex={-1} className="action-page action-help">
       <ActionHero
         eyebrow={<ContentText fieldId="help.hero.get-help" />}
         title={
