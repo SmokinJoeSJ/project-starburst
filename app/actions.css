@@ -1102,7 +1102,7 @@
     sans-serif;
 }
 
-/* Persistent header: opaque gradient fallback; blur is an enhancement. */
+/* Persistent header: a quiet, even surface with a subtle blur enhancement. */
 .site-header {
   position: fixed;
   top: 0;
@@ -1126,13 +1126,13 @@
   z-index: -1;
   pointer-events: none;
   opacity: 0;
-  background: linear-gradient(115deg, #081b28f5, #17383af2);
+  background: #102a2df5;
   border-bottom: 1px solid #ffffff26;
   box-shadow: 0 8px 24px #00141b1a;
   transition: opacity 200ms ease;
 }
 .site-header--light::before {
-  background: linear-gradient(115deg, #fffffff5, #f8f5eaf2);
+  background: #fffffff5;
   border-bottom-color: var(--sb-line);
 }
 .site-header--light[data-scrolled='true'] {
@@ -1143,12 +1143,12 @@
 }
 @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .site-header::before {
-    background: linear-gradient(115deg, #081b28e6, #17383ac7);
-    -webkit-backdrop-filter: blur(18px) saturate(135%);
-    backdrop-filter: blur(18px) saturate(135%);
+    background: #102a2df2;
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
   }
   .site-header--light::before {
-    background: linear-gradient(115deg, #ffffffe6, #f8f5eac7);
+    background: #fffffff2;
   }
 }
 html {

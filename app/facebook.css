@@ -16,8 +16,7 @@
   padding: 32px;
   border: 1px solid var(--sb-line);
   border-radius: 20px;
-  background: linear-gradient(110deg, white, #f4f7fc);
-  box-shadow: 0 6px 20px #102b2105;
+  background: white;
 }
 .sb-facebook-band .facebook-card > img {
   width: 48px;

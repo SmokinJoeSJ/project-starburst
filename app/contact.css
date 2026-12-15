@@ -22,7 +22,7 @@
     sans-serif;
 }
 .contact-page .hero-shade {
-  background: linear-gradient(100deg, #09262be6, #09262b70);
+  background: #102023a6;
 }
 .contact-page .location-section {
   max-width: 1120px;
@@ -232,7 +232,24 @@
 }
 
 /* Keep contact methods together as one panel rather than separate page sections. */
-.contact-page .contact-methods { padding: 8px 28px; gap: 0; border: 1px solid var(--sb-line); border-radius: 22px; background: white; }
-.contact-page .contact-methods .text-section { padding: 24px 0; border: 0; border-radius: 0; background: transparent; }
-.contact-page .contact-methods .text-section + .text-section { border-top: 1px solid var(--sb-line); }
-@media (max-width: 760px) { .contact-page .contact-methods { padding-inline: 24px; } }
+.contact-page .contact-methods {
+  padding: 8px 28px;
+  gap: 0;
+  border: 1px solid var(--sb-line);
+  border-radius: 22px;
+  background: white;
+}
+.contact-page .contact-methods .text-section {
+  padding: 24px 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+.contact-page .contact-methods .text-section + .text-section {
+  border-top: 1px solid var(--sb-line);
+}
+@media (max-width: 760px) {
+  .contact-page .contact-methods {
+    padding-inline: 24px;
+  }
+}
