@@ -125,6 +125,15 @@
 .about-page .about-impact .left-copy {
   margin-top: 0;
 }
+.about-page .about-support .text-content {
+  text-align: center;
+}
+.about-page .about-support .bullets {
+  width: fit-content;
+  max-width: 100%;
+  margin: 12px auto 0;
+  text-align: left;
+}
 .about-page .about-program .left-copy {
   background: var(--sb-surface);
   border: 1px solid var(--sb-surface-line);
