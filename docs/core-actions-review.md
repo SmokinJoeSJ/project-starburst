@@ -275,3 +275,9 @@ Final edit prompt: Remove ONLY the white/off-white background outside the navy b
 Implementation c73ae14. Lint,type-check,36tests,bothbuildtargets pass. Targeted Chromium10 route/width checks passed, including banner midpoint within1px and centered heading at1440/390,nooverflow,loaded image. Screenshot outputs/fundraiser-centered-transparent.png. Physical devices pending.
 
 Fundraiserpreviewc73ae14READYdpl_4H6i6NTskHK82ij4Q5dCwvToUcon(project-starburst-ohdlg9cqw-platinum-luxe-media.vercel.app),assignedonlyprojectstarburst.plm.site.LiveWix/main/integrationunchanged.
+
+## December 15 separate hygiene and clothing lines
+
+Owner wording applied exactly in About: Personal hygiene items, based on availability; then a real line break; Donated Bomba’s socks, t-shirts and underwear. Source8d45575,approvedcontenthashrecomputed.Lint,type-check,36tests,bothbuildtargets pass.GeneratedHTMLlinebreak/exactwording checked.Noothercopychanged.
+
+Delivery verified: preview deployment dpl_GhptaqdyLJwaghKfsaAKwqpEyeD6 is Ready, stable projectstarburst.plm.site alias updated, and hosted About HTML contains the exact two sentences separated by a br element.
