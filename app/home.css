@@ -27,6 +27,15 @@
 .home-page .hero-shade {
   background: #102023a6;
 }
+/* Give the desktop introduction room while keeping the existing brand/type sizes. */
+@media (min-width: 1001px) {
+  .site-header.site-header--uniform {
+    height: 80px;
+  }
+  .home-page .home-hero {
+    min-height: clamp(640px, 74svh, 820px);
+  }
+}
 .home-page .home-hero-content {
   width: 100%;
   max-width: 1120px;
