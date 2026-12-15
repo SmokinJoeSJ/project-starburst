@@ -72,7 +72,7 @@ export function SouperSeason() {
             Ticket-sale dates, purchase options, menu details, and this year’s
             sponsors will be announced here. Tickets are not on sale yet.
           </p>
-          <CtaLink href="#bowl-kits">Explore bowl kits</CtaLink>
+          <CtaLink href="#bowl-kits">Explore Bowl Kits</CtaLink>
         </div>
       </section>
       <section
@@ -82,13 +82,20 @@ export function SouperSeason() {
         tabIndex={-1}
       >
         <div>
-          <p className="action-eyebrow">Warm Bowls. Warm Hearts.</p>
+          <img
+            className="warm-bowls-brand"
+            src="/assets/events/warm-bowls-warm-hearts.jpg"
+            width="1280"
+            height="426"
+            alt="Warm Bowls, Warm Hearts"
+            loading="lazy"
+          />
           <h2 id="bowl-kit-title">
             A thoughtful gift.
             <br />A meaningful difference.
           </h2>
           <p>
-            Our $20 bowl kits support the annual Souper Supper fundraiser. Pick
+            Our $20 Bowl Kits support the annual Souper Supper fundraiser. Pick
             one up for yourself or give a little warmth to someone you love.
           </p>
           <h3>Each $20 kit includes</h3>
@@ -101,7 +108,7 @@ export function SouperSeason() {
           <h3>Purchase in person at Project Starburst.</h3>
           <p>{organization.address.full}</p>
           <p>
-            Call us to check availability and arrange a visit. Bowl kits are
+            Call us to check availability and arrange a visit. Bowl Kits are
             sold in person; online ordering is not available.
           </p>
           <CtaLink href={organization.phone.href}>

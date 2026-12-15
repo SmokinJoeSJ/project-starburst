@@ -2,7 +2,6 @@ import { FeatureIcon } from '@/components/feature-icon';
 import {
   ShoppingBasket,
   Users,
-  UserPlus,
   Soup,
   HeartHandshake,
   House,
@@ -125,17 +124,7 @@ export default function Page() {
           <p>
             <ContentText fieldId="about.individual-case-management.referrals-to-local-agencies" />
           </p>
-          <ul className="bullets">
-            <li>
-              <ContentText fieldId="about.individual-case-management.mid-michigan-community-action-center" />
-            </li>
-            <li>
-              <ContentText fieldId="about.individual-case-management.michigan-works" />
-            </li>
-            <li>
-              <ContentText fieldId="about.individual-case-management.michigan-department-of-health-human" />
-            </li>
-          </ul>
+
           <br />
           <p>
             <ContentText fieldId="about.individual-case-management.hygiene-items-assistance-donated" />
@@ -152,22 +141,14 @@ export default function Page() {
           <p>
             <ContentText fieldId="about.making-a-difference-in-our-community.for-over-50-years-project-starburst" />
           </p>
+          <p>{reportedImpact.reportingPeriod}</p>
           <div className="about-stat-grid">
-            <p>
-              <FeatureIcon icon={UserPlus} />
-              <strong>{reportedImpact.clients}</strong>
-              <ContentText fieldId="about.making-a-difference-in-our-community.clients" />
-            </p>
             <p>
               <FeatureIcon icon={Users} />
               <strong>{reportedImpact.individuals}</strong>
               <ContentText fieldId="about.making-a-difference-in-our-community.individuals-served" />
             </p>
-            <p>
-              <FeatureIcon icon={House} />
-              <strong>{reportedImpact.families}</strong>
-              <ContentText fieldId="about.making-a-difference-in-our-community.families-fed" />
-            </p>
+
             <p>
               <FeatureIcon icon={Soup} />
               <strong>{reportedImpact.meals}</strong>

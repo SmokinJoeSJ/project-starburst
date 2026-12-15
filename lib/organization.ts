@@ -42,16 +42,14 @@ export const organization = {
     ),
   },
 } as const;
-// These are existing published figures, not newly verified current statistics.
-// Retain original labels and differences (including the meals "+" sign).
+// Owner-supplied figures, December 15, 2026. See docs/core-actions-review.md.
 export const reportedImpact = {
-  needsOwnerReview: true,
-  reportingPeriod: null,
-  individuals: '14,350',
-  meals: '574,000',
-  mealsWithPlus: '574,000+',
-  families: '3,561',
-  clients: '705',
+  needsOwnerReview: false,
+  reportingPeriod: 'Fiscal year 2025/2026',
+  individuals: '16,087',
+  meals: '482,610',
+  mealsWithPlus: '482,610',
+  clients: '16,087',
 } as const;
 export const acceptedGoods = [
   {

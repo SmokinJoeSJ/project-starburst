@@ -9,6 +9,7 @@ import {
   Soup,
   ShoppingBasket,
   HandHeart,
+  Baby,
   MessagesSquare,
 } from 'lucide-react';
 import { FeatureIcon } from '@/components/feature-icon';
@@ -44,7 +45,14 @@ export default function Home() {
       </section>
       <section className="home-season" aria-labelledby="home-season-title">
         <div className="home-season-heading">
-          <p className="action-eyebrow">Warm Bowls. Warm Hearts.</p>
+          <img
+            className="warm-bowls-brand"
+            src="/assets/events/warm-bowls-warm-hearts.jpg"
+            width="1280"
+            height="426"
+            alt="Warm Bowls, Warm Hearts"
+            loading="lazy"
+          />
           <h2 id="home-season-title">A little warmth goes a long way.</h2>
           <p>
             Support our neighbors through Project Starburst’s annual Souper
@@ -99,7 +107,7 @@ export default function Home() {
             </Link>
             <div className="home-season-copy">
               <p className="action-eyebrow">Give a little warmth</p>
-              <h3>Bowl kits · $20</h3>
+              <h3>Bowl Kits · $20</h3>
               <p>
                 A logo bowl, attached spoon, handmade quilted bowl buddy, and
                 gift packaging.
@@ -108,7 +116,7 @@ export default function Home() {
                 Purchase in person at the pantry. Call to check availability.
               </p>
               <CtaLink href="/soupersupper#bowl-kits" variant="text">
-                Explore bowl kits
+                Explore Bowl Kits
               </CtaLink>
             </div>
           </article>
@@ -167,13 +175,23 @@ export default function Home() {
               ],
               [
                 HandHeart,
-                'Emergency Support',
-                'Beyond food, we help connect individuals with critical resources for housing, utilities, and other essentials.',
+                'Personal Hygiene Items',
+                'We offer some personal hygiene items.',
+              ],
+              [
+                Baby,
+                'Diaper Bank',
+                'Diaper Bank assistance is based on eligibility.',
               ],
               [
                 MessagesSquare,
+                'Local Agency Referrals',
+                'We can refer you to local agencies.',
+              ],
+              [
+                Users,
                 'Community Outreach',
-                'We work with local partners and volunteers to provide education, assistance, and a network of care.',
+                'We work with local partners and volunteers.',
               ],
             ] as const
           ).map(([icon, title, copy]) => (

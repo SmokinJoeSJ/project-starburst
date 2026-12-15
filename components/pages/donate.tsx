@@ -98,7 +98,7 @@ export default function Page({
         </CtaLink>
         <p>
           <Link href="/soupersupper#bowl-kits">
-            Looking for a gift that gives back? Explore our $20 bowl kits.
+            Looking for a gift that gives back? Explore our $20 Bowl Kits.
           </Link>
         </p>
       </section>
@@ -212,7 +212,7 @@ export default function Page({
                 <dt>
                   <ContentText fieldId="donate.action-impact-band.families-fed" />
                 </dt>
-                <dd>{reportedImpact.families}</dd>
+                <dd>{reportedImpact.individuals}</dd>
               </div>
               <div>
                 <dt>
