@@ -1,7 +1,7 @@
 /* Shared Starburst footer, retaining original partner artwork and approved details. */
 .modern-footer {
-  background: #102a2d;
-  color: #edf3ef;
+  background: var(--sb-paper);
+  color: var(--sb-ink);
   padding: 56px 32px 28px;
   border-top: 3px solid var(--sb-gold);
 }
@@ -12,7 +12,7 @@
 .modern-footer .footer-top {
   margin: 0 0 40px;
   padding-bottom: 32px;
-  border-bottom: 1px solid #ffffff26;
+  border-bottom: 1px solid var(--sb-line);
   gap: 32px;
 }
 .modern-footer .footer-top > a {
@@ -46,7 +46,7 @@
 .modern-footer .footer-mission {
   order: 1;
   max-width: 450px;
-  color: #ceded9;
+  color: var(--sb-muted);
 }
 .modern-footer .footer-address {
   order: 2;
@@ -72,7 +72,7 @@
 .modern-footer .footer-label {
   display: block;
   margin-bottom: 6px;
-  color: #b3cbc4;
+  color: var(--sb-muted);
   font:
     700 12px/1.5 Arial,
     sans-serif;
@@ -96,22 +96,30 @@
   padding: 16px;
   border-radius: 12px;
   background: white;
+  border: 1px solid var(--sb-line);
 }
 .modern-footer .footer-legal {
   order: 4;
   grid-column: 1/-1;
   margin: 0;
   padding-top: 24px;
-  border-top: 1px solid #ffffff26;
+  border-top: 1px solid var(--sb-line);
   font-size: 13px;
-  color: #b3cbc4;
+  color: var(--sb-muted);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 24px;
+  justify-content: space-between;
 }
 .modern-footer a:focus-visible {
-  outline-color: var(--sb-gold);
+  outline-color: var(--sb-ink);
 }
 @media (hover: hover) {
   .modern-footer a:hover {
-    color: var(--sb-gold);
+    color: var(--sb-ink);
+    text-decoration: underline;
+    text-decoration-color: #987109;
+    text-underline-offset: 5px;
   }
 }
 @media (max-width: 900px) {

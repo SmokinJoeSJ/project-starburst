@@ -146,3 +146,6 @@ December14 icons: shared FeatureIcon provides56pxdesktop/48pxphone cream badges 
 
 Icon preview delivery:487d675f6be97b9ab6c6059391aa6d4da8d569f0 deployedREADY as dpl_38bZsSjT9BCZcMNpSCpg2rNpnKKb(project-starburst-7ivbqtnun-platinum-luxe-media.vercel.app).Assigned only projectstarburst.plm.site.Separate anonymousfive-pageHTTP200 checks verifiedexactfeatureiconcounts6/8/3/4/6 andnolegacyiconimages.LiveWix/main/integration/paymentconfigurationunchanged.
 
+
+December14 footer colors/copyright: footer uses sharedpaper/ink/muted colors,goldtoprule,neutralborders and whitepartnerpanels;compactmobilespacing preserved. Legalcopy now©currentyear ProjectStarburst.Allrightsreserved.,with separate501(c)(3)nonprofitline.CopyrightYear rendersbuildyearinstaticHTMLthen updatesbrowseryearonmount,focus/pageshowandboundedtimer;handlesopenNewYearandoldstaticHTMLwithoutrebuild,withtimer/listenercleanup.111Chromiumchecks9routes×4widthsconfirmcolors,nooverflow,originalpartnerartandlegalcopy;virtualclockverifies2026→2027openpageandreloadagainst2026HTML.Screenshotinspected.Lint/types/36tests/bothbuildspass.Physicaldevicesnottested.NoWix/production/providerchanges.
+

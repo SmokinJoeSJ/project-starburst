@@ -6,6 +6,7 @@ import { usePathname } from 'next/navigation';
 import Link from 'next/link';
 import { Menu } from 'lucide-react';
 import { CtaLink } from '@/components/cta';
+import { CopyrightYear } from '@/components/copyright-year';
 import { organization } from '@/lib/organization';
 import {
   Sheet,
@@ -199,10 +200,12 @@ export function Footer() {
               </a>
             </p>
           </address>
-          <p className="footer-legal">
-            Copyright ©2025 Project Starburst. All rights reserved. We are a
-            501c3 non-profit agency.
-          </p>
+          <div className="footer-legal">
+            <p>
+              © <CopyrightYear /> Project Starburst. All rights reserved.
+            </p>
+            <p>A 501(c)(3) nonprofit organization.</p>
+          </div>
           <div className="partners">
             <img
               src="/assets/united-way.jpg"
