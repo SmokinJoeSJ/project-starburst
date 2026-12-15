@@ -221,3 +221,9 @@ Contacticonpreviewdelivery:f41ce58 READY as dpl_AHpGTDSK8Ljaa4EYtXThcLBfffGV(pro
 Contact hero title and intro centered using existing container and auto inline margins; typography,image,content and all lower sections retained. Implementationc503245. Lint,type-check,36tests,bothbuildtargets pass. Chromium1440/1100/820/390 verifiedcenteredheroandheading,nohorizontaloverflow.Screenshot outputs/contact-centered-hero.png.Physicaldevicespending.
 
 Contactheropreviewdelivery:c503245 READY as dpl_FtrWi3a3MGGhHbFKoLgKqaeV4chh(project-starburst-eerksjik1-platinum-luxe-media.vercel.app),assignedonlyprojectstarburst.plm.site.AnonymousContact200;hostedheroalignmentCSSreadbackverified.LiveWix/main/integrationunchanged.
+
+## December 15 homepage hero alignment
+
+Home headline,intro andCTArow centered in existingtallerhero;fonts,copy,image andactionsretained.Implementation55d885b.Lint,type-check,36tests,bothbuildtargets pass.Chromium1440/1100/820/390verifiedcenteredcontainer/title/buttons,nooverflow.Screenshot outputs/home-centered-hero.png.Physicaldevicespending.
+
+Homeheropreviewdelivery:55d885b READY as dpl_B19LE1bUwMi1HZqp5DaUEcJLAbFf(project-starburst-m4etkprx5-platinum-luxe-media.vercel.app),assignedonlyprojectstarburst.plm.site.LiveWix/main/integrationunchanged.
