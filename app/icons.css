@@ -81,6 +81,25 @@
 .about-page .about-stat-grid strong {
   display: block;
 }
+/* Fine-pointer enhancement only: no looping motion or sticky touch hover. */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .feature-icon {
+    transition:
+      transform 220ms var(--sb-ease),
+      box-shadow 220ms ease;
+  }
+  .feature-icon > svg.lucide {
+    transition: transform 280ms var(--sb-ease);
+    transform-origin: center;
+  }
+  .feature-icon:hover {
+    transform: translateY(-4px) rotate(-3deg);
+    box-shadow: 0 7px 14px #24312b14;
+  }
+  .feature-icon:hover > svg.lucide {
+    transform: rotate(7deg) scale(1.06);
+  }
+}
 @media (max-width: 600px) {
   .home-page .impact {
     padding: 44px 24px;
