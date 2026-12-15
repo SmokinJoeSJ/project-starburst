@@ -1,3 +1,13 @@
+import { FeatureIcon } from '@/components/feature-icon';
+import {
+  ShoppingBasket,
+  Users,
+  UserPlus,
+  Soup,
+  HeartHandshake,
+  House,
+  HandCoins,
+} from 'lucide-react';
 import { ContentText } from '@/components/content/fields';
 import { CtaLink } from '@/components/cta';
 import { organization, reportedImpact } from '@/lib/organization';
@@ -43,6 +53,7 @@ export default function Page() {
         className="about-program"
       >
         <h3 className="large-subheading">
+          <FeatureIcon icon={ShoppingBasket} />
           <ContentText fieldId="about.what-we-do.monthly-grocery-program" />
         </h3>
         <p>
@@ -115,20 +126,23 @@ export default function Page() {
           </p>
           <div className="about-stat-grid">
             <p>
-              🆕 <strong>{reportedImpact.clients}</strong>
+              <FeatureIcon icon={UserPlus} />
+              <strong>{reportedImpact.clients}</strong>
               <ContentText fieldId="about.making-a-difference-in-our-community.clients" />
             </p>
             <p>
-              <ContentText fieldId="about.making-a-difference-in-our-community.copy" />
+              <FeatureIcon icon={Users} />
               <strong>{reportedImpact.individuals}</strong>
               <ContentText fieldId="about.making-a-difference-in-our-community.individuals-served" />
             </p>
             <p>
-              🍽️ <strong>{reportedImpact.families}</strong>
+              <FeatureIcon icon={House} />
+              <strong>{reportedImpact.families}</strong>
               <ContentText fieldId="about.making-a-difference-in-our-community.families-fed" />
             </p>
             <p>
-              🥫 <strong>{reportedImpact.meals}</strong>
+              <FeatureIcon icon={Soup} />
+              <strong>{reportedImpact.meals}</strong>
               <ContentText fieldId="about.making-a-difference-in-our-community.total-meals-provided" />
             </p>
           </div>
@@ -140,12 +154,15 @@ export default function Page() {
       >
         <div className="left-copy">
           <p>
+            <FeatureIcon icon={House} />
             <ContentText fieldId="about.our-values.a-neighborly-resource-providing" />
           </p>
           <p>
+            <FeatureIcon icon={HandCoins} />
             <ContentText fieldId="about.our-values.locally-funded-every-donation" />
           </p>
           <p>
+            <FeatureIcon icon={HeartHandshake} />
             <ContentText fieldId="about.our-values.community-based-we-believe-in" />
           </p>
         </div>

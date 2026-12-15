@@ -3,6 +3,15 @@ import { CtaLink } from '@/components/cta';
 import { organization, reportedImpact } from '@/lib/organization';
 import { Testimonials } from '@/components/testimonials';
 import Link from 'next/link';
+import {
+  HeartHandshake,
+  Users,
+  Soup,
+  ShoppingBasket,
+  HandHeart,
+  MessagesSquare,
+} from 'lucide-react';
+import { FeatureIcon } from '@/components/feature-icon';
 export default function Home() {
   return (
     <main id="main" className="home-page">
@@ -139,7 +148,7 @@ export default function Home() {
         </h2>
         <div className="impact-grid">
           <div>
-            <img src="/assets/icon-9.svg" alt="" width="170" height="155" />
+            <FeatureIcon icon={HeartHandshake} />
             <h3>
               <ContentText fieldId="home.impact-section.community-driven-support-since" />
             </h3>
@@ -148,7 +157,7 @@ export default function Home() {
             </p>
           </div>
           <div>
-            <img src="/assets/icon-10.svg" alt="" width="170" height="155" />
+            <FeatureIcon icon={Users} />
             <h3>{reportedImpact.individuals}</h3>
             <p>
               <ContentText
@@ -158,7 +167,7 @@ export default function Home() {
             </p>
           </div>
           <div>
-            <img src="/assets/icon-11.svg" alt="" width="170" height="155" />
+            <FeatureIcon icon={Soup} />
             <h3>{reportedImpact.mealsWithPlus}</h3>
             <p>
               <ContentText
@@ -174,30 +183,27 @@ export default function Home() {
           <ContentText fieldId="home.section-help-section.how-we-help" />
         </h2>
         <div className="help-list">
-          {[
+          {(
             [
-              '12',
-              'Food Assistance',
-              'We provide fresh and non-perishable food items to families in need. No one should go hungry.',
-            ],
-            [
-              '13',
-              'Emergency Support',
-              'Beyond food, we help connect individuals with critical resources for housing, utilities, and other essentials.',
-            ],
-            [
-              '14',
-              'Community Outreach',
-              'We work with local partners and volunteers to provide education, assistance, and a network of care.',
-            ],
-          ].map(([icon, title, copy]) => (
+              [
+                ShoppingBasket,
+                'Food Assistance',
+                'We provide fresh and non-perishable food items to families in need. No one should go hungry.',
+              ],
+              [
+                HandHeart,
+                'Emergency Support',
+                'Beyond food, we help connect individuals with critical resources for housing, utilities, and other essentials.',
+              ],
+              [
+                MessagesSquare,
+                'Community Outreach',
+                'We work with local partners and volunteers to provide education, assistance, and a network of care.',
+              ],
+            ] as const
+          ).map(([icon, title, copy]) => (
             <article key={title}>
-              <img
-                src={'/assets/icon-' + icon + '.svg'}
-                alt=""
-                width="72"
-                height="90"
-              />
+              <FeatureIcon icon={icon} />
               <div>
                 <h3>{title}</h3>
                 <p>{copy}</p>

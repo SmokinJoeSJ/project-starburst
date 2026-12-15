@@ -1,3 +1,4 @@
+import { FeatureIcon } from '@/components/feature-icon';
 import { ContentText } from '@/components/content/fields';
 import { organization } from '@/lib/organization';
 import { CtaLink } from '@/components/cta';
@@ -79,7 +80,7 @@ export default function Page() {
         </div>
         <div className="action-service-grid">
           <article>
-            <ShoppingBasket aria-hidden="true" />
+            <FeatureIcon icon={ShoppingBasket} />
             <h3>
               <ContentText fieldId="help.action-section-action-container.monthly-groceries" />
             </h3>
@@ -88,7 +89,7 @@ export default function Page() {
             </p>
           </article>
           <article>
-            <HandHeart aria-hidden="true" />
+            <FeatureIcon icon={HandHeart} />
             <h3>
               <ContentText fieldId="help.action-section-action-container.hygiene-basic-needs" />
             </h3>
@@ -97,7 +98,7 @@ export default function Page() {
             </p>
           </article>
           <article>
-            <MessagesSquare aria-hidden="true" />
+            <FeatureIcon icon={MessagesSquare} />
             <h3>
               <ContentText fieldId="help.action-section-action-container.a-connection-to-support" />
             </h3>

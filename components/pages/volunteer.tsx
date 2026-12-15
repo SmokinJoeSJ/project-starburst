@@ -1,3 +1,4 @@
+import { FeatureIcon } from '@/components/feature-icon';
 import { ContentText } from '@/components/content/fields';
 import { organization, volunteerOpportunities } from '@/lib/organization';
 import { CtaLink } from '@/components/cta';
@@ -83,7 +84,7 @@ export default function Page() {
             const Icon = roleIcons[role.icon];
             return (
               <article key={role.id}>
-                <Icon aria-hidden="true" />
+                <FeatureIcon icon={Icon} />
                 <h3>
                   <ContentText fieldId={role.titleField} />
                 </h3>
@@ -177,7 +178,7 @@ export default function Page() {
       >
         <div className="action-application-card">
           <div className="action-document-icon">
-            <FileText size={40} strokeWidth={1.4} aria-hidden="true" />
+            <FileText size={40} strokeWidth={1.75} aria-hidden="true" />
             <span>PDF</span>
           </div>
           <div>

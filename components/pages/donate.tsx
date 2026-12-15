@@ -1,3 +1,4 @@
+import { FeatureIcon } from '@/components/feature-icon';
 import { ContentText } from '@/components/content/fields';
 import Link from 'next/link';
 import {
@@ -128,7 +129,7 @@ export default function Page({
               const Icon = goodsIcons[index];
               return (
                 <li key={group.id}>
-                  <Icon aria-hidden="true" />
+                  <FeatureIcon icon={Icon} />
                   <h3>
                     <ContentText fieldId={group.titleField} />
                   </h3>

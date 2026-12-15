@@ -1,0 +1,79 @@
+/* Content icons: one 56px badge and a 28px, 1.75px outline throughout. */
+.feature-icon {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  color: var(--sb-ink);
+  background: var(--sb-cream);
+  border: 1px solid #ead9a4;
+  border-radius: 16px;
+  vertical-align: middle;
+}
+.feature-icon > svg.lucide {
+  width: 28px;
+  height: 28px;
+  margin: 0;
+  color: inherit;
+  stroke-width: 1.75;
+}
+.lucide {
+  stroke-width: 1.75;
+}
+.impact-grid .feature-icon {
+  margin: 0 auto 20px;
+}
+.home-page .impact {
+  min-height: 0;
+  padding: 64px 32px;
+}
+.home-page .impact-grid {
+  margin-top: 36px;
+}
+.home-page .impact-grid > div {
+  min-height: 0;
+  padding: 28px 24px;
+  transform: none;
+}
+.help-list article .feature-icon {
+  margin: 0;
+}
+.action-service-grid .feature-icon,
+.action-goods-grid .feature-icon,
+.action-role-grid .feature-icon {
+  margin-bottom: 20px;
+}
+.about-page .about-stat-grid .feature-icon {
+  margin-bottom: 12px;
+}
+.about-page .about-values .feature-icon {
+  display: flex;
+  margin-bottom: 16px;
+}
+.about-page .large-subheading {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.about-page .about-stat-grid strong {
+  display: block;
+}
+@media (max-width: 600px) {
+  .home-page .impact {
+    padding: 44px 24px;
+  }
+  .feature-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+  }
+  .feature-icon > svg.lucide {
+    width: 24px;
+    height: 24px;
+  }
+  .about-page .large-subheading {
+    align-items: flex-start;
+  }
+}
