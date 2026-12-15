@@ -47,9 +47,9 @@ export default function Home() {
         <div className="home-season-heading">
           <img
             className="warm-bowls-brand"
-            src="/assets/events/warm-bowls-warm-hearts.jpg"
-            width="1280"
-            height="426"
+            src="/assets/events/warm-bowls-warm-hearts-transparent.png"
+            width="2172"
+            height="724"
             alt="Warm Bowls, Warm Hearts"
             loading="lazy"
           />

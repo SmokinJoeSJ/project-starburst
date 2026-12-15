@@ -92,6 +92,10 @@
 }
 .home-season-heading {
   margin-bottom: 28px;
+  text-align: center;
+}
+.home-season-heading .warm-bowls-brand {
+  margin-inline: auto;
 }
 .home-season-heading h2 {
   font-size: clamp(30px, 3vw, 40px);
