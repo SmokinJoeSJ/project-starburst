@@ -227,3 +227,9 @@ Contactheropreviewdelivery:c503245 READY as dpl_FtrWi3a3MGGhHbFKoLgKqaeV4chh(pro
 Home headline,intro andCTArow centered in existingtallerhero;fonts,copy,image andactionsretained.Implementation55d885b.Lint,type-check,36tests,bothbuildtargets pass.Chromium1440/1100/820/390verifiedcenteredcontainer/title/buttons,nooverflow.Screenshot outputs/home-centered-hero.png.Physicaldevicespending.
 
 Homeheropreviewdelivery:55d885b READY as dpl_B19LE1bUwMi1HZqp5DaUEcJLAbFf(project-starburst-m4etkprx5-platinum-luxe-media.vercel.app),assignedonlyprojectstarburst.plm.site.LiveWix/main/integrationunchanged.
+
+## December 15 case management alignment
+
+About Individual Case Management copy is centered beneath its existing heading; referral list is a centered compact group with readable left-aligned entries. CSS only, all information retained. Sourcefb12562. Lint,type-check,36tests,bothbuildtargets pass. Chromium1440/1100/820/390 checked textalignment,listcentering,nooverflow.Screenshot outputs/about-support-centered.png.Physicaldevicespending.
+
+Finalcasealignment264c2d8includesinheritedleft-copycentering;Vercelbuildandfourwidthbrowserchecksrepeated.PreviewREADYdpl_5YL5Dh4RacDTHiGjEEa8XLVfKxvc(project-starburst-rjyi7khw6-platinum-luxe-media.vercel.app),assignedonlyprojectstarburst.plm.site.LiveWix/main/integrationunchanged.
