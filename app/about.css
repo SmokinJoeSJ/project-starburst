@@ -153,6 +153,13 @@
   border-radius: 18px;
   padding: 32px;
 }
+.about-page .about-program .text-content,
+.about-page .about-program .left-copy {
+  text-align: center;
+}
+.about-page .about-program .large-subheading {
+  justify-content: center;
+}
 .about-page .about-stat-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
