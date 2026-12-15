@@ -65,13 +65,14 @@ export function Header({
   return (
     <header className="site-header site-header--light site-header--uniform">
       <Link href="/" aria-label="Project Starburst home">
-        <img
-          className="logo"
-          src="/assets/logo.svg"
-          alt="Project Starburst — food pantry plus"
-          width="155"
-          height="56"
-        />
+        <span className="logo anniversary-header-logo">
+          <img
+            src="/assets/anniversary-header-original.jpg"
+            alt="Project Starburst — food pantry plus, celebrating 55 years"
+            width="940"
+            height="788"
+          />
+        </span>
       </Link>
       <nav className="desktop-nav" aria-label="Main navigation">
         <NavigationLinks pathname={pathname} />

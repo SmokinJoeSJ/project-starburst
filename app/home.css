@@ -8,6 +8,19 @@
 .site-header--uniform::before {
   display: none;
 }
+.anniversary-header-logo {
+  display: block;
+  position: relative;
+  overflow: hidden;
+}
+.anniversary-header-logo > img {
+  position: absolute;
+  width: 156%;
+  max-width: none;
+  height: auto;
+  left: -23%;
+  top: -36%;
+}
 .about-page .about-hero {
   padding-top: 72px;
 }

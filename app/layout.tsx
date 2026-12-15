@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   },
   description:
     'Project Starburst provides food, personal hygiene, and essential items to neighbors in Mecosta and Osceola counties with dignity, respect, and compassion.',
-  icons: { icon: '/assets/logo.svg' },
+  icons: { icon: { url: '/assets/favicon.svg', type: 'image/svg+xml' } },
   ...siteMetadata,
 };
 export default function RootLayout({
