@@ -8,21 +8,21 @@ export function SouperSeason() {
   return (
     <main id="main" tabIndex={-1} className="souper-page">
       <PageHero
-        title={
-          <>
-            Souper
-            <br />
-            Supper
-          </>
-        }
-        image="/assets/ffdbc4_f004ba0a544b4eb281308e182dfb9c7f~mv2.jpg"
-        alt="A warm bowl of soup"
+        className="souper-season-hero"
+        eyebrow="9th Annual · Project Starburst"
+        title="Souper Supper"
+        image="/assets/events/souper-supper-hero-2027.webp"
+        alt="A warm bowl of vegetable soup with rustic bread"
       >
-        <p className="annual">9th Annual</p>
-        <p className="warm-hearts">Warm Bowls. Warm Hearts.</p>
-        <p>Save the date · March 24, 2027</p>
+        <p>Warm Bowls. Warm Hearts.</p>
+        <p className="souper-hero-summary">Come together over soup and bread to support our neighbors.</p>
+        <p className="souper-hero-date">March 24, 2027 <span aria-hidden="true">·</span> 11 AM – 3 PM</p>
+        <div className="souper-hero-actions">
+          <CtaLink href="#save-the-date">Event details</CtaLink>
+          <CtaLink href="#bowl-kits" variant="secondary">Explore Bowl Kits</CtaLink>
+        </div>
       </PageHero>
-      <section className="season-feature" aria-labelledby="save-date-title">
+      <section id="save-the-date" tabIndex={-1} className="season-feature" aria-labelledby="save-date-title">
         <a
           className="season-flyer"
           href="/assets/events/souper-supper-2027-save-the-date.png"

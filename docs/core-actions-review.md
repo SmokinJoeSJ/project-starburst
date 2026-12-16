@@ -290,3 +290,6 @@ Added seven independent AcroForm checkboxes over existing circles: Monday, Wedne
 
 ## Centered PDF option marks
 Replaced checkbox font glyph appearances with centered vector X paths, avoiding missing-glyph boxes and font-dependent alignment. Off/Yes states and independent selections preserved, twelve total fields. Reviewed selected render in MuPDF and PDFium; all seven X marks centered inside original circles. New versioned centered PDF linked. Lint, type-check, 36 tests and both builds passed.
+
+## December 16 Souper Supper hero
+Replaced stacked seasonal hero with centered title, annual eyebrow, short supporting copy, existing March 24 2027 11AM-3PM details and anchors to event details/Bowl Kits. Generated generic soup-and-bread illustrative photo with built-in imagegen; optimized WebP 239918 bytes. Dark neutral overlay and typography align with other photographic page heroes. Original asset retained. Shared PageHero gains optional eyebrow, existing callers unaffected. Desktop1440/mobile390 screenshots reviewed; centered heading, image load, no overflow, event anchor clearance and Bowl Kits anchor tested. Lint, type-check,36 tests,both builds passed. Remaining owner email changes pending.

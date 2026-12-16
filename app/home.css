@@ -250,3 +250,25 @@
     min-height: 44px;
   }
 }
+
+/* Souper Supper uses the same centered photographic introduction as About/Contact. */
+.souper-page .souper-season-hero { min-height:560px; padding:88px 32px; }
+.souper-season-hero .page-hero-content { max-width:1000px; margin-inline:auto; text-align:center; }
+.souper-season-hero .hero-image { object-position:center 54%; }
+.souper-season-hero .hero-shade { background:rgba(13,25,24,.67); }
+.souper-season-hero .page-hero-eyebrow { margin:0 0 20px; font:700 14px/1.5 Arial,sans-serif; letter-spacing:.12em; text-transform:uppercase; color:#ffd252; }
+.souper-page .souper-season-hero h1 { margin:0; font-size:clamp(42px,5vw,68px); line-height:1.12; }
+.souper-season-hero .hero-description { max-width:680px; margin:22px auto 0; font:20px/1.6 Arial,sans-serif; }
+.souper-season-hero .hero-description > p { margin:0; }
+.souper-season-hero .souper-hero-summary { margin-top:8px !important; }
+.souper-season-hero .souper-hero-date { margin-top:24px !important; font-size:17px; font-weight:700; }
+.souper-hero-actions { display:flex; flex-wrap:wrap; justify-content:center; gap:12px; margin-top:28px; }
+.souper-season-hero .cta--secondary { color:white; border-color:#ffffffa8; background:#ffffff0a; }
+.souper-season-hero .cta--secondary:hover { color:white; background:#ffffff20; border-color:white; }
+#save-the-date { scroll-margin-top:112px; }
+@media(max-width:640px) {
+  .souper-page .souper-season-hero { min-height:540px; padding:64px 24px; }
+  .souper-season-hero .page-hero-eyebrow { font-size:12px; letter-spacing:.08em; }
+  .souper-season-hero .hero-description { font-size:18px; }
+  .souper-season-hero .souper-hero-date { font-size:16px; }
+}
