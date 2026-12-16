@@ -22,14 +22,23 @@ export function ManagedIdentityProvider({ children }: { children: ReactNode }) {
     const load = () => {
       request?.abort();
       request = new AbortController();
+      const activeRequest = request;
       void fetch(endpoint, { cache: 'no-store', credentials: 'omit', signal: request.signal })
         .then(response => response.ok ? response.json() : Promise.reject(new Error('Identity unavailable')))
         .then((value: unknown) => {
           if (!value || typeof value !== 'object') return;
           const data = value as { name?: unknown; logo?: { url?: unknown }; favicon?: { url?: unknown } };
-          if (stopped) return;
+          if (stopped || request !== activeRequest || activeRequest.signal.aborted) return;
           setIdentity({ logo: assetUrl(data.logo?.url, 'logo'), name: typeof data.name === 'string' ? data.name : 'Project Starburst' });
-          setFavicon(assetUrl(data.favicon?.url, 'favicon'));
+          const nextFavicon = assetUrl(data.favicon?.url, 'favicon');
+          if (!nextFavicon) setFavicon(null);
+          else {
+            const image = new Image();
+            image.crossOrigin = 'anonymous';
+            image.onload = () => { if (!stopped && request === activeRequest && !activeRequest.signal.aborted) setFavicon(nextFavicon); };
+            image.onerror = () => { if (!stopped && request === activeRequest && !activeRequest.signal.aborted) setFavicon(null); };
+            image.src = nextFavicon;
+          }
         }).catch(() => { /* Keep the built-in identity when the service is unavailable. */ });
     };
     const visible = () => { if (document.visibilityState === 'visible') load(); };
