@@ -113,7 +113,7 @@ export default function Home() {
                 gift packaging.
               </p>
               <p>
-                Purchase in person at the pantry. Call to check availability.
+                Purchase in person at the pantry with cash or check. Call to check availability.
               </p>
               <CtaLink href="/soupersupper#bowl-kits" variant="text">
                 Explore Bowl Kits
@@ -176,7 +176,7 @@ export default function Home() {
               [
                 HandHeart,
                 'Personal Hygiene Items',
-                'We offer some personal hygiene items.',
+                'We offer some personal hygiene items (based on availability).',
               ],
               [
                 Baby,
@@ -186,12 +186,12 @@ export default function Home() {
               [
                 MessagesSquare,
                 'Local Agency Referrals',
-                'We can refer you to local agencies.',
+                'We can refer you to local support agencies based on your needs.',
               ],
               [
                 Users,
                 'Community Outreach',
-                'We work with local partners and volunteers.',
+                'Community outreach brings together local partners, volunteers, businesses, and organizations.',
               ],
             ] as const
           ).map(([icon, title, copy]) => (
