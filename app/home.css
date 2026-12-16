@@ -272,3 +272,5 @@
   .souper-season-hero .hero-description { font-size:18px; }
   .souper-season-hero .souper-hero-date { font-size:16px; }
 }
+.logo.managed-header-logo { display:flex; align-items:center; justify-content:flex-start; }
+.managed-header-logo > img { width:100%; height:100%; object-fit:contain; }

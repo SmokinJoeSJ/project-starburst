@@ -1,4 +1,5 @@
 'use client';
+import { useManagedIdentity } from '@/components/managed-site-identity';
 import { ContentText } from '@/components/content/fields';
 
 import { useState } from 'react';
@@ -59,16 +60,18 @@ function NavigationLinks({
 export function Header({
   pathnameOverride,
 }: { pathnameOverride?: string } = {}) {
+  const managed = useManagedIdentity();
   const actualPathname = usePathname();
   const pathname = pathnameOverride ?? actualPathname;
   const [open, setOpen] = useState(false);
   return (
     <header className="site-header site-header--light site-header--uniform">
       <Link href="/" aria-label="Project Starburst home">
-        <span className="logo anniversary-header-logo">
+        <span className={managed.logo ? "logo managed-header-logo" : "logo anniversary-header-logo"}>
           <img
-            src="/assets/anniversary-header-original.jpg"
-            alt="Project Starburst — food pantry plus, celebrating 55 years"
+            src={managed.logo || "/assets/anniversary-header-original.jpg"}
+            onError={managed.rejectLogo}
+            alt={managed.logo ? managed.name : "Project Starburst — food pantry plus, celebrating 55 years"}
             width="940"
             height="788"
           />
@@ -139,6 +142,7 @@ export function FacebookBand() {
   );
 }
 export function Footer() {
+  const managed = useManagedIdentity();
   return (
     <footer className="site-footer modern-footer">
       <div className="footer-shell">
@@ -146,7 +150,8 @@ export function Footer() {
           <Link href="/" aria-label="Project Starburst home">
             <img
               className="logo"
-              src="/assets/logo.svg"
+              src={managed.logo || "/assets/logo.svg"}
+              onError={managed.rejectLogo}
               alt="Project Starburst"
               width="155"
               height="56"
