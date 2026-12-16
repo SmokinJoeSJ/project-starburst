@@ -113,7 +113,7 @@ export default function Home() {
                 gift packaging.
               </p>
               <p>
-                Purchase in person at the pantry with cash or check. Call to check availability.
+                Purchase in person at the pantry. We accept cash or check. Sorry, no cards. Call to check availability.
               </p>
               <CtaLink href="/soupersupper#bowl-kits" variant="text">
                 Explore Bowl Kits

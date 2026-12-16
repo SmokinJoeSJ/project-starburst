@@ -44,3 +44,8 @@ Audit tooling was installed only under ignored `outputs/audit-tools`; no accessi
 6. Finish PLM Site registration and editor authorization separately; the editor remains unbound. Preserve Wix records and recurring donor arrangements during any eventual migration.
 
 No claim that the site is launch-ready or free of security issues is made. The visual/navigation page checks are clean, with the operational items above still outstanding.
+
+
+## December 16: Bowl Kits purchase clarification
+
+Owner-requested wording on the homepage Bowl Kits card and Souper Supper Bowl Kits section explicitly states cash or check accepted and no cards. In-person purchase and availability guidance remain. This applies to Bowl Kits purchases; donation payment behavior is unchanged. Lint, TypeScript, all36 existing tests, Cloudflare build and Vercel static build passed. Generated homepage and Souper Supper HTML both contain the no-cards wording. Preview publication pending.

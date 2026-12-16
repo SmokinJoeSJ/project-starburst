@@ -109,7 +109,7 @@ export function SouperSeason() {
           <p>{organization.address.full}</p>
           <p>
             Call us to check availability and arrange a visit. Bowl Kits are
-            sold in person. Payment is by cash or check only; online ordering is not available.
+            sold in person. We accept cash or check to purchase. Sorry, no cards. Online ordering is not available.
           </p>
           <CtaLink href={organization.phone.href}>
             Call {organization.phone.display}
