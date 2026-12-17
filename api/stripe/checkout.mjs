@@ -1,6 +1,8 @@
 import {
   paymentSettings,
   createDonation,
+  donationInput,
+  applyDonationLimit,
   rawBody,
   respond,
   failure,
@@ -33,6 +35,8 @@ export default async function handler(req, res) {
       if (error instanceof RequestError) throw error;
       throw new RequestError(400, 'Invalid JSON.');
     }
+    donationInput(body);
+    await applyDonationLimit(req, settings);
     return respond(res, 200, { url: await createDonation(body, settings) });
   } catch (error) {
     return failure(res, error);

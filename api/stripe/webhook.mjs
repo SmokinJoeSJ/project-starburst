@@ -14,7 +14,7 @@ export default async function handler(req, res) {
     return respond(res, 405, { error: 'Method not allowed.' });
   }
   try {
-    const settings = paymentSettings();
+    const settings = paymentSettings(process.env, { allowDisabled: true });
     const body = await rawBody(req);
     let event;
     try {
@@ -26,7 +26,13 @@ export default async function handler(req, res) {
     } catch {
       throw new RequestError(400, 'Invalid webhook signature.');
     }
-    await recordDonationEvent(event, settings);
+    await recordDonationEvent(
+      event,
+      settings,
+      fetch,
+      body,
+      req.headers['stripe-signature'],
+    );
     return respond(res, 200, { received: true });
   } catch (error) {
     return failure(res, error);

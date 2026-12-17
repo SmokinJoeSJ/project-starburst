@@ -9,6 +9,7 @@ import {
   createDonation,
   recordDonationEvent,
   rawBody,
+  applyDonationLimit,
 } from '../server/donations.mjs';
 import checkout from '../api/stripe/checkout.mjs';
 import webhook from '../api/stripe/webhook.mjs';
@@ -18,8 +19,9 @@ const env = {
   STARBURST_PAYMENT_ORIGIN: 'https://projectstarburst.plm.site',
   STARBURST_STRIPE_ACCOUNT_ID: 'acct_fixture',
   STRIPE_WEBHOOK_SECRET: 'whsec_fixture',
-  STARBURST_DONATION_DATABASE_URL: 'https://fixture.supabase.co',
-  STARBURST_DONATION_DATABASE_SERVICE_KEY: 'fixture-only',
+  STARBURST_DONATION_RUNTIME_URL:
+    'https://platinumluxemedia.com/api/starburst-donation-runtime',
+  STARBURST_DONATION_RUNTIME_TOKEN: 'a'.repeat(64),
 };
 const input = {
   amountCents: 2500,
@@ -31,11 +33,38 @@ await test('payment configuration fails closed for absent setup, live keys in pr
   for (const patch of [
     { STRIPE_RESTRICTED_KEY: 'rk_live_fixture' },
     { STARBURST_PAYMENT_ORIGIN: 'https://evil.example' },
-    { STARBURST_DONATION_DATABASE_URL: '' },
+    { STARBURST_DONATION_RUNTIME_URL: 'https://foreign.example' },
     { STRIPE_WEBHOOK_SECRET: '' },
   ])
     assert.throws(() => paymentSettings({ ...env, ...patch }));
   assert.equal(paymentSettings(env).live, false);
+  assert.equal(
+    paymentSettings({
+      ...env,
+      STRIPE_RESTRICTED_KEY: '',
+      STRIPE_SECRET_KEY: 'sk_test_fixture',
+    }).live,
+    false,
+  );
+  assert.throws(
+    () =>
+      paymentSettings({
+        ...env,
+        VERCEL_ENV: 'production',
+        VERCEL_GIT_COMMIT_REF: 'main',
+        PLM_PRODUCTION_LAUNCH_APPROVED: 'true',
+        STRIPE_RESTRICTED_KEY: 'rk_live_fixture',
+        STARBURST_PAYMENT_ORIGIN: 'https://www.projectstarburst.org',
+      }),
+    /Live giving is not activated/,
+  );
+  assert.equal(
+    paymentSettings(
+      { ...env, STARBURST_PAYMENTS_ENABLED: 'false' },
+      { allowDisabled: true },
+    ).live,
+    false,
+  );
   assert.throws(() =>
     paymentSettings({
       ...env,
@@ -99,41 +128,67 @@ await test('checkout checks receiving account and reuses Stripe idempotency key'
     /account unavailable/,
   );
 });
-await test('webhook receipts use durable duplicate-safe inserts without donor data and retry failed storage', async () => {
+await test('signed raw webhook bytes are forwarded only to the fixed PLM runtime and failures retry', async () => {
   const event = {
     id: 'evt_fixture',
     type: 'checkout.session.completed',
     livemode: false,
     created: 1,
-    data: {
-      object: {
-        id: 'cs_fixture',
-        payment_status: 'unpaid',
-        customer_details: { email: 'never-store@example.org' },
-      },
-    },
+    data: { object: { id: 'cs_fixture', payment_status: 'unpaid' } },
   };
+  const raw = Buffer.from('{ "exact": "bytes" }');
   let captured;
-  await recordDonationEvent(event, paymentSettings(env), async (url, opts) => {
-    captured = { url, ...opts };
-    return { ok: true };
-  });
-  assert.match(captured.url, /on_conflict=event_id/);
-  assert.equal(
-    captured.headers.Prefer,
-    'resolution=ignore-duplicates,return=minimal',
+  await recordDonationEvent(
+    event,
+    paymentSettings(env),
+    async (url, opts) => {
+      captured = { url, ...opts };
+      return { ok: true, json: async () => ({ received: true }) };
+    },
+    raw,
+    'fixture-signature',
   );
-  assert.equal(JSON.parse(captured.body).payment_status, 'unpaid');
-  assert.ok(!captured.body.includes('never-store'));
+  assert.equal(captured.url, env.STARBURST_DONATION_RUNTIME_URL);
+  const body = JSON.parse(captured.body);
+  assert.equal(body.action, 'event');
+  assert.equal(Buffer.from(body.payload, 'base64').toString(), raw.toString());
+  assert.equal(body.signature, 'fixture-signature');
   await assert.rejects(
-    recordDonationEvent(event, paymentSettings(env), async () => ({
-      ok: false,
-    })),
+    recordDonationEvent(
+      event,
+      paymentSettings(env),
+      async () => ({ ok: false }),
+      raw,
+      'fixture-signature',
+    ),
     /temporarily unavailable/,
   );
   await assert.rejects(
     recordDonationEvent({ ...event, livemode: true }, paymentSettings(env)),
     /environment/,
+  );
+  await assert.rejects(
+    recordDonationEvent(event, paymentSettings(env)),
+    /Missing signed event/,
+  );
+});
+await test('distributed limiter receives a private fingerprint and denial blocks checkout', async () => {
+  let request;
+  const settings = paymentSettings(env),
+    req = { headers: { 'x-forwarded-for': '192.0.2.5' } };
+  await applyDonationLimit(req, settings, async (url, opts) => {
+    request = JSON.parse(opts.body);
+    return { ok: true, json: async () => ({ allowed: true }) };
+  });
+  assert.equal(request.action, 'rate_limit');
+  assert.match(request.client_hash, /^[a-f0-9]{64}$/);
+  assert(!JSON.stringify(request).includes('192.0.2.5'));
+  await assert.rejects(
+    applyDonationLimit(req, settings, async () => ({
+      ok: true,
+      json: async () => ({ allowed: false }),
+    })),
+    /Too many/,
   );
 });
 await test('raw body is byte exact and bounded', async () => {
