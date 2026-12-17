@@ -31,4 +31,27 @@ Physical Safari/iPhone/iPad/VoiceOver acceptance remains separate from desktop E
 
 Preview release dpl_BhLhzMz5GGXBs7goRrw2QL5gqpAb (47a1e32) verified ready. Browser submission displayed the saved Sandbox confirmation, reset all fields, and database verification found exactly one fictional test message with email_status suppressed and zero office emails queued. GET contact and checkout both enabled/test=true; /event-list reaches /soupersupper; an unknown page returns404. PLMAdmin contact release dpl_E85NMmDeaS1Qai7VKBGy8LT1eB7Z matched1594source hashes; protected docs dpl_BV2JKJ25vLqa5DzQo3iuH4vadVvf matched133.
 
-Prepared Live donation code has independent website and central production gates, strict Live key/account checks and charges_enabled, no diagnostic Live checkouts, and runtime-mode acknowledgements before Checkout creation and for signed receipts. A retained Sandbox token cannot authorize Live Checkout. Contact submissions also bind the intended environment before storage. Central20/client44 tests and independent followup audit pass. Actual Live registry/token, account ID, webhook and enable flags are still absent/disabled; no Live charge or office message was sent. Current Admin Live key names contain only publishable/restricted keys. The Sandbox fake monthly subscription still needs cancellation when Stripe access is restored.
+Prepared Live donation code has independent website and central production gates, strict Live key/account checks and charges_enabled, no diagnostic Live checkouts, and runtime-mode acknowledgements before Checkout creation and for signed receipts. A retained Sandbox token cannot authorize Live Checkout. Contact submissions also bind the intended environment before storage. Central20/client44 tests and independent followup audit pass. Live registry/token, account ID and webhook secret are now prepared through authenticated Admin setup; Live settings revision 11 is synced to hosting. The Live registry remains disabled and payment/contact activation flags remain false. No Live charge or office message was sent. Provider account capabilities and future Live webhook delivery remain unverified. The Sandbox fake monthly subscription still needs cancellation when Stripe access is restored.
+
+
+## Final pre-Wix recheck
+
+- Stable preview contact and checkout readiness both return HTTP 200, enabled=true, test=true.
+- /event-list redirects to /soupersupper; unknown route returns 404.
+- Donation page includes noindex metadata; Preview sitemap remains empty.
+- Database registry confirms Sandbox enabled and Live disabled. Signed Sandbox receipts remain two checkout.session.completed and one invoice.paid.
+- All 44 client tests pass again. No implementation or hosting settings changed during this recheck.
+- Stripe connector still returns reauthentication required. No payout-readiness, cancellation or authenticated client-access acceptance is inferred from the Stripe Home screenshot.
+
+## Wix handoff collection
+
+Collect these before changing the domain or closing Wix:
+
+1. Contacts CSV, including subscription/consent status and labels; all form submissions and inbox history needed by the office.
+2. Donation/payment transaction export and active recurring-gift list: provider, amount, interval and status. Record how existing recurring gifts continue; never assume they transfer with the website.
+3. Event records, registrations, any member records and automations still used by the office.
+4. Current URL/redirect list and downloads; analytics property IDs, Search Console verification and any other installed integrations.
+5. Full DNS record names/types/values/TTLs and domain-management access, including MX/SPF/DKIM/DMARC. Preserve email records and keep Wix as the rollback site.
+6. Reconcile exported counts with Wix, store files in an authorized private location, and agree on a final export near cutover so late submissions are preserved.
+
+Then verify Connie/Dee access, Stripe capabilities and receipt settings, cancel the fake Sandbox subscription, complete lifecycle acceptance, and obtain approval for the exact final Production release. After that release and domain cutover, activate/verify the Live webhook and contact delivery, run controlled Live acceptance, and monitor before retiring Wix.
