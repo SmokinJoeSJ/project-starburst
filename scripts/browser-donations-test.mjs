@@ -33,10 +33,13 @@ const server = http.createServer((req, res) => {
   res.end(fs.readFileSync(file));
 });
 await new Promise((r) => server.listen(0, r));
-const browser = await chromium.launch({ channel: 'chrome', headless: true });
+const browser = await chromium.launch({ channel: 'msedge', headless: true });
 try {
-  for (const width of [1440, 390]) {
-    const p = await browser.newPage({ viewport: { width, height: 1000 } }),
+  for (const width of [1440, 390, 320]) {
+    const p = await browser.newPage({
+        viewport: { width, height: 1000 },
+        reducedMotion: 'reduce',
+      }),
       writes = [];
     await p.route('**/api/stripe/checkout', async (route) => {
       if (route.request().method() === 'GET')
@@ -50,7 +53,31 @@ try {
     });
     await p.goto('http://localhost:' + server.address().port + '/donate');
     await p.getByLabel('Donation amount (USD)').waitFor();
+    await p.getByRole('link', { name: 'Donate Online', exact: true }).click();
+    const headingBox = await p.locator('#donation-title').boundingBox(),
+      headerBox = await p.locator('.site-header').boundingBox();
+    assert(
+      headingBox.y >= headerBox.y + headerBox.height,
+      'Donation heading stays below the fixed header',
+    );
+    await p.getByRole('button', { name: '$100 USD', exact: true }).click();
+    assert.equal(
+      await p.getByLabel('Donation amount (USD)').inputValue(),
+      '100',
+    );
+    assert.equal(
+      await p
+        .getByRole('button', { name: '$100 USD', exact: true })
+        .getAttribute('aria-pressed'),
+      'true',
+    );
     await p.getByLabel('Monthly', { exact: true }).check();
+    assert.equal(
+      await p
+        .getByRole('button', { name: '$100 / month', exact: true })
+        .getAttribute('aria-pressed'),
+      'true',
+    );
     await p.getByLabel('Donation amount (USD)').fill('25.01');
     const submit = p.getByRole('button', {
       name: 'Continue with a monthly gift',
@@ -78,6 +105,13 @@ try {
       await p.evaluate(() => document.documentElement.scrollWidth > innerWidth),
       false,
     );
+    fs.mkdirSync('outputs', { recursive: true });
+    await p
+      .locator('#donation')
+      .screenshot({
+        path: 'outputs/donation-form-' + width + '.png',
+        style: '.site-header { visibility: hidden; }',
+      });
     await p.close();
     console.log(
       width +
