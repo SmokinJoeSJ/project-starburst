@@ -73,13 +73,6 @@ export const acceptedGoods = [
     itemsField: 'goods.baby.items',
     items: approvedText('goods.baby.items'),
   },
-  {
-    id: 'household',
-    titleField: 'goods.household.title',
-    title: approvedText('goods.household.title'),
-    itemsField: 'goods.household.items',
-    items: approvedText('goods.household.items'),
-  },
 ] as const;
 export const volunteerOpportunities = [
   {

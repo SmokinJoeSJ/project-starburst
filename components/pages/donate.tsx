@@ -13,8 +13,8 @@ import {
   ActionClosing,
 } from '@/components/action-page';
 import { DonationForm } from '@/components/donation-form';
-import { ShoppingBasket, Droplets, Baby, Package } from 'lucide-react';
-const goodsIcons = [ShoppingBasket, Droplets, Baby, Package];
+import { ShoppingBasket, Droplets, Baby } from 'lucide-react';
+const goodsIcons = [ShoppingBasket, Droplets, Baby];
 export default function Page({
   link = '',
   preview = true,
