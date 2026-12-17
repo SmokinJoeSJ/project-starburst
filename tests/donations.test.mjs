@@ -143,7 +143,10 @@ await test('signed raw webhook bytes are forwarded only to the fixed PLM runtime
     paymentSettings(env),
     async (url, opts) => {
       captured = { url, ...opts };
-      return { ok: true, json: async () => ({ received: true }) };
+      return {
+        ok: true,
+        json: async () => ({ received: true, environment: 'sandbox' }),
+      };
     },
     raw,
     'fixture-signature',
@@ -178,7 +181,10 @@ await test('distributed limiter receives a private fingerprint and denial blocks
     req = { headers: { 'x-forwarded-for': '192.0.2.5' } };
   await applyDonationLimit(req, settings, async (url, opts) => {
     request = JSON.parse(opts.body);
-    return { ok: true, json: async () => ({ allowed: true }) };
+    return {
+      ok: true,
+      json: async () => ({ allowed: true, environment: 'sandbox' }),
+    };
   });
   assert.equal(request.action, 'rate_limit');
   assert.match(request.client_hash, /^[a-f0-9]{64}$/);
@@ -186,7 +192,7 @@ await test('distributed limiter receives a private fingerprint and denial blocks
   await assert.rejects(
     applyDonationLimit(req, settings, async () => ({
       ok: true,
-      json: async () => ({ allowed: false }),
+      json: async () => ({ allowed: false, environment: 'sandbox' }),
     })),
     /Too many/,
   );
@@ -268,4 +274,61 @@ await test('API methods, configuration, origin and webhook signatures reject bef
       else process.env[k] = v;
     }
   }
+});
+
+await test('prepared Live checkout requires explicit flag, exact Live credentials and charge-capable account', async () => {
+  const liveEnv = {
+    ...env,
+    VERCEL_ENV: 'production',
+    VERCEL_GIT_COMMIT_REF: 'main',
+    PLM_PRODUCTION_LAUNCH_APPROVED: 'true',
+    STARBURST_DONATIONS_LIVE_ENABLED: 'true',
+    STRIPE_RESTRICTED_KEY: 'rk_live_fixture',
+    STARBURST_PAYMENT_ORIGIN: 'https://www.projectstarburst.org',
+  };
+  const settings = paymentSettings(liveEnv);
+  assert.equal(settings.live, true);
+  assert.throws(() =>
+    paymentSettings({ ...liveEnv, STRIPE_RESTRICTED_KEY: 'rk_test_fixture' }),
+  );
+  let creates = 0;
+  const stripe = {
+    accounts: {
+      retrieve: async () => ({ id: 'acct_fixture', charges_enabled: false }),
+    },
+    checkout: {
+      sessions: {
+        create: async () => {
+          creates++;
+          return { livemode: true, url: 'https://checkout.stripe.com/fixture' };
+        },
+      },
+    },
+  };
+  await assert.rejects(
+    createDonation(input, settings, stripe),
+    /Payment account unavailable/,
+  );
+  assert.equal(creates, 0);
+  stripe.accounts.retrieve = async () => ({
+    id: 'acct_fixture',
+    charges_enabled: true,
+  });
+  assert.equal(
+    await createDonation(input, settings, stripe),
+    'https://checkout.stripe.com/fixture',
+  );
+});
+
+await test('Live checkout refuses a Sandbox runtime token response before creating a charge', async () => {
+  const settings = { ...paymentSettings(env), live: true };
+  await assert.rejects(
+    applyDonationLimit(
+      { headers: {}, socket: {} },
+      settings,
+      async () =>
+        new Response(JSON.stringify({ allowed: true, environment: 'sandbox' })),
+    ),
+    /environment verification/,
+  );
 });

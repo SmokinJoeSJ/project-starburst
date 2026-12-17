@@ -3,7 +3,12 @@ import { isIP } from 'node:net';
 import { RequestError } from './donations.mjs';
 export function contactSettings(env = process.env) {
   const live = env.VERCEL_ENV === 'production';
-  if (live && (env.VERCEL_GIT_COMMIT_REF !== 'main' || env.PLM_PRODUCTION_LAUNCH_APPROVED !== 'true' || env.STARBURST_CONTACTS_LIVE_ENABLED !== 'true'))
+  if (
+    live &&
+    (env.VERCEL_GIT_COMMIT_REF !== 'main' ||
+      env.PLM_PRODUCTION_LAUNCH_APPROVED !== 'true' ||
+      env.STARBURST_CONTACTS_LIVE_ENABLED !== 'true')
+  )
     throw new RequestError(503, 'Live contact delivery is not activated.');
   const token = env.STARBURST_DONATION_RUNTIME_TOKEN;
   if (!/^[a-f0-9]{64}$/.test(token || ''))
@@ -11,7 +16,9 @@ export function contactSettings(env = process.env) {
   return {
     token,
     live,
-    origin: live ? 'https://www.projectstarburst.org' : 'https://projectstarburst.plm.site',
+    origin: live
+      ? 'https://www.projectstarburst.org'
+      : 'https://projectstarburst.plm.site',
     url: 'https://platinumluxemedia.com/api/starburst-contact-runtime',
   };
 }
@@ -74,7 +81,10 @@ export async function contactRuntime(settings, body, fetcher = fetch) {
         Authorization: 'Bearer ' + settings.token,
         'Content-Type': 'application/json',
       },
-      body: JSON.stringify(body),
+      body: JSON.stringify({
+        ...body,
+        environment: settings.live ? 'live' : 'sandbox',
+      }),
       signal: AbortSignal.timeout(12000),
     });
     d = await r.json();

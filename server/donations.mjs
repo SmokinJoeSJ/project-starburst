@@ -20,10 +20,11 @@ export function paymentSettings(
     env.VERCEL_ENV === 'production' &&
     env.VERCEL_GIT_COMMIT_REF === 'main' &&
     env.PLM_PRODUCTION_LAUNCH_APPROVED === 'true';
-  // The PLM runtime is currently Sandbox-only. Live requires its own reviewed runtime.
-  if (live) throw new RequestError(503, 'Live giving is not activated.');
+  // Live needs its own scoped token, credentials and explicit website activation.
+  if (live && env.STARBURST_DONATIONS_LIVE_ENABLED !== 'true')
+    throw new RequestError(503, 'Live giving is not activated.');
   const key = env.STRIPE_RESTRICTED_KEY || env.STRIPE_SECRET_KEY || '';
-  if (!/^(rk|sk)_test_/.test(key))
+  if (!new RegExp('^(rk|sk)_' + (live ? 'live' : 'test') + '_').test(key))
     throw new RequestError(503, 'Payment configuration unavailable.');
   const origin = env.STARBURST_PAYMENT_ORIGIN;
   const allowed = live
@@ -126,7 +127,10 @@ export async function createDonation(
 ) {
   const input = donationInput(body);
   const account = await stripe.accounts.retrieve();
-  if (account.id !== settings.account)
+  if (
+    account.id !== settings.account ||
+    (settings.live && account.charges_enabled !== true)
+  )
     throw new RequestError(503, 'Payment account unavailable.');
   // Reusing a request ID with different parameters is rejected by Stripe.
   const idempotencyKey = `starburst-${createHash('sha256').update(`${settings.origin}:${input.requestId}`).digest('hex')}`;
@@ -178,7 +182,10 @@ export async function recordDonationEvent(
     { payload: raw.toString('base64'), signature },
     fetcher,
   );
-  if (receipt.received !== true)
+  if (
+    receipt.received !== true ||
+    receipt.environment !== (settings.live ? 'live' : 'sandbox')
+  )
     throw new RequestError(
       503,
       'Donation confirmation temporarily unavailable.',
@@ -227,6 +234,8 @@ export async function applyDonationLimit(req, settings, fetcher = fetch) {
     { client_hash: fingerprint },
     fetcher,
   );
+  if (result.environment !== (settings.live ? 'live' : 'sandbox'))
+    throw new RequestError(503, 'Payment environment verification failed.');
   if (result.allowed !== true)
     throw new RequestError(
       429,
