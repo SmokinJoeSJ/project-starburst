@@ -28,3 +28,16 @@ The existing `content/editor-binding.json` remains unbound, with no canonical Si
 ## Documentation used
 
 Stripe-hosted Checkout and Billing integration guidance; [webhook signature and delivery guidance](https://docs.stripe.com/events/manage-webhook-endpoints); installed `stripe-best-practices` skill (payments, billing and security references). Stripe SDK pinned to the current npm release 23.3.0, using its default API version. No API response, key, donor data or account configuration was fabricated.
+
+
+## December 17 — donation form wiring (not activated)
+
+Both Sandbox and Live Stripe publishable/restricted key names have been saved and synced through Admin to the matching Vercel target. This confirms delivery, not valid permissions or a successful payment. Only key metadata was inspected; no real key values were read in this work. Stripe connector still requires reauthentication; Joe is on his phone and cannot reconnect it now.
+
+The donation form now calls the hosted Checkout backend for one-time/monthly gifts when the runtime reports enabled settings in the matching test/live mode. GET /api/stripe/checkout exposes only enabled/test booleans (no credentials), returns disabled on missing setup, and is no-store. While setup is incomplete, the public fallback stays visible. Preview refuses a live integration. Existing Payment Link fallback remains available when configured.
+
+Amount is validated as exact cents, $1–$10,000 with at most two decimals. Monthly amount/interval is explicit before checkout. A synchronous submission lock prevents double submissions; retries retain a UUID for the same gift, changed gifts receive a new UUID. Redirect accepts only the exact HTTPS checkout.stripe.com host. Stripe return/cancel query parameters never establish payment success. Existing webhook remains the payment authority. No donor comments/card fields are collected by the website.
+
+Checks: lint, type-check,38unit tests, existing worker build and Vercel static build passed. Controlled Chromium1440/390 form fixtures verify monthly amount, stable retry ID, changed-amount new ID, no horizontal overflow and disabled/wrong-mode refusal. These use mocked checkout responses, not actual Stripe payments. Browser fixture scripts/browser-donations-test.mjs needs Playwright, or PLM_PLAYWRIGHT_MODULE pointing to an installed playwright-core module. Physical iPhone/Safari, real Checkout, webhook delivery, API key least-privilege and hosted authenticated Stripe setup remain unverified.
+
+Required before enabling: owner database choice (question pending), account ID, endpoint-specific webhook signing secret, record-store credentials, edge abuse controls, real sandbox account/Checkout and webhook tests including monthly lifecycle. The saved restricted keys were initially created with Checkout Sessions Write only; account retrieval and related-resource permissions still need real sandbox verification. No database was created or changed, no Stripe settings changed, no live activation, and no Wix/DNS changes.

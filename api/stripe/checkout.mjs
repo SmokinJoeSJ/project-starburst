@@ -8,8 +8,16 @@ import {
 } from '../../server/donations.mjs';
 export const config = { api: { bodyParser: false } };
 export default async function handler(req, res) {
+  if (req.method === 'GET') {
+    try {
+      const settings = paymentSettings();
+      return respond(res, 200, { enabled: true, test: !settings.live });
+    } catch {
+      return respond(res, 200, { enabled: false });
+    }
+  }
   if (req.method !== 'POST') {
-    res.setHeader('Allow', 'POST');
+    res.setHeader('Allow', 'GET, POST');
     return respond(res, 405, { error: 'Method not allowed.' });
   }
   try {

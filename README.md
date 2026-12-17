@@ -50,7 +50,7 @@ The Vercel project project-starburst is connected under platinum-luxe-media. Git
 
 ## Integrations and review boundaries
 
-December 14 preparation: disabled Vercel-only donation checkout/webhook APIs now exist alongside the static site. They are not connected to an account/database or the donor form. The original payment-link flow below remains unchanged. See [Stripe readiness and remaining setup](docs/payments/stripe-readiness.md); no real donation processing or PLM registration is enabled.
+December 14 preparation: disabled Vercel-only donation checkout/webhook APIs now exist alongside the static site. The donor form is wired with a runtime readiness gate; payments remain disabled pending account/webhook/database setup and sandbox acceptance. The original payment-link flow below remains unchanged. See [Stripe readiness and remaining setup](docs/payments/stripe-readiness.md); no real donation processing or PLM registration is enabled.
 
 - Stripe is selected, but no Payment Link exists yet. The production setting in lib/site-config.ts remains empty. Previews accept only an explicitly supplied Stripe test Payment Link.
 - Contact is an email-draft flow, not a delivery service. Previews default to an on-page draft; an optional test inbox can open a test email draft. Production retains the original mailto recipient.

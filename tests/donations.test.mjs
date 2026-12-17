@@ -160,7 +160,8 @@ await test('API methods, configuration, origin and webhook signatures reject bef
     Object.assign(process.env, env);
     let res = response();
     await checkout({ method: 'GET' }, res);
-    assert.equal(res.statusCode, 405);
+    assert.equal(res.statusCode, 200);
+    assert.deepEqual(res.body, { enabled: true, test: true });
     res = response();
     await checkout(
       { method: 'POST', headers: { origin: 'https://evil.example' } },
@@ -199,6 +200,10 @@ await test('API methods, configuration, origin and webhook signatures reject bef
       ),
     );
     process.env.STARBURST_PAYMENTS_ENABLED = 'false';
+    res = response();
+    await checkout({ method: 'GET' }, res);
+    assert.equal(res.statusCode, 200);
+    assert.deepEqual(res.body, { enabled: false });
     res = response();
     await checkout({ method: 'POST' }, res);
     assert.equal(res.statusCode, 503);
