@@ -55,3 +55,7 @@ Collect these before changing the domain or closing Wix:
 6. Reconcile exported counts with Wix, store files in an authorized private location, and agree on a final export near cutover so late submissions are preserved.
 
 Then verify Connie/Dee access, Stripe capabilities and receipt settings, cancel the fake Sandbox subscription, complete lifecycle acceptance, and obtain approval for the exact final Production release. After that release and domain cutover, activate/verify the Live webhook and contact delivery, run controlled Live acceptance, and monitor before retiring Wix.
+
+## Received Wix exports and registrar clarification
+
+See [Wix migration intake](wix-migration-intake-2026-12-17.md). Three active workspace exports are confirmed by metadata: contacts.csv, Orders.csv and the DNS CSV. Their content has not yet been parsed or imported. Public RDAP identifies GoDaddy as registrar, while DNS remains on Wix and MX points to Google. Joe explicitly deferred going live. Latest read-only Preview readiness remains Sandbox and all44 client tests passed; no launch, DNS or provider activation was performed.
