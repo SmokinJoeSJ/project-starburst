@@ -90,11 +90,11 @@ export default function Page({
           works for you and make ongoing support part of your routine.
         </p>
         <p>
-          Call Project Starburst to talk about monthly giving. Online recurring
-          donations are not available yet.
+          Choose Monthly in the donation form above when online giving is available.
+          You can also call Project Starburst to discuss a recurring gift.
         </p>
-        <CtaLink href={organization.phone.href}>
-          Ask about monthly giving
+        <CtaLink href="#donation">
+          Choose a monthly gift
         </CtaLink>
         <p>
           <Link href="/soupersupper#bowl-kits">

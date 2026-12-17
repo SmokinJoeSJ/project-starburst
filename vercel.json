@@ -16,6 +16,11 @@
   },
   "redirects": [
     {
+      "source": "/event-list",
+      "destination": "/soupersupper",
+      "permanent": true
+    },
+    {
       "source": "/_files/ugd/ffdbc4_b7f37e5672f54b16a7713675a68249fd.pdf",
       "destination": "/documents/non-discrimination-statement.pdf",
       "permanent": true
