@@ -27,3 +27,11 @@ Local lint/type-check/39unit tests/worker build/Vercel static export pass. Contr
 Stripe connector reauthentication remains unavailable. Operator probes use only a new scoped runtime token; no existing Stripe secret is read into tools or logs. A missing event.account on ordinary Stripe events cannot alone prove key/webhook provenance; endpoint setup and actual delivery provide that evidence. Before production: review separate Live runtime, keys/account/webhook, rates, receipt/portal settings, failures/cancellation/refunds/disputes, member access and launch approval.
 
 Enabled preview: dpl_5zcJQnv4X2ZU5KDJuhZfMrinL9LF, Git 0832b76b73ca3d75961a9e564f948a00e8b19727, https://projectstarburst.plm.site/donate. Both build commands completed successfully. No real card or live charge was used.
+
+## Hosted fake-card acceptance — December 17
+
+On the stable preview, completed one $1 one-time gift and one $1/month subscription using Stripe's fake 4242 card, fictional test names and example.com email addresses. No real payment information was used and Link save-information was unchecked. Both returned from hosted Checkout. The return page correctly asks for Stripe confirmation instead of treating its query string as proof of payment.
+
+The actual signed endpoint delivered two Sandbox checkout.session.completed receipts with payment_status paid and one Sandbox invoice.paid receipt with payment_status paid to the separate Starburst ledger. No Live receipts exist. The declined fake 4000…0002 card displayed “Your card was declined. Try another payment method or card.” Back navigation displayed the cancelled-checkout message without claiming payment success.
+
+Remaining acceptance: the new fake monthly subscription is still active in Sandbox; cancel it when Stripe Dashboard/connector access is available, and verify customer.subscription.deleted delivery. Future renewal/failure lifecycle, refunds/disputes and authenticated Admin/Studio history remain unverified. The Stripe connector requires reauthentication, and the available Admin browser redirects to sign-in; no access controls were bypassed or membership grants made. No real-money monthly subscription was created. Donation-history source tests passed previously, but this is not evidence of a signed-in hosted history check. No Stripe Tax settings were enabled for these donation tests.
