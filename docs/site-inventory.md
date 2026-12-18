@@ -40,7 +40,7 @@ Repository configuration only; live routing is unchanged. No /event-list page or
 - Diaper Bank qualifications/call-ahead; referrals to Mid Michigan Community Action Center, Michigan Works, Michigan Department of Health & Human Services; hygiene/Bombas socks.
 - 120 S. State Street, Big Rapids, MI 49307; P.O. Box 313. United Church of Big Rapids, parking lot door, elevator to bottom floor. Phone (231) 796-5342; br@projectstarburst.org.
 - Main-page hours: Monday/Wednesday/Friday 10 AM–4 PM. Wix event-list footer says Monday–Friday: **owner must resolve this inconsistency**.
-- Staff: Connie Koepke, Pantry Manager; Allan Bauman, Assistant Pantry Manager. Board: Alice Bandstra (President), Russ Nehmer (Vice President), Dee Van Horn (Secretary), Dave Scott (Treasurer), Felicia Bielecki, Laura Veersma, Joie Cole, Steve Cole.
+- Staff: Connie Koepke, Pantry Manager; Allan Bauman, Assistant Pantry Manager. Board: Alice Bandstra (President), Russ Nehmer (Vice President), Dee Van Horn (Treasurer), Dave Scott, Felicia Bielecki, Laura Veersma, Joie Cole (Secretary), Steve Cole. Dee’s Treasurer role and Joie’s Secretary role were confirmed by Joe on September 16, 2026; other listed memberships/titles still need current owner verification.
 - Volunteer: third-Friday food truck, food drives, groups, court-ordered service, unloading/organizing, distribution. Community-service applicants must apply in person.
 - Goods: canned/dry foods, toiletries, baby supplies, household essentials. Preserve matching, fundraising, planned giving, nonprofit/tax wording for owner review.
 - Seven testimonials in components/testimonials.tsx, including two Kelly entries; preserve attribution and wording until editorial review.

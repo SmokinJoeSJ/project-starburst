@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { ChildConnection, installHelloMailbox } from '@/lib/content/bridge.mjs';
 import { ContentProvider } from './fields';
-import { Header, Footer } from '@/components/site-shell';
+import { Header, Footer, FacebookBand } from '@/components/site-shell';
 import type { ContentDocument } from '@/lib/content/approved';
 import binding from '@/content/editor-binding.json';
 import trustedManifest from '@/content/plm-manifest.json';
@@ -92,7 +92,9 @@ export function PreviewCanvas({
           if (active) {
             setState(null);
             setHovered(null);
-            setStatus('Waiting for a compatible draft from the approved PLM parent.');
+            setStatus(
+              'Waiting for a compatible draft from the approved PLM parent.',
+            );
           }
         },
         onApply: (next: Applied) => {
@@ -265,6 +267,7 @@ export function PreviewCanvas({
       >
         <Header pathnameOverride={route} />
         <Page />
+        <FacebookBand />
         <Footer />
       </div>
       {(state.mode === 'edit' && selected ? boxes : []).map((box, i) => (

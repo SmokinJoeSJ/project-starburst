@@ -1,0 +1,292 @@
+/* About-only presentation; all approved fields, assets and actions are retained. */
+.about-page {
+  background: var(--sb-paper);
+}
+.about-page .about-hero {
+  min-height: 580px;
+  padding: 144px 32px 104px;
+}
+.about-page .page-hero-content {
+  max-width: 1120px;
+  text-align: center;
+  margin-inline: auto;
+}
+.about-page .about-hero h1 {
+  max-width: 780px;
+  font-size: clamp(38px, 4.5vw, 64px);
+  line-height: 1.1;
+  margin-inline: auto;
+}
+.about-page .about-hero .hero-description {
+  margin: 28px auto 0;
+  max-width: 690px;
+  font-size: clamp(18px, 1.6vw, 22px);
+}
+.about-page .hero-shade {
+  background: #102023a6;
+}
+.about-page .quick-contact {
+  max-width: 1120px;
+  width: calc(100% - 64px);
+  margin: 32px auto 16px;
+  border: 1px solid var(--sb-line);
+  border-radius: 20px;
+  box-shadow: 0 12px 32px #152d2110;
+  padding: 28px 32px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px 40px;
+  font-family: Arial, sans-serif;
+  font-size: 15px;
+}
+.about-contact-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+  min-width: 0;
+}
+.about-contact-item > div {
+  min-width: 0;
+}
+.about-contact-item strong {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--sb-ink);
+}
+.about-contact-item p,
+.about-contact-item a {
+  margin: 0;
+  font-weight: 400;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.about-contact-item a {
+  display: inline-block;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.about-page .about-contact-item .feature-icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 18px;
+}
+.about-page .about-contact-item .feature-icon > svg.lucide {
+  width: 34px;
+  height: 34px;
+}
+.about-page > .text-section {
+  max-width: 1040px;
+  width: calc(100% - 64px);
+  margin-inline: auto;
+  padding: 88px 0;
+  text-align: left;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  gap: 40px;
+  border-bottom: 1px solid var(--sb-line);
+}
+.about-page > .text-section > h2 {
+  font-size: clamp(28px, 3vw, 38px);
+  max-width: 780px;
+  margin: 0 auto;
+  padding-top: 24px;
+  text-align: center;
+  position: relative;
+}
+.about-page > .text-section > h2::before {
+  content: '';
+  position: absolute;
+  width: 64px;
+  height: 3px;
+  background: var(--sb-gold);
+  top: 0;
+  left: calc(50% - 32px);
+}
+.about-page .text-content {
+  margin: 0 auto;
+  max-width: 760px;
+  width: 100%;
+  font-size: 18px;
+  line-height: 1.75;
+  font-family: Arial, Helvetica, sans-serif;
+}
+.about-page .left-copy {
+  margin: 24px 0 0;
+  max-width: none;
+}
+.about-page .large-subheading {
+  font-size: 26px;
+  margin-bottom: 16px;
+}
+.about-page .left-copy > p + p {
+  margin-top: 14px;
+}
+.about-page .about-support .left-copy,
+.about-page .about-impact .left-copy {
+  margin-top: 0;
+}
+.about-page .about-support .text-content,
+.about-page .about-support .left-copy {
+  text-align: center;
+}
+.about-page .about-support .bullets {
+  width: fit-content;
+  max-width: 100%;
+  margin: 12px auto 0;
+  padding: 0;
+  list-style: none;
+  text-align: center;
+  display: grid;
+  gap: 6px;
+}
+.about-page .about-impact .left-copy > p,
+.about-page .about-stat-grid > p {
+  text-align: center;
+}
+.about-page .about-stat-grid .feature-icon {
+  display: flex;
+  margin-inline: auto;
+}
+.about-page .about-program .left-copy {
+  background: var(--sb-surface);
+  border: 1px solid var(--sb-surface-line);
+  border-radius: 18px;
+  padding: 32px;
+}
+.about-page .about-program .text-content,
+.about-page .about-program .left-copy {
+  text-align: center;
+}
+.about-page .about-program .large-subheading {
+  justify-content: center;
+}
+.about-page .about-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 36px;
+}
+.about-page .about-stat-grid > p {
+  margin: 0;
+  padding: 22px;
+  border-radius: 18px;
+  background: var(--sb-surface);
+  border: 1px solid var(--sb-surface-line);
+}
+.about-page .about-stat-grid strong {
+  display: block;
+  font-family: Souvenir, Georgia, serif;
+  font-size: clamp(30px, 3vw, 42px);
+  color: var(--sb-ink);
+  line-height: 1.25;
+  margin-block: 6px;
+}
+.about-page > .about-values,
+.about-page > .team-section {
+  grid-template-columns: 1fr;
+  gap: 40px;
+}
+.about-page > .about-values > .text-content,
+.about-page > .team-section > .text-content {
+  max-width: 1040px;
+}
+.about-page .about-values .left-copy {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+  margin: 0;
+}
+.about-page .about-values .left-copy > p {
+  margin: 0;
+  background: var(--sb-surface);
+  border: 1px solid var(--sb-surface-line);
+  border-radius: 18px;
+  padding: 28px;
+}
+.about-page .team-section .text-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+}
+.about-page .about-team-card {
+  background: var(--sb-surface);
+  border: 1px solid var(--sb-surface-line);
+  padding: 32px;
+  border-radius: 20px;
+}
+.about-page .about-team-card h3 {
+  font-size: 24px;
+  margin-bottom: 22px;
+}
+.about-page .about-team-card p {
+  line-height: 2;
+}
+.about-page .about-team-card a {
+  overflow-wrap: anywhere;
+  text-decoration: underline;
+}
+.about-page .about-help .button-row {
+  margin-top: 28px;
+  justify-content: center;
+}
+.about-page .about-help .text-content,
+.about-page .about-policy .text-content {
+  text-align: center;
+}
+.about-page .about-policy .cta {
+  margin-top: 24px;
+}
+.about-page .facebook-band {
+  margin-top: 32px;
+}
+@media (max-width: 760px) {
+  .about-page .about-hero {
+    min-height: 0;
+    padding: 128px 24px 88px;
+  }
+  .about-page .quick-contact {
+    width: calc(100% - 40px);
+    grid-template-columns: 1fr;
+    padding: 24px;
+    gap: 14px;
+    margin-bottom: 8px;
+  }
+  .about-page > .text-section {
+    width: calc(100% - 48px);
+    padding-block: 56px;
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .about-page .about-values .left-copy,
+  .about-page .team-section .text-content {
+    grid-template-columns: 1fr;
+  }
+  .about-page .about-team-card,
+  .about-page .about-values .left-copy > p {
+    padding: 24px;
+  }
+  .about-page .about-stat-grid {
+    gap: 12px;
+  }
+  .about-page .about-stat-grid > p {
+    padding: 16px;
+    font-size: 16px;
+  }
+  .about-page .about-help .button-row {
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 360px) {
+  .about-page .about-stat-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.about-page .about-hero .hero-description {
+  font-family: Arial, Helvetica, sans-serif;
+  font-weight: 400;
+}
+.about-page .text-content h3 {
+  font-family: Souvenir, Georgia, serif;
+}

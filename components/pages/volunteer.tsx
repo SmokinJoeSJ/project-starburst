@@ -1,3 +1,4 @@
+import { FeatureIcon } from '@/components/feature-icon';
 import { ContentText } from '@/components/content/fields';
 import { organization, volunteerOpportunities } from '@/lib/organization';
 import { CtaLink } from '@/components/cta';
@@ -21,7 +22,7 @@ const roleIcons = {
 };
 export default function Page() {
   return (
-    <main id="main" className="action-page action-volunteer">
+    <main id="main" tabIndex={-1} className="action-page action-volunteer">
       <ActionHero
         eyebrow={<ContentText fieldId="volunteer.hero.volunteer" />}
         title={
@@ -83,7 +84,7 @@ export default function Page() {
             const Icon = roleIcons[role.icon];
             return (
               <article key={role.id}>
-                <Icon aria-hidden="true" />
+                <FeatureIcon icon={Icon} />
                 <h3>
                   <ContentText fieldId={role.titleField} />
                 </h3>
@@ -177,7 +178,7 @@ export default function Page() {
       >
         <div className="action-application-card">
           <div className="action-document-icon">
-            <FileText size={40} strokeWidth={1.4} aria-hidden="true" />
+            <FileText size={40} strokeWidth={1.75} aria-hidden="true" />
             <span>PDF</span>
           </div>
           <div>
@@ -268,23 +269,6 @@ export default function Page() {
           </CtaLink>
         </div>
       </section>
-      <div className="action-follow action-container">
-        <CtaLink
-          href={organization.facebook}
-          variant="text"
-          icon="external"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <ContentText fieldId="volunteer.content.follow-project-starburst-on-facebook" />
-          <span className="sr-only">
-            <ContentText fieldId="volunteer.content.opens-in-a-new-tab" />
-          </span>
-        </CtaLink>
-        <p>
-          <ContentText fieldId="volunteer.content.updates-on-hours-events-and-announcements" />
-        </p>
-      </div>
     </main>
   );
 }

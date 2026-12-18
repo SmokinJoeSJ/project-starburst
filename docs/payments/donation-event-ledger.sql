@@ -1,0 +1,5 @@
+-- Historical client-side ledger plan, superseded December17,2026.
+-- Do not apply this file. Starburst confirmations now use the isolated PLM
+-- starburst_payment_events table, owned by migrations
+-- 20261217170000_starburst_payment_runtime and20261217171000_starburst_standard_test_secret.
+-- The website receives no PLM database service credential.
