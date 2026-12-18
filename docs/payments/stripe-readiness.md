@@ -39,3 +39,13 @@ Remaining acceptance: the new fake monthly subscription is still active in Sandb
 ## Paused-checkout receipt regression
 
 The central adapter now limits its saved enabled availability flag to new checkout authorization/readiness. Registered, correctly signed delayed payment, refund/dispute, renewal/failure and cancellation receipts remain append-only while checkout is paused. Separate Live activation/production gates and credential revocation remain. Verified central implementation: dpl_FQmYpNSQU4sZPCPVAUHQzsFLDvrs.40 central tests passed; the signed fictional fixtures are not actual provider lifecycle acceptance. Actual fake subscription cleanup/refund/renewal acceptance is still blocked by Stripe reauthentication. No Live activation or real payment was performed.
+
+## Provider Sandbox cancellation/refund acceptance after reconnection
+
+Stripe's connected app is restored and the selected account is Project Starburst Sandbox (livemode=false). The existing $1/month test subscription was verified as the Starburst integration and cancelled immediately with invoice_now=false/prorate=false. A follow-up provider read shows cancelled and no other active subscriptions in this Sandbox account.
+
+The existing successful $1 one-time Starburst test charge was refunded in full. Stripe returned succeeded; the follow-up charge read shows refunded=true and amount_refunded=100 USD cents. These were fake Sandbox funds only; no Live account or real donation was changed.
+
+Both actual signed updates reached the hosted endpoint and the separate Starburst Sandbox ledger: one customer.subscription.deleted with cancelled status and one charge.refunded receipt. The endpoint is enabled on the existing preview URL and subscribes to the intended checkout, invoice, cancellation, refund and dispute events. Original paid Checkout/invoice receipts remain retained.
+
+This supersedes the earlier pending cancellation/refund and expired-connection notes. Future renewal and monthly failure simulation, actual disputes, and authenticated Admin/Studio history acceptance remain distinct pending checks. The connector's operation search did not expose test-clock advancement; no new clock/customer/subscription has been created for that flow. A confirmation about keeping Stripe Tax off was requested before creating a new test subscription, as required by the subscription tool. Existing tax settings were not changed.

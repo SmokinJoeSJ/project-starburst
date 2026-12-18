@@ -75,3 +75,7 @@ python scripts/audit-wix-exports.py --contacts "<private path to contacts.csv>" 
 Keep the downloaded originals outside Git/public assets. /outputs is already ignored. The actual uploaded export contents have not yet been retrieved or imported. Duplicate source IDs, consent and existing recurring-gift arrangements require review before applying any import. An order export does not transfer subscriptions.
 
 Remaining external acceptance: actual Sandbox cancellation/refund/renewal/failure checks need Stripe reconnection; Dee's account email/membership needs confirmation; actual owner sign-in and Joe's phone/iPad review remain separate. No GoDaddy/DNS/Wix cutover, office email or Live giving activation occurred.
+
+## Stripe reconnection: actual test cleanup and refund verified
+
+The Starburst Sandbox connection is restored. The original $1/month fake subscription is cancelled (no final invoice/proration); no active subscriptions remain in the account's complete list. The fake $1 one-time charge is fully refunded. Both cancellation and refund webhook updates were received and recorded in the separate Sandbox ledger. No Live Stripe action occurred. See payments/stripe-readiness.md for the distinction between these completed provider checks and the remaining renewal/failure/dispute/authenticated-history acceptance. This supersedes the preceding reconnection blocker for cancellation/refund only.
