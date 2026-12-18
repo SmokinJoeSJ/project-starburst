@@ -38,3 +38,13 @@ Source: https://rdap.publicinterestregistry.org/rdap/domain/projectstarburst.org
 4. Complete owner content review and physical phone/browser acceptance. Publish no Live activation/cutover until Joe explicitly requests the final launch.
 
 See launch-readiness-2026-12-17.md and payments/stripe-readiness.md. Main and the live Wix site remain unchanged.
+
+## December 18: owner decisions and historical donation scope
+
+Joe confirmed everything currently uploaded in the workspace is from the Wix site. His mom will handle online administration; a separate Dee account or grant is no longer needed. Keep the existing office owner and Joe testing access; this decision does not remove any existing access.
+
+Joe authorized bringing old Wix donations into the site's Donations view so the office can track historical and new giving together. Keep historical records labeled Wix with the original transaction/order reference and original date, amount, currency, payment method and payment/refund status. An imported record is history, not a new Stripe payment or subscription. Separate ticket/product orders from gifts; do not infer that every row in Orders.csv is a donation. Preserve source IDs and import-batch provenance so rerunning an import cannot duplicate records.
+
+Joe reports an existing PayPal account, but deferred deciding whether to connect it. First inspect the Wix export for PayPal payment references. A PayPal-funded Wix order must remain one gift if a later PayPal export describes the same transaction. Uncertain matches require reconciliation before totals include them. A direct PayPal connection, new PayPal checkout or subscription transfer is not part of this historical-import instruction.
+
+The active contacts.csv and Orders.csv metadata was reverified. Both have no stored download URL. Connected database tools expose metadata, not Storage object contents; native browser access also timed out. CSV contents remain unavailable and no donation records have been imported. Obtain the existing authorized Files download or an attached private copy of Orders.csv before choosing the actual field mapping and applying the site-scoped import. Keep donor rows/private exports out of Git and public assets.
