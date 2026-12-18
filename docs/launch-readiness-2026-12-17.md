@@ -59,3 +59,19 @@ Then verify Connie/Dee access, Stripe capabilities and receipt settings, cancel 
 ## Received Wix exports and registrar clarification
 
 See [Wix migration intake](wix-migration-intake-2026-12-17.md). Three active workspace exports are confirmed by metadata: contacts.csv, Orders.csv and the DNS CSV. Their content has not yet been parsed or imported. Public RDAP identifies GoDaddy as registrar, while DNS remains on Wix and MX points to Google. Joe explicitly deferred going live. Latest read-only Preview readiness remains Sandbox and all44 client tests passed; no launch, DNS or provider activation was performed.
+
+## Donation completion work and export review helper
+
+The shared donation backend repair is verified at dpl_FQmYpNSQU4sZPCPVAUHQzsFLDvrs: pausing checkout authorization no longer drops correctly signed lifecycle receipts. Token/site/environment/signature checks, Live activation gates and append-only delivery remain.40 central access/runtime tests passed, including delayed success/failure, cancellation, refunds/disputes, duplicates, storage retry and out-of-order fixtures; these do not replace actual Stripe lifecycle acceptance. Hosted negative Preview requests were rejected without creating Checkout. Preview is still Sandbox; Live is disabled.
+
+A private local CSV review helper is available as scripts/audit-wix-exports.py. It does not download files, connect to a database, import records, move subscriptions, execute CSV formulas, or write originals. It checks UTF-8/BOM CSV structure, counts malformed/blank records, reports missing values and duplicate candidate email/source IDs, and lists consent/financial columns for mapping review. Reports include headers/counts/hashes, not row values. Three fixture tests cover BOM/multiline/duplicate handling, source preservation/privacy, malformed rows and duplicate-header refusal.
+
+After authorized downloads, use:
+
+```powershell
+python scripts/audit-wix-exports.py --contacts "<private path to contacts.csv>" --orders "<private path to Orders.csv>" --dns "<private path to DNS CSV>" --output outputs/wix-export-review.json
+```
+
+Keep the downloaded originals outside Git/public assets. /outputs is already ignored. The actual uploaded export contents have not yet been retrieved or imported. Duplicate source IDs, consent and existing recurring-gift arrangements require review before applying any import. An order export does not transfer subscriptions.
+
+Remaining external acceptance: actual Sandbox cancellation/refund/renewal/failure checks need Stripe reconnection; Dee's account email/membership needs confirmation; actual owner sign-in and Joe's phone/iPad review remain separate. No GoDaddy/DNS/Wix cutover, office email or Live giving activation occurred.
