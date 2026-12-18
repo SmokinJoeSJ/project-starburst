@@ -61,3 +61,13 @@ A separate fictional customer used Stripe's failing test payment method. The new
 Current actual signed Sandbox receipts: two checkout.session.completed/paid, two invoice.paid/paid, one charge.refunded, two customer.subscription.deleted/canceled, one customer.subscription.updated/incomplete_expired and one invoice.payment_failed/open. The payment-failed receipt preserves the state when delivered; a later invoice read showed void after cleanup. Receipts are append-only, not current invoice/subscription state.
 
 Remaining: natural time-advanced renewal, actual disputes and authenticated hosted Admin/Studio history acceptance. These are concrete remaining checks, not assertions of a site failure. No Live writes, DNS/launch, office email or real payment occurred.
+
+## Automatic cycle invoice — later December 18 checkpoint
+
+A separate fictional Sandbox customer (no email) and $1/month diagnostic subscription used a 120-second initial stub period, no proration, and automatic_tax=false. After the anchor passed, Stripe automatically generated a non-proration subscription_cycle invoice for the next monthly period. This verifies recurring invoice generation, not merely subscription_create.
+
+The invoice initially remained draft with automatic collection scheduled about one hour later. Explicit early finalization made it open; amount_paid remains zero and the scheduled payment attempt remains. No completed recurring collection or matching invoice.paid receipt is claimed yet. The connector did not expose a pay operation. This is not a successful calendar-month test-clock advance.
+
+The provider confirmed cancellation scheduled for two hours after this checkpoint (Unix1797607066), after the pending collection and before another monthly cycle, with no proration. The diagnostic product is archived. This subscription remains active until scheduled cancellation, superseding the earlier no-active-subscriptions checkpoint. The signed active subscription update was received in the separate Sandbox ledger. Private identifiers are recorded only in ignored outputs/starburst-provider-acceptance-private.json.
+
+Next: reread the diagnostic invoice after its scheduled attempt (Unix1797603343), verify its signed paid/failure receipt, and confirm scheduled cancellation. Actual disputes and authenticated hosted Admin/Studio history remain pending. No Live action, office email, DNS change or client launch occurred.
