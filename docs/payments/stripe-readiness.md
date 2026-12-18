@@ -28,19 +28,19 @@ Stripe connector reauthentication remains unavailable. Operator probes use only 
 
 Enabled preview: dpl_5zcJQnv4X2ZU5KDJuhZfMrinL9LF, Git 0832b76b73ca3d75961a9e564f948a00e8b19727, https://projectstarburst.plm.site/donate. Both build commands completed successfully. No real card or live charge was used.
 
-## Hosted fake-card acceptance — December 17
+## Hosted fake-card acceptance — December 17 (historical checkpoint)
 
 On the stable preview, completed one $1 one-time gift and one $1/month subscription using Stripe's fake 4242 card, fictional test names and example.com email addresses. No real payment information was used and Link save-information was unchecked. Both returned from hosted Checkout. The return page correctly asks for Stripe confirmation instead of treating its query string as proof of payment.
 
 The actual signed endpoint delivered two Sandbox checkout.session.completed receipts with payment_status paid and one Sandbox invoice.paid receipt with payment_status paid to the separate Starburst ledger. No Live receipts exist. The declined fake 4000…0002 card displayed “Your card was declined. Try another payment method or card.” Back navigation displayed the cancelled-checkout message without claiming payment success.
 
-Remaining acceptance: the new fake monthly subscription is still active in Sandbox; cancel it when Stripe Dashboard/connector access is available, and verify customer.subscription.deleted delivery. Future renewal/failure lifecycle, refunds/disputes and authenticated Admin/Studio history remain unverified. The Stripe connector requires reauthentication, and the available Admin browser redirects to sign-in; no access controls were bypassed or membership grants made. No real-money monthly subscription was created. Donation-history source tests passed previously, but this is not evidence of a signed-in hosted history check. No Stripe Tax settings were enabled for these donation tests.
+Remaining acceptance at that checkpoint: the new fake monthly subscription is still active in Sandbox; cancel it when Stripe Dashboard/connector access is available, and verify customer.subscription.deleted delivery. Future renewal/failure lifecycle, refunds/disputes and authenticated Admin/Studio history remain unverified. The Stripe connector requires reauthentication, and the available Admin browser redirects to sign-in; no access controls were bypassed or membership grants made. No real-money monthly subscription was created. Donation-history source tests passed previously, but this is not evidence of a signed-in hosted history check. No Stripe Tax settings were enabled for these donation tests.
 
-## Paused-checkout receipt regression
+## Paused-checkout receipt regression (pre-reconnection checkpoint)
 
 The central adapter now limits its saved enabled availability flag to new checkout authorization/readiness. Registered, correctly signed delayed payment, refund/dispute, renewal/failure and cancellation receipts remain append-only while checkout is paused. Separate Live activation/production gates and credential revocation remain. Verified central implementation: dpl_FQmYpNSQU4sZPCPVAUHQzsFLDvrs.40 central tests passed; the signed fictional fixtures are not actual provider lifecycle acceptance. Actual fake subscription cleanup/refund/renewal acceptance is still blocked by Stripe reauthentication. No Live activation or real payment was performed.
 
-## Provider Sandbox cancellation/refund acceptance after reconnection
+## Provider Sandbox cancellation/refund acceptance — December 18 checkpoint
 
 Stripe's connected app is restored and the selected account is Project Starburst Sandbox (livemode=false). The existing $1/month test subscription was verified as the Starburst integration and cancelled immediately with invoice_now=false/prorate=false. A follow-up provider read shows cancelled and no other active subscriptions in this Sandbox account.
 
@@ -49,3 +49,15 @@ The existing successful $1 one-time Starburst test charge was refunded in full. 
 Both actual signed updates reached the hosted endpoint and the separate Starburst Sandbox ledger: one customer.subscription.deleted with cancelled status and one charge.refunded receipt. The endpoint is enabled on the existing preview URL and subscribes to the intended checkout, invoice, cancellation, refund and dispute events. Original paid Checkout/invoice receipts remain retained.
 
 This supersedes the earlier pending cancellation/refund and expired-connection notes. Future renewal and monthly failure simulation, actual disputes, and authenticated Admin/Studio history acceptance remain distinct pending checks. The connector's operation search did not expose test-clock advancement; no new clock/customer/subscription has been created for that flow. A confirmation about keeping Stripe Tax off was requested before creating a new test subscription, as required by the subscription tool. Existing tax settings were not changed.
+
+## Later December 18 checkpoint: monthly failure and simulation cleanup
+
+Joe confirmed Stripe Tax should stay off. Created an isolated Sandbox test clock and fictional diagnostic customer, then a $1/month test subscription with automatic_tax=false. Its initial invoice was paid. The existing inline Checkout product/price was archived, so a dedicated diagnostic product was used rather than unarchiving or changing the original catalog objects.
+
+Joe identified the Joe Chrome profile. Dashboard showed Project Starburst Sandbox and the correct simulation; native capture timed out when opening Advance time and failed again after fresh window recovery. The provider showed only the initial subscription_create invoice, not a subscription_cycle renewal. No successful clock advance or renewal is claimed. That temporary subscription was cancelled with no final invoice/proration.
+
+A separate fictional customer used Stripe's failing test payment method. The new $1/month subscription became incomplete, with an attempted/open invoice, amount_paid=0 and automatic_tax=false. The actual signed invoice.payment_failed event was received in the Starburst Sandbox ledger. Cleanup closed that subscription as incomplete_expired; its invoice is now void. The diagnostic product was archived. Complete regular and test-clock-scoped subscription lists both show no active subscriptions. The clock and fictional customers remain in Sandbox as evidence; no new real customer or live subscription was created.
+
+Current actual signed Sandbox receipts: two checkout.session.completed/paid, two invoice.paid/paid, one charge.refunded, two customer.subscription.deleted/canceled, one customer.subscription.updated/incomplete_expired and one invoice.payment_failed/open. The payment-failed receipt preserves the state when delivered; a later invoice read showed void after cleanup. Receipts are append-only, not current invoice/subscription state.
+
+Remaining: natural time-advanced renewal, actual disputes and authenticated hosted Admin/Studio history acceptance. These are concrete remaining checks, not assertions of a site failure. No Live writes, DNS/launch, office email or real payment occurred.
