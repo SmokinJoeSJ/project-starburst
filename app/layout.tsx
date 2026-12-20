@@ -2,6 +2,8 @@ import { approvedContent } from '@/lib/content/approved';
 import { siteMetadata } from '@/lib/seo';
 import type { Metadata } from 'next';
 import { SiteChrome } from '@/components/content/site-chrome';
+import { organization } from '@/lib/organization';
+import { PRODUCTION_ORIGIN } from '@/lib/deployment-policy.mjs';
 import './globals.css';
 import './actions.css';
 import './about.css';
@@ -44,6 +46,30 @@ export default function RootLayout({
         />
       </head>
       <body data-content-revision={approvedContent.baseContentHash}>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              '@context': 'https://schema.org',
+              '@type': 'NGO',
+              '@id': PRODUCTION_ORIGIN + '/#organization',
+              name: organization.name,
+              url: PRODUCTION_ORIGIN + '/',
+              logo: PRODUCTION_ORIGIN + '/assets/logo.svg',
+              telephone: organization.phone.number,
+              email: organization.email,
+              sameAs: [organization.facebook],
+              address: {
+                '@type': 'PostalAddress',
+                streetAddress: organization.address.street,
+                addressLocality: organization.address.city,
+                addressRegion: organization.address.state,
+                postalCode: organization.address.zip,
+                addressCountry: 'US',
+              },
+            }).replace(/</g, '\\u003c'),
+          }}
+        />
         <a className="skip-link" href="#main">
           Skip to content
         </a>
