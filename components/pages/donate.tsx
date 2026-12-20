@@ -1,4 +1,6 @@
-import { ContentText, ContentImage } from '@/components/content/fields';
+import { FeatureIcon } from '@/components/feature-icon';
+import { ContentText } from '@/components/content/fields';
+import Link from 'next/link';
 import {
   organization,
   acceptedGoods,
@@ -11,8 +13,8 @@ import {
   ActionClosing,
 } from '@/components/action-page';
 import { DonationForm } from '@/components/donation-form';
-import { ShoppingBasket, Droplets, Baby, Package } from 'lucide-react';
-const goodsIcons = [ShoppingBasket, Droplets, Baby, Package];
+import { ShoppingBasket, Droplets, Baby } from 'lucide-react';
+const goodsIcons = [ShoppingBasket, Droplets, Baby];
 export default function Page({
   link = '',
   preview = true,
@@ -21,7 +23,7 @@ export default function Page({
   preview?: boolean;
 } = {}) {
   return (
-    <main id="main" className="action-page action-donate">
+    <main id="main" tabIndex={-1} className="action-page action-donate">
       <ActionHero
         eyebrow={<ContentText fieldId="donate.hero.donate" />}
         title={
@@ -72,17 +74,33 @@ export default function Page({
           <p>
             <ContentText fieldId="shared.local-giving-statement" />
           </p>
-          <ContentImage
-            src="/assets/ffdbc4_8ae35597893b416c8dd1e74db2f2b23e~mv2.png"
-            alt="From one neighbor to another — support your local food pantry"
-            width="168"
-            height="108"
-            loading="lazy"
-            imageField="donate.action-donation-layout-action-container.image"
-            altField="donate.action-donation-layout-action-container.image.alt"
-          />
         </div>
         <DonationForm link={link} preview={preview} />
+      </section>
+
+      <section
+        className="action-other-giving action-container"
+        aria-labelledby="monthly-giving-title"
+      >
+        <p className="action-eyebrow">Give a little. Make it lasting.</p>
+        <h2 id="monthly-giving-title">Become a monthly donor.</h2>
+        <p>
+          A regular monthly gift helps keep food and everyday essentials
+          available for our neighbors throughout the year. Choose an amount that
+          works for you and make ongoing support part of your routine.
+        </p>
+        <p>
+          Choose Monthly in the donation form above when online giving is available.
+          You can also call Project Starburst to discuss a recurring gift.
+        </p>
+        <CtaLink href="#donation">
+          Choose a monthly gift
+        </CtaLink>
+        <p>
+          <Link href="/soupersupper#bowl-kits">
+            Looking for a gift that gives back? Explore our $20 Bowl Kits.
+          </Link>
+        </p>
       </section>
 
       <section
@@ -111,7 +129,7 @@ export default function Page({
               const Icon = goodsIcons[index];
               return (
                 <li key={group.id}>
-                  <Icon aria-hidden="true" />
+                  <FeatureIcon icon={Icon} />
                   <h3>
                     <ContentText fieldId={group.titleField} />
                   </h3>
@@ -194,7 +212,7 @@ export default function Page({
                 <dt>
                   <ContentText fieldId="donate.action-impact-band.families-fed" />
                 </dt>
-                <dd>{reportedImpact.families}</dd>
+                <dd>{reportedImpact.individuals}</dd>
               </div>
               <div>
                 <dt>
@@ -229,20 +247,6 @@ export default function Page({
           <ContentText fieldId="donate.have-a-question-about-giving.we-d-be-glad-to-help-you" />
         </p>
       </ActionClosing>
-      <div className="action-follow action-container">
-        <CtaLink
-          href={organization.facebook}
-          variant="text"
-          icon="external"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <ContentText fieldId="donate.content.follow-project-starburst-on-facebook" />
-          <span className="sr-only">
-            <ContentText fieldId="donate.content.opens-in-a-new-tab" />
-          </span>
-        </CtaLink>
-      </div>
     </main>
   );
 }

@@ -117,7 +117,8 @@ export function verifyExport(env = process.env) {
   for (const redirect of config.redirects) {
     if (
       !redirect.permanent ||
-      !existsSync(join(root, redirect.destination.slice(1)))
+      !existsSync(join(root, redirect.destination.slice(1))) &&
+      !existsSync(join(root, redirect.destination.slice(1) + '.html'))
     ) {
       throw new Error('Broken legacy resource redirect: ' + redirect.source);
     }

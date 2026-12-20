@@ -5,6 +5,7 @@ import { organization } from '@/lib/organization';
 import type { ReactNode } from 'react';
 export function PageHero({
   title,
+  eyebrow,
   image,
   alt,
   imageField,
@@ -13,6 +14,7 @@ export function PageHero({
   className = '',
 }: {
   title: ReactNode;
+  eyebrow?: ReactNode;
   image: string;
   alt: string;
   imageField?: FieldId;
@@ -32,6 +34,7 @@ export function PageHero({
       />
       <div className="hero-shade" />
       <div className="page-hero-content">
+        {eyebrow && <p className="page-hero-eyebrow">{eyebrow}</p>}
         <h1>{title}</h1>
         {children && <div className="hero-description">{children}</div>}
       </div>

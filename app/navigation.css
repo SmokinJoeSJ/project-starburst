@@ -1,0 +1,44 @@
+/* Native same-origin page blending; unsupported browsers keep normal navigation. */
+@view-transition {
+  navigation: auto;
+}
+.site-header--uniform {
+  view-transition-name: starburst-header;
+}
+::view-transition-old(root) {
+  animation: starburst-page-out 180ms ease-out both;
+}
+::view-transition-new(root) {
+  animation: starburst-page-in 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+::view-transition-group(starburst-header) {
+  animation-duration: 0s;
+}
+::view-transition-old(starburst-header) {
+  animation: none;
+  opacity: 0;
+}
+::view-transition-new(starburst-header) {
+  animation: none;
+}
+@keyframes starburst-page-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes starburst-page-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
+  .site-header--uniform {
+    view-transition-name: none;
+  }
+}

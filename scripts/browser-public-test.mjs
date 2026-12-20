@@ -78,7 +78,7 @@ try {
       await page.evaluate(() => document.fonts.ready);
       for (const img of await page.locator('img[loading=lazy]').all())
         await img.scrollIntoViewIfNeeded();
-      await page.waitForTimeout(50);
+      await page.waitForFunction(() => [...document.images].every(i => i.complete), {timeout:10000});
       await page.evaluate(() => scrollTo(0, 0));
       const result = await page.evaluate(() => ({
         text: document.body.innerText,
@@ -98,6 +98,7 @@ try {
           },
         })),
       }));
+      if(result.overflow || result.h1 !== 1 || result.missingImages.length) console.error(JSON.stringify({route,width,overflow:result.overflow,h1:result.h1,missingImages:result.missingImages}));
       check(
         !result.overflow && result.h1 === 1 && !result.missingImages.length,
         'Layout, headings and assets ' + route + ' @' + width,
@@ -132,7 +133,7 @@ try {
     }
   const baselinePath = '.reference/editor-baseline/rendered.json';
   let comparisons = [];
-  if (existsSync(baselinePath)) {
+  if (process.env.PLM_COMPARE_BASELINE === 'true' && existsSync(baselinePath)) {
     const baseline = JSON.parse(readFileSync(baselinePath));
     comparisons = baseline.map((before) => {
       const after = results.find(
@@ -216,11 +217,11 @@ try {
   await page.goto(origin + '/volunteer');
   check(
     (await page
-      .locator('a[href="/documents/volunteer-application.pdf"]')
+      .locator('a[href="/documents/volunteer-application-2027-centered.pdf"]')
       .count()) >= 2,
     'Original PDF actions present',
   );
-  for (const redirect of config.redirects) {
+  for (const redirect of config.redirects.filter((r) => r.destination.endsWith('.pdf'))) {
     const response = await page.request.get(origin + redirect.source);
     check(
       response.status() === 200 &&

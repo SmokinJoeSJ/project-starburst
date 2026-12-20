@@ -1,3 +1,4 @@
+import { FeatureIcon } from '@/components/feature-icon';
 import { ContentText } from '@/components/content/fields';
 import { organization } from '@/lib/organization';
 import { CtaLink } from '@/components/cta';
@@ -9,7 +10,7 @@ import {
 import { ShoppingBasket, HandHeart, MessagesSquare } from 'lucide-react';
 export default function Page() {
   return (
-    <main id="main" className="action-page action-help">
+    <main id="main" tabIndex={-1} className="action-page action-help">
       <ActionHero
         eyebrow={<ContentText fieldId="help.hero.get-help" />}
         title={
@@ -79,7 +80,7 @@ export default function Page() {
         </div>
         <div className="action-service-grid">
           <article>
-            <ShoppingBasket aria-hidden="true" />
+            <FeatureIcon icon={ShoppingBasket} />
             <h3>
               <ContentText fieldId="help.action-section-action-container.monthly-groceries" />
             </h3>
@@ -88,7 +89,7 @@ export default function Page() {
             </p>
           </article>
           <article>
-            <HandHeart aria-hidden="true" />
+            <FeatureIcon icon={HandHeart} />
             <h3>
               <ContentText fieldId="help.action-section-action-container.hygiene-basic-needs" />
             </h3>
@@ -97,7 +98,7 @@ export default function Page() {
             </p>
           </article>
           <article>
-            <MessagesSquare aria-hidden="true" />
+            <FeatureIcon icon={MessagesSquare} />
             <h3>
               <ContentText fieldId="help.action-section-action-container.a-connection-to-support" />
             </h3>
@@ -174,23 +175,6 @@ export default function Page() {
           <ContentText fieldId="help.not-sure-where-to-start.call-during-pantry-hours-or-send" />
         </p>
       </ActionClosing>
-      <div className="action-follow action-container">
-        <CtaLink
-          href={organization.facebook}
-          variant="text"
-          icon="external"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <ContentText fieldId="help.content.follow-project-starburst-on-facebook" />
-          <span className="sr-only">
-            <ContentText fieldId="help.content.opens-in-a-new-tab" />
-          </span>
-        </CtaLink>
-        <p>
-          <ContentText fieldId="help.content.updates-on-hours-events-and-announcements" />
-        </p>
-      </div>
     </main>
   );
 }

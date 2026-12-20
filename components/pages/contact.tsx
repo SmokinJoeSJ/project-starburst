@@ -8,7 +8,7 @@ export default function Page({
   preview = true,
 }: { recipient?: string; preview?: boolean } = {}) {
   return (
-    <main id="main">
+    <main id="main" tabIndex={-1} className="contact-page">
       <PageHero
         title={<ContentText fieldId="contact.contact-us.contact-us" />}
         image="/assets/11062b_841a038a35fe4e4da9c2871f63caed93~mv2.jpg"
@@ -63,54 +63,53 @@ export default function Page({
           />
         </div>
       </TextSection>
-      <TextSection title={<ContentText fieldId="contact.phone.phone" />}>
-        <p>
-          <CtaLink href={organization.phone.href} variant="text" icon="phone">
-            <ContentText fieldId="shared.phone.display" />
-          </CtaLink>
-        </p>
-        <p>
-          <ContentText fieldId="contact.phone.if-you-have-questions-or-need" />
-        </p>
-      </TextSection>
-      <TextSection title={<ContentText fieldId="contact.email.email" />}>
-        <p>
-          <CtaLink href={organization.emailHref} variant="text" icon="email">
-            <ContentText fieldId="shared.email" />
-          </CtaLink>
-        </p>
-        <p>
-          <ContentText fieldId="contact.email.for-general-inquiries-or-to-reach" />
-        </p>
-      </TextSection>
-      <TextSection
-        title={
-          <ContentText fieldId="contact.operating-hours.operating-hours" />
-        }
+      <section
+        className="contact-conversation"
+        aria-label="Contact details and message form"
       >
-        <p>
-          <ContentText fieldId="shared.hours.days" />
-          <br />
-          <ContentText fieldId="shared.hours.time" />
-        </p>
-      </TextSection>
-      <ContactForm recipient={recipient} preview={preview} />
-      <TextSection
-        title={<ContentText fieldId="contact.follow-us.follow-us" />}
-      >
-        <p>
-          <ContentText fieldId="contact.follow-us.stay-updated-and-connected-with-us" />
-        </p>
-        <a
-          className="social-link"
-          href={organization.facebook}
-          target="_blank"
-          rel="noreferrer"
-          aria-label="Project Starburst on Facebook"
-        >
-          <img src="/assets/facebook.svg" alt="" width="42" height="42" />
-        </a>
-      </TextSection>
+        <div className="contact-methods">
+          <TextSection title={<ContentText fieldId="contact.phone.phone" />}>
+            <p>
+              <CtaLink
+                href={organization.phone.href}
+                variant="text"
+                icon="phone"
+              >
+                <ContentText fieldId="shared.phone.display" />
+              </CtaLink>
+            </p>
+            <p>
+              <ContentText fieldId="contact.phone.if-you-have-questions-or-need" />
+            </p>
+          </TextSection>
+          <TextSection title={<ContentText fieldId="contact.email.email" />}>
+            <p>
+              <CtaLink
+                href={organization.emailHref}
+                variant="text"
+                icon="email"
+              >
+                <ContentText fieldId="shared.email" />
+              </CtaLink>
+            </p>
+            <p>
+              <ContentText fieldId="contact.email.for-general-inquiries-or-to-reach" />
+            </p>
+          </TextSection>
+          <TextSection
+            title={
+              <ContentText fieldId="contact.operating-hours.operating-hours" />
+            }
+          >
+            <p>
+              <ContentText fieldId="shared.hours.days" />
+              <br />
+              <ContentText fieldId="shared.hours.time" />
+            </p>
+          </TextSection>
+        </div>
+        <ContactForm recipient={recipient} preview={preview} />
+      </section>
     </main>
   );
 }
