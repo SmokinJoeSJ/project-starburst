@@ -10,6 +10,7 @@ import {
   recordDonationEvent,
   rawBody,
   applyDonationLimit,
+  providerStep,
 } from '../server/donations.mjs';
 import checkout from '../api/stripe/checkout.mjs';
 import webhook from '../api/stripe/webhook.mjs';
@@ -28,6 +29,25 @@ const input = {
   frequency: 'monthly',
   requestId: '12345678-1234-4234-8234-123456789abc',
 };
+await test('provider diagnostics preserve the failure without exposing messages or credentials', async () => {
+  const error = Object.assign(
+    new Error('private rk_live_fixture donor@example.invalid'),
+    { statusCode: 403, code: 'permission_missing', requestId: 'req_fixture' },
+  );
+  const logs = [];
+  await assert.rejects(
+    providerStep(
+      'account',
+      () => Promise.reject(error),
+      (...args) => logs.push(args),
+    ),
+    (e) => e === error,
+  );
+  const serialized = JSON.stringify(logs);
+  assert.match(serialized, /permission_missing/);
+  assert.doesNotMatch(serialized, /private|rk_live|donor@/);
+  assert.equal(await providerStep('session', () => 42), 42);
+});
 await test('payment configuration fails closed for absent setup, live keys in preview, unexpected domains and missing ledger', () => {
   assert.throws(() => paymentSettings({}), /not connected/);
   for (const patch of [

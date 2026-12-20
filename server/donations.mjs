@@ -120,13 +120,43 @@ export function stripeClient(settings) {
   return new Stripe(settings.key, { maxNetworkRetries: 2, timeout: 15000 });
 }
 
+// Fixed diagnostic fields only: never log provider messages, keys or donor data.
+export async function providerStep(stage, action, logger = console.warn) {
+  try {
+    return await action();
+  } catch (error) {
+    const codes = new Set([
+      'permission_missing',
+      'api_key_expired',
+      'parameter_unknown',
+      'parameter_invalid_empty',
+      'resource_missing',
+      'rate_limit',
+    ]);
+    logger(
+      '[Starburst checkout]',
+      JSON.stringify({
+        stage,
+        status: Number.isInteger(error?.statusCode) ? error.statusCode : null,
+        code: codes.has(error?.code) ? error.code : 'provider_error',
+        request: /^req_[A-Za-z0-9]+$/.test(error?.requestId || '')
+          ? error.requestId
+          : null,
+      }),
+    );
+    throw error;
+  }
+}
+
 export async function createDonation(
   body,
   settings,
   stripe = stripeClient(settings),
 ) {
   const input = donationInput(body);
-  const account = await stripe.accounts.retrieve();
+  const account = await providerStep('account', () =>
+    stripe.accounts.retrieve(),
+  );
   if (
     account.id !== settings.account ||
     (settings.live && account.charges_enabled !== true)
@@ -134,9 +164,10 @@ export async function createDonation(
     throw new RequestError(503, 'Payment account unavailable.');
   // Reusing a request ID with different parameters is rejected by Stripe.
   const idempotencyKey = `starburst-${createHash('sha256').update(`${settings.origin}:${input.requestId}`).digest('hex')}`;
-  const session = await stripe.checkout.sessions.create(
-    checkoutParameters(input, settings),
-    { idempotencyKey },
+  const session = await providerStep('session', () =>
+    stripe.checkout.sessions.create(checkoutParameters(input, settings), {
+      idempotencyKey,
+    }),
   );
   if (
     session.livemode !== settings.live ||
