@@ -1,46 +1,75 @@
 # Project Starburst
 
-First rebuild of the existing Wix website for PLM Studio, based on the public site captured September 8, 2026.
+PLM's first client-site workflow, built from the existing [Project Starburst Wix site](https://www.projectstarburst.org/). The repository supports reviewed feature development and Vercel staging while the existing Wix website stays live.
 
-## Run locally
+**The live website is still on Wix.** The repository's main branch contains the initial rebuild, not Wix's backend or payment/submission history. Production DNS and the existing live implementation stay unchanged until Joe approves a separate launch.
 
-Requires Node.js 22.13 or newer.
+## PLM Development Workflow
 
-```sh
-npm ci
-npm run dev
-```
+| Purpose                      | Branch        | Domain / review destination                                |
+| ---------------------------- | ------------- | ---------------------------------------------------------- |
+| Production (reserved in Git) | main          | projectstarburst.org; currently Wix, with www as canonical |
+| Staging                      | redesign-2026 | preview.projectstarburst.org once configured               |
+| Feature work                 | feature/*     | Unique Vercel Preview deployment                           |
 
-## Build
+During redesign: _*feature/* → PR → redesign-2026_*. Use `gh pr create --base redesign-2026`. Review before merging; do not routinely push straight to the integration branch.
 
-```sh
-npm run build
-```
+Final launch: separately approved **redesign-2026 → main PR**. Setup includes guards against automatic main deployment. Ordinary feature review does not authorize production deployment, domain reassignment, or DNS cutover.
 
-The project uses React, TypeScript, Vinext/Vite, and the Sites Cloudflare starter. Server output is in `dist/server` and public assets are in `dist/client`.
+Joe can review from a phone, tablet, or browser without running the project locally. Send clients the stable staging URL after configuration; use a feature preview only when intentionally reviewing that feature. Follow the [remote workflow](docs/development-workflow.md) and [owner setup guide](docs/vercel-setup.md).
 
-## Included pages
+## Core action page redesign
 
-- Home
-- Get Help
-- About Us
-- Souper Supper (`/soupersupper`, with `/souper-supper` as an alias)
-- Souper Supper event details (registration is closed, as on the source site)
-- Volunteer
-- Contact
-- Donate
+The current feature redesigns Get Help, Donate, and Volunteer and establishes shared Starburst CTAs. The homepage receives a CTA-only pass; About and Contact receive shared data/action updates. See the [feature review guide](docs/core-actions-review.md) for implementation scope, content sources, preserved payment/application behavior, and facts requiring owner review. Review its feature Preview before merging into redesign-2026.
 
-Shared responsive navigation, footer, source photos, logo, Souvenir fonts, sponsor logos, community testimonials, and two public PDF forms are included. The source files are independent of Wix; the embedded Google map, Facebook links, and sponsor links remain external.
+## Commands
 
-## Integrations still needed
+Use Node.js 22 (at least 22.13) and the committed npm lockfile.
 
-- **Stripe:** The owner selected Stripe but does not have a Payment Link yet. Add a customer-chooses-amount public Stripe Payment Link in `lib/site-config.ts`. The donation controls explicitly show that online donations are not available until configured. No payment requests or charges are made by this build. The original amount/comments layout is retained as an inactive reference; the configured link delegates donation amount entry to Stripe.
-- **Contact delivery:** The contact form validates input and opens a prefilled email to `br@projectstarburst.org`. It does not send or store messages automatically. Choose a delivery service before enabling direct submissions.
-- **PLM Studio deployment:** Hosting requirements and production deployment credentials have not been supplied. A private Sites preview can be used for review. The Wix site and domain/DNS are untouched.
-- **Production search indexing:** The rebuild has `noindex, nofollow` metadata to avoid indexing a duplicate. Set the final canonical origin and update indexing before the production cutover.
+| Task                                               | Command                |
+| -------------------------------------------------- | ---------------------- |
+| Install                                            | `npm ci`               |
+| Development server                                 | `npm run dev`          |
+| Lint                                               | `npm run lint`         |
+| Type-check                                         | `npm run type-check`   |
+| Tests                                              | `npm test`             |
+| Existing production build target: Cloudflare/Sites | `npm run build`        |
+| Vercel static production build output              | `npm run build:vercel` |
+| Serve existing Cloudflare build locally            | `npm start`            |
+| Formatter                                          | `npm run format`       |
 
-## Content fidelity
+Build commands create local artifacts only; they do not deploy. A local Vercel build defaults to preview-safe output. Indexable output requires Vercel Production on main, with a separately approved launch flag. Both targets use dist; rebuild the Cloudflare target before npm start if the last build was for Vercel.
 
-The initial version deliberately preserves the source site's wording, displayed impact figures, staff names, event date, and 2025 copyright. Review these as a separate content update before going live. The full donor/sponsor list is retained. Unlinked individual sponsors are displayed without a fake website link. The expired event has no purchasable tickets.
+## Framework and deployment
 
-Assets in `public/assets` and `public/documents` were copied from the owner's existing public site for this migration. The website's existing assets and fonts are subject to their original rights and licenses. See `docs/migration-notes.md` for scope and validation notes.
+React 19, TypeScript, Vinext on Vite, Tailwind, and the existing Sites/Cloudflare starter. This is **not a standard Next.js Vercel project** despite its App Router layout and next/* compatibility imports.
+
+The existing build and .openai/hosting.json remain intact. The additional static export uses vercel.json, npm run build:vercel, and dist/client. It includes HTML and RSC navigation routing, generated robots/sitemap, and legacy PDF redirects. Adding server APIs, actions, authentication, or a CMS will require a reviewed hosting change.
+
+The Vercel project project-starburst is connected under platinum-luxe-media. Git-triggered feature and integration Previews are verified. Use the [stable redesign branch preview](https://project-starburst-git-redesign-2026-platinum-luxe-media.vercel.app) with authorized Vercel access until preview.projectstarburst.org is configured. See [hosted verification](docs/staging-verification.md) and [remaining owner actions](docs/vercel-setup.md), including the dashboard guard for old main.
+
+## Integrations and review boundaries
+
+December 14 preparation: disabled Vercel-only donation checkout/webhook APIs now exist alongside the static site. The donor form is wired with a runtime readiness gate; payments remain disabled pending account/webhook/database setup and sandbox acceptance. The original payment-link flow below remains unchanged. See [Stripe readiness and remaining setup](docs/payments/stripe-readiness.md); no real donation processing or PLM registration is enabled.
+
+- Stripe is selected, but no Payment Link exists yet. The production setting in lib/site-config.ts remains empty. Previews accept only an explicitly supplied Stripe test Payment Link.
+- Contact is an email-draft flow, not a delivery service. Previews default to an on-page draft; an optional test inbox can open a test email draft. Production retains the original mailto recipient.
+- No PayPal SDK, Supabase, analytics, email provider, webhook, or admin/CMS integration is implemented. Live Wix dashboard/provider settings need owner inspection.
+- Preview pages are noindex with no canonical; approved main Production output is indexable and uses the existing www production origin. Preview sitemaps contain no URLs.
+- Original copy, dates, figures, sponsor lists, assets, and PDFs are preserved. /event-list was discovered on the live Wix sitemap and is a documented migration gap.
+
+See the [environment audit](docs/environment-safety.md), [site inventory](docs/site-inventory.md), [asset inventory](docs/asset-inventory.md), and [launch checklist](docs/launch-checklist.md).
+
+## Quality scope
+
+GitHub Actions validates PR targets, lint, TypeScript, safety tests, and both build targets. Static export verification checks implemented routes, linked assets, SEO, navigation payloads, and 404 output.
+
+Lint covers maintained site and workflow code. The pre-existing generated components/ui catalog and hooks/use-mobile.ts are excluded from lint because their baseline includes compiler and accessibility wrapper diagnostics; TypeScript still checks them. The Next Image recommendation is disabled because this build serves locally optimized static images. No dependency versions or public assets were changed.
+
+The [original migration notes](docs/migration-notes.md) describe the first rebuild. The current workflow and safety audit supersede their deployment assumptions. Hosted HTTP routes, React navigation, assets, and SEO have been checked. Viewport/interaction review and provider delivery tests remain owner review steps.
+
+## PLM Studio content adapter
+
+The site now has a versioned approved-content model and an isolated `/plm-preview` renderer. The real editor connection remains disabled until the canonical PLM Site and exact origins are registered. Start with [the integration handoff](docs/editor/plm-handoff.md), [coverage matrix](docs/editor/content-coverage.md), and [validation evidence](docs/editor/validation.md). Drafts, authentication, review and publishing stay in PLM. Ordinary content exports use reviewed feature PRs into `redesign-2026`; no production launch is implied.
+
+`npm run validate:content` runs before both builds. `npm run content:import -- bundle.json` validates an authorized PLM export without writing; see the handoff for constrained application and media transfer.

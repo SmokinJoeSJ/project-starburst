@@ -1,0 +1,72 @@
+/* One shared Facebook surface, mounted by public chrome and the authorized renderer. */
+.sb-facebook-band {
+  display: block;
+  min-height: 0;
+  margin: 0;
+  padding: 48px 32px;
+  background: var(--sb-paper);
+}
+.sb-facebook-band .facebook-card {
+  max-width: 1120px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr) auto;
+  gap: 24px;
+  align-items: center;
+  padding: 32px;
+  border: 1px solid var(--sb-surface-line);
+  border-radius: 20px;
+  background: var(--sb-surface);
+}
+.sb-facebook-band .facebook-card > img {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+}
+.sb-facebook-band .facebook-card h2 {
+  font:
+    700 clamp(23px, 2vw, 28px)/1.25 Souvenir,
+    Georgia,
+    serif;
+  color: var(--sb-ink);
+  margin: 0;
+}
+.sb-facebook-band .facebook-card p {
+  font:
+    16px/1.65 Arial,
+    sans-serif;
+  color: var(--sb-muted);
+  margin: 10px 0 0;
+}
+.sb-facebook-band .facebook-card > .cta {
+  margin: 0;
+  white-space: nowrap;
+}
+@media (max-width: 900px) {
+  .sb-facebook-band .facebook-card {
+    grid-template-columns: 48px minmax(0, 1fr);
+  }
+  .sb-facebook-band .facebook-card > .cta {
+    grid-column: 2;
+    justify-self: start;
+  }
+}
+@media (max-width: 600px) {
+  .sb-facebook-band {
+    padding: 32px 24px;
+  }
+  .sb-facebook-band .facebook-card {
+    gap: 20px;
+    padding: 24px;
+    grid-template-columns: 40px minmax(0, 1fr);
+  }
+  .sb-facebook-band .facebook-card > img {
+    width: 40px;
+    height: 40px;
+  }
+  .sb-facebook-band .facebook-card > .cta {
+    grid-column: 1/-1;
+    width: 100%;
+    white-space: normal;
+  }
+}

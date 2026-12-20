@@ -1,22 +1,40 @@
+import { ContentImage, ContentText } from '@/components/content/fields';
+import type { FieldId } from '@/lib/content/approved';
+import { CtaLink } from '@/components/cta';
+import { organization } from '@/lib/organization';
 import type { ReactNode } from 'react';
 export function PageHero({
   title,
+  eyebrow,
   image,
   alt,
+  imageField,
+  altField,
   children,
   className = '',
 }: {
   title: ReactNode;
+  eyebrow?: ReactNode;
   image: string;
   alt: string;
+  imageField?: FieldId;
+  altField?: FieldId;
   children?: ReactNode;
   className?: string;
 }) {
   return (
     <section className={'hero page-hero ' + className}>
-      <img className="hero-image" src={image} alt={alt} fetchPriority="high" />
+      <ContentImage
+        imageField={imageField}
+        altField={altField}
+        className="hero-image"
+        src={image}
+        alt={alt}
+        fetchPriority="high"
+      />
       <div className="hero-shade" />
       <div className="page-hero-content">
+        {eyebrow && <p className="page-hero-eyebrow">{eyebrow}</p>}
         <h1>{title}</h1>
         {children && <div className="hero-description">{children}</div>}
       </div>
@@ -43,14 +61,13 @@ export function TextSection({
 }
 export function ContactLines() {
   return (
-    <>
-      <p>
-        📞 Phone: <a href="tel:+12317965342">(231) 796-5342</a>
-      </p>
-      <p>
-        📧 Email:{' '}
-        <a href="mailto:br@projectstarburst.org">br@projectstarburst.org</a>
-      </p>
-    </>
+    <div className="contact-lines">
+      <CtaLink href={organization.phone.href} variant="text" icon="phone">
+        <ContentText fieldId="shared.phone.display" />
+      </CtaLink>
+      <CtaLink href={organization.emailHref} variant="text" icon="email">
+        <ContentText fieldId="shared.email" />
+      </CtaLink>
+    </div>
   );
 }

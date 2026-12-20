@@ -1,0 +1,276 @@
+/* One consistent header surface across public pages and the editor renderer. */
+.site-header.site-header--uniform {
+  position: sticky;
+  background: #fff;
+  color: var(--sb-ink);
+  border-bottom: 1px solid var(--sb-line);
+}
+.site-header--uniform::before {
+  display: none;
+}
+.anniversary-header-logo {
+  display: block;
+  position: relative;
+  overflow: hidden;
+}
+.anniversary-header-logo > img {
+  position: absolute;
+  width: 156%;
+  max-width: none;
+  height: auto;
+  left: -23%;
+  top: -36%;
+}
+.about-page .about-hero {
+  padding-top: 72px;
+}
+.contact-page .page-hero {
+  padding-top: 72px;
+}
+.souper-page .page-hero {
+  padding-top: 64px;
+}
+.home-page .home-hero {
+  height: auto;
+  min-height: 560px;
+  display: flex;
+  align-items: center;
+  padding: 72px 32px;
+}
+.home-page .hero-shade {
+  background: #102023a6;
+}
+/* Give the desktop introduction room while keeping the existing brand/type sizes. */
+@media (min-width: 1001px) {
+  .site-header.site-header--uniform {
+    height: 80px;
+  }
+  .home-page .home-hero {
+    min-height: clamp(640px, 74svh, 820px);
+  }
+}
+.home-page .home-hero-content {
+  width: 100%;
+  max-width: 1120px;
+  padding: 0;
+  text-align: center;
+}
+.home-page .home-hero-content h1 {
+  max-width: 850px;
+  margin-inline: auto;
+  font-size: clamp(38px, 4.4vw, 62px);
+  line-height: 1.12;
+}
+.home-page .home-hero-content p {
+  max-width: 610px;
+  margin: 24px auto;
+  font:
+    20px/1.6 Arial,
+    sans-serif;
+}
+.home-page .home-hero-content .action-cta-row {
+  justify-content: center;
+}
+
+.home-season {
+  padding: 64px 32px;
+  background: var(--sb-paper);
+  color: var(--sb-ink);
+}
+.warm-bowls-brand {
+  display: block;
+  width: min(100%, 560px);
+  height: 96px;
+  object-fit: cover;
+  object-position: center;
+  margin-bottom: 24px;
+}
+.home-season-heading,
+.home-season-grid {
+  max-width: 1120px;
+  margin-inline: auto;
+}
+.home-season-heading {
+  margin-bottom: 28px;
+  text-align: center;
+}
+.home-season-heading .warm-bowls-brand {
+  margin-inline: auto;
+}
+.home-season-heading h2 {
+  font-size: clamp(30px, 3vw, 40px);
+  margin: 8px 0 16px;
+}
+.home-season-heading > p:last-child {
+  font:
+    17px/1.65 Arial,
+    sans-serif;
+  color: var(--sb-muted);
+}
+.home-season-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+.home-season-grid article {
+  display: grid;
+  grid-template-columns: minmax(130px, 0.8fr) minmax(0, 1.2fr);
+  background: var(--sb-surface);
+  border: 1px solid var(--sb-surface-line);
+  border-radius: 16px;
+  overflow: hidden;
+}
+.home-season-art {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--sb-surface);
+  padding: 16px;
+  border-right: 1px solid var(--sb-line);
+}
+.home-season-art img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+.home-season-copy {
+  padding: 24px;
+}
+.home-season-copy h3 {
+  font-size: 24px;
+  line-height: 1.25;
+  margin: 8px 0 16px;
+}
+.home-season-copy > p:not(.action-eyebrow) {
+  font:
+    15px/1.65 Arial,
+    sans-serif;
+  margin-bottom: 12px;
+  color: var(--sb-muted);
+}
+.home-season-copy .cta {
+  min-height: 44px;
+  font-size: 15px;
+}
+.sb-facebook-band {
+  padding: 24px 32px;
+  background: #fff;
+  border-top: 1px solid var(--sb-line);
+}
+.sb-facebook-band .facebook-card {
+  padding: 8px 0;
+  border: 0;
+  border-radius: 0;
+  gap: 20px;
+  grid-template-columns: 32px minmax(0, 1fr) auto;
+}
+.sb-facebook-band .facebook-card > img {
+  width: 32px;
+  height: 32px;
+}
+.sb-facebook-band .facebook-card h2 {
+  font:
+    700 20px/1.3 Arial,
+    sans-serif;
+}
+.sb-facebook-band .facebook-card p {
+  font-size: 14px;
+  margin-top: 4px;
+}
+.sb-facebook-band .facebook-card > .cta {
+  grid-column: auto;
+}
+@media (max-width: 1000px) {
+  .home-season-grid {
+    grid-template-columns: 1fr;
+  }
+  .home-season-grid article {
+    grid-template-columns: 170px minmax(0, 1fr);
+  }
+  .home-season-art img {
+    max-height: 240px;
+    width: auto;
+    max-width: 100%;
+  }
+}
+@media (max-width: 600px) {
+  .home-page .home-hero-content .action-cta-row {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+  }
+  .home-page .home-hero-content .action-cta-row .cta {
+    padding-inline: 18px;
+  }
+  .home-page .home-hero {
+    min-height: 500px;
+    padding: 48px 24px;
+  }
+  .home-page .home-hero-content h1 {
+    font-size: clamp(34px, 8vw, 44px);
+  }
+  .home-page .home-hero-content p {
+    font-size: 18px;
+  }
+
+  .home-season {
+    padding: 44px 24px;
+  }
+  .home-season-grid article {
+    grid-template-columns: 1fr;
+  }
+  .home-season-art {
+    border-right: 0;
+    border-bottom: 1px solid var(--sb-line);
+    padding: 20px;
+  }
+  .home-season-art img {
+    max-height: 280px;
+  }
+  .home-season-copy {
+    padding: 24px;
+  }
+  .sb-facebook-band {
+    padding: 20px 24px;
+  }
+  .sb-facebook-band .facebook-card {
+    grid-template-columns: 28px minmax(0, 1fr);
+    gap: 12px 16px;
+  }
+  .sb-facebook-band .facebook-card > img {
+    width: 28px;
+    height: 28px;
+  }
+  .sb-facebook-band .facebook-card > .cta {
+    grid-column: 2;
+    width: auto;
+    justify-self: start;
+    font-size: 14px;
+    min-height: 44px;
+  }
+}
+
+/* Souper Supper uses the same centered photographic introduction as About/Contact. */
+.souper-page .souper-season-hero { min-height:560px; padding:88px 32px; }
+.souper-season-hero .page-hero-content { max-width:1000px; margin-inline:auto; text-align:center; }
+.souper-season-hero .hero-image { object-position:center 54%; }
+.souper-season-hero .hero-shade { background:rgba(13,25,24,.67); }
+.souper-season-hero .page-hero-eyebrow { margin:0 0 20px; font:700 14px/1.5 Arial,sans-serif; letter-spacing:.12em; text-transform:uppercase; color:#ffd252; }
+.souper-page .souper-season-hero h1 { margin:0; font-size:clamp(42px,5vw,68px); line-height:1.12; }
+.souper-season-hero .hero-description { max-width:680px; margin:22px auto 0; font:20px/1.6 Arial,sans-serif; }
+.souper-season-hero .hero-description > p { margin:0; }
+.souper-season-hero .souper-hero-summary { margin-top:8px !important; }
+.souper-season-hero .souper-hero-date { margin-top:24px !important; font-size:17px; font-weight:700; }
+.souper-hero-actions { display:flex; flex-wrap:wrap; justify-content:center; gap:12px; margin-top:28px; }
+.souper-season-hero .cta--secondary { color:white; border-color:#ffffffa8; background:#ffffff0a; }
+.souper-season-hero .cta--secondary:hover { color:white; background:#ffffff20; border-color:white; }
+#save-the-date { scroll-margin-top:112px; }
+@media(max-width:640px) {
+  .souper-page .souper-season-hero { min-height:540px; padding:64px 24px; }
+  .souper-season-hero .page-hero-eyebrow { font-size:12px; letter-spacing:.08em; }
+  .souper-season-hero .hero-description { font-size:18px; }
+  .souper-season-hero .souper-hero-date { font-size:16px; }
+}
+.logo.managed-header-logo { display:flex; align-items:center; justify-content:flex-start; }
+.managed-header-logo > img { width:100%; height:100%; object-fit:contain; }
