@@ -37,7 +37,7 @@ const settings = () => ({
   origin: 'https://www.projectstarburst.org',
 });
 
-test('browser verdict blocks bots, missing verdicts and verification outages', async () => {
+await test('browser verdict blocks bots, missing verdicts and verification outages', async () => {
   for (const verdict of [{ isBot: true }, {}, null])
     await assert.rejects(
       () => verifyContactBot({ headers: {} }, async () => verdict),
@@ -51,7 +51,7 @@ test('browser verdict blocks bots, missing verdicts and verification outages', a
     (e) => e.status === 503 && !e.message.includes('private provider'),
   );
 });
-test('verification uses Basic and the incoming headers; Vercel environments never use local development mode', async () => {
+await test('verification uses Basic and the incoming headers; Vercel environments never use local development mode', async () => {
   const before = process.env.VERCEL_ENV;
   try {
     for (const environment of ['production', 'preview']) {
@@ -69,7 +69,7 @@ test('verification uses Basic and the incoming headers; Vercel environments neve
     else process.env.VERCEL_ENV = before;
   }
 });
-test('blocked or unavailable verification cannot save a message or queue office mail', async () => {
+await test('blocked or unavailable verification cannot save a message or queue office mail', async () => {
   for (const status of [403, 503]) {
     let saves = 0;
     const handler = createContactHandler({
@@ -88,7 +88,7 @@ test('blocked or unavailable verification cannot save a message or queue office 
     assert.equal(res.body.received, undefined);
   }
 });
-test('verified messages retain the durable save and email contract; readiness remains unchallenged', async () => {
+await test('verified messages retain the durable save and email contract; readiness remains unchallenged', async () => {
   let checks = 0,
     saves = 0;
   const handler = createContactHandler({
@@ -114,3 +114,4 @@ test('verified messages retain the durable save and email contract; readiness re
   assert.equal(saves, 1);
   assert.deepEqual(res.body, { received: true, test: false, email: 'queued' });
 });
+
