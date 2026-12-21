@@ -5,6 +5,7 @@ import { useEffect, useRef, useState, type SyntheticEvent } from 'react';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { createContactDraft } from '@/lib/contact-draft.mjs';
+import { initializeContactProtection } from '@/lib/contact-bot-client';
 export function ContactForm({
   recipient,
   preview,
@@ -20,6 +21,7 @@ export function ContactForm({
   const locked = useRef(false);
   const retry = useRef({ snapshot: '', id: '' });
   useEffect(() => {
+    initializeContactProtection();
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 10000);
     fetch('/api/contact', { cache: 'no-store', signal: controller.signal })
@@ -235,10 +237,7 @@ export function ContactForm({
             </CtaButton>
           </div>
         </fieldset>
-        <output
-          className="form-status"
-          style={{ display: 'block' }}
-        >
+        <output className="form-status" style={{ display: 'block' }}>
           {status}
         </output>
         {draft && (
