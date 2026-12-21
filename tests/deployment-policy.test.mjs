@@ -239,6 +239,6 @@ await test('RSC navigation cannot be shadowed by exported HTML or lose its respo
   assert.throws(() => verifyVercelRouting(late), /before the filesystem/);
 
   const unsafe = structuredClone(config);
-  delete unsafe.routes[0].headers['Cache-Control'];
+  delete unsafe.routes.find((route) => route.dest === '/index.rsc').headers['Cache-Control'];
   assert.throws(() => verifyVercelRouting(unsafe), /safe headers/);
 });
