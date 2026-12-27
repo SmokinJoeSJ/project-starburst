@@ -64,6 +64,36 @@ const check = (value, name) => {
 };
 try {
   await page.route('https://maps.google.com/**', (r) => r.abort());
+  // Exercise the built-in identity even if Studio has a custom logo set.
+  await page.route('https://platinumluxemedia.com/api/site-identity**', (r) =>
+    r.fulfill({ json: { logo: null } }),
+  );
+  await page.goto(origin + '/');
+  const logo = page.locator('.anniversary-header-logo');
+  check(
+    (await logo.locator('img').getAttribute('src')) === '/assets/logo.svg',
+    'transparent header wordmark',
+  );
+  check(
+    await logo.locator('svg image').evaluate((image) => {
+      const clip = image.ownerSVGElement.querySelector('clipPath');
+      return clip && image.getAttribute('clip-path') === `url(#${clip.id})`;
+    }),
+    'only the clipped anniversary seal uses the JPEG',
+  );
+  for (const width of [320, 390, 768, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    const mark = await logo.locator('img').boundingBox();
+    const seal = await logo.locator('svg').boundingBox();
+    const next = await page
+      .locator('.site-header :is(.desktop-nav, .header-quick-help):visible')
+      .boundingBox();
+    check(
+      mark.width > 0 && seal.width > 0 &&
+        mark.x + mark.width < seal.x && seal.x + seal.width + 8 <= next.x,
+      'wordmark, anniversary seal and navigation have space at ' + width,
+    );
+  }
   for (const width of [390, 768, 1440])
     for (const route of [
       '/donate',
@@ -74,8 +104,10 @@ try {
     ]) {
       await page.setViewportSize({ width, height: 900 });
       await page.goto(origin + route, { waitUntil: 'networkidle' });
-      for (const img of await page.locator('img[loading=lazy]').all())
+      for (const img of await page.locator('img[loading=lazy]').all()) {
         await img.scrollIntoViewIfNeeded();
+        await img.evaluate((node) => node.decode());
+      }
       await page.evaluate(() => document.fonts.ready);
       const text = await page.locator('body').innerText();
       check(
@@ -101,7 +133,8 @@ try {
       if (route === '/donate')
         check(
           text.includes('Become a monthly donor.') &&
-            text.includes('Online recurring donations are not available yet.'),
+            text.includes('Choose Monthly in the donation form above when online giving is available.') &&
+            (await page.getByRole('link', { name: 'Choose a monthly gift' }).getAttribute('href')) === '#donation',
           'monthly giving',
         );
       if (route === '/volunteer')

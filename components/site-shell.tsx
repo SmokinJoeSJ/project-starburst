@@ -2,7 +2,7 @@
 import { useManagedIdentity } from '@/components/managed-site-identity';
 import { ContentText } from '@/components/content/fields';
 
-import { useState } from 'react';
+import { useId, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import Link from 'next/link';
 import { Menu } from 'lucide-react';
@@ -57,6 +57,35 @@ function NavigationLinks({
     </>
   );
 }
+function AnniversaryLogo() {
+  const badgeId = useId();
+  return (
+    <span className="logo anniversary-header-logo">
+      <img
+        src="/assets/logo.svg"
+        alt="Project Starburst — food pantry plus, celebrating 55 years"
+        width="155"
+        height="56"
+      />
+      {/* Keep the navy lettering on its white medallion. The coordinates
+          trace the ribbon and seal in the original 940 × 788 artwork. */}
+      <svg viewBox="586 75 163 170" aria-hidden="true" focusable="false">
+        <defs>
+          <clipPath id={badgeId}>
+            <path d="M612 207 A77 77 0 1 1 744 163 Q746 196 723 207 Q735 206 747 209 L739 218 747 229 Q737 227 729 228 V235 Q668 250 608 235 V228 Q599 227 588 229 L596 218 588 209 Q598 206 612 207Z" />
+          </clipPath>
+        </defs>
+        <image
+          href="/assets/anniversary-header-original.jpg"
+          width="940"
+          height="788"
+          clipPath={`url(#${badgeId})`}
+        />
+      </svg>
+    </span>
+  );
+}
+
 export function Header({
   pathnameOverride,
 }: { pathnameOverride?: string } = {}) {
@@ -67,15 +96,19 @@ export function Header({
   return (
     <header className="site-header site-header--light site-header--uniform">
       <Link href="/" aria-label="Project Starburst home">
-        <span className={managed.logo ? "logo managed-header-logo" : "logo anniversary-header-logo"}>
-          <img
-            src={managed.logo || "/assets/anniversary-header-original.jpg"}
-            onError={managed.rejectLogo}
-            alt={managed.logo ? managed.name : "Project Starburst — food pantry plus, celebrating 55 years"}
-            width="940"
-            height="788"
-          />
-        </span>
+        {managed.logo ? (
+          <span className="logo managed-header-logo">
+            <img
+              src={managed.logo}
+              onError={managed.rejectLogo}
+              alt={managed.name}
+              width="940"
+              height="788"
+            />
+          </span>
+        ) : (
+          <AnniversaryLogo />
+        )}
       </Link>
       <nav className="desktop-nav" aria-label="Main navigation">
         <NavigationLinks pathname={pathname} />

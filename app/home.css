@@ -9,17 +9,21 @@
   display: none;
 }
 .anniversary-header-logo {
-  display: block;
-  position: relative;
-  overflow: hidden;
+  display: grid;
+  grid-template-columns: 65% 27%;
+  justify-content: space-between;
+  align-items: center;
 }
-.anniversary-header-logo > img {
-  position: absolute;
-  width: 156%;
-  max-width: none;
+.anniversary-header-logo > img,
+.anniversary-header-logo > svg {
+  display: block;
+  width: 100%;
   height: auto;
-  left: -23%;
-  top: -36%;
+}
+@media (max-width: 360px) {
+  .site-header .anniversary-header-logo {
+    width: max(100px, 100vw - 200px);
+  }
 }
 .about-page .about-hero {
   padding-top: 72px;
